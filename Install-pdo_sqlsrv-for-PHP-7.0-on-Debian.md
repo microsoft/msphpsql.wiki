@@ -1,0 +1,38 @@
+```bash
+apt-get install unixodbc libgss3 odbcinst php7.0-odbc
+
+# Compile odbc_config
+apt-get install devscripts debhelper dh-exec dh-autoreconf libreadline-dev libltdl-dev
+dget -ux http://http.debian.net/debian/pool/main/u/unixodbc/unixodbc_2.3.1-3.dsc
+cd unixodbc-2.3.1/
+dpkg-buildpackage -uc -us -B
+cp ./exe/odbc_config /usr/local/bin/
+
+# Microsoft ODBC Driver 13 for Linux
+wget https://download.microsoft.com/download/2/E/5/2E58F097-805C-4AB8-9FC6-71288AB4409D/msodbcsql-13.0.0.0.tar.gz
+tar xf msodbcsql-13.0.0.0.tar.gz
+cd msodbcsql-13.0.0.0/
+ldd lib64/libmsodbcsql-13.0.so.0.0; echo "RET=$?"
+./install.sh install
+# /opt/microsoft/msodbcsql/
+# /etc/odbcinst.ini
+
+# pdo_sqlsrv extension binaries
+wget https://github.com/Azure/msphpsql/archive/v4.0.2-Linux.tar.gz
+tar xf msphpsql-4.0.2-Linux.tar.gz
+cp ./msphpsql-4.0.2-Linux/binaries/Ubuntu15/php_pdo_sqlsrv_7_nts.so /usr/lib/php/20151012/
+echo -e "; priority=20\nextension=php_pdo_sqlsrv_7_nts.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
+phpenmod pdo_sqlsrv
+
+# Test
+cat > dblib.php <<"EOF"
+<?php
+$db = new PDO("sqlsrv:server=tcp:1.2.3.4,1433", "user", "pass");
+$stmt = $db->prepare("SELECT @@version;");
+$stmt->execute();
+while ($row = $stmt->fetch()) {
+    print_r($row);
+}
+EOF
+php dblib.php
+```
