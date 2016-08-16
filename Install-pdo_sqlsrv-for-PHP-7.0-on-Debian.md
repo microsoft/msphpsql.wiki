@@ -25,7 +25,7 @@ echo -e "; priority=20\nextension=php_pdo_sqlsrv_7_nts.so" > /etc/php/7.0/mods-a
 phpenmod pdo_sqlsrv
 
 # Test
-cat > dblib.php <<"EOF"
+cat > sqlsrv.php <<"EOF"
 <?php
 $db = new PDO("sqlsrv:server=tcp:1.2.3.4,1433", "user", "pass");
 $stmt = $db->prepare("SELECT @@version;");
@@ -34,5 +34,5 @@ while ($row = $stmt->fetch()) {
     print_r($row);
 }
 EOF
-php dblib.php
+php sqlsrv.php
 ```
