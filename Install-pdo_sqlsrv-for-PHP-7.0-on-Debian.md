@@ -13,6 +13,7 @@ wget https://download.microsoft.com/download/2/E/5/2E58F097-805C-4AB8-9FC6-71288
 tar xf msodbcsql-13.0.0.0.tar.gz
 cd msodbcsql-13.0.0.0/
 ldd lib64/libmsodbcsql-13.0.so.0.0; echo "RET=$?"
+# Replace "$(uname -p)" with "x86_64" in install.sh (as Debian may report "unknown")
 ./install.sh install
 # /opt/microsoft/msodbcsql/
 # /etc/odbcinst.ini
