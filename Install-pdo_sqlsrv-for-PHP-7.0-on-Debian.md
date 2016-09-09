@@ -2,6 +2,7 @@
 apt-get install unixodbc libgss3 odbcinst php7.0-odbc
 
 # Compile odbc_config
+cd /usr/local/src/
 apt-get install devscripts debhelper dh-exec dh-autoreconf libreadline-dev libltdl-dev
 dget -ux http://http.debian.net/debian/pool/main/u/unixodbc/unixodbc_2.3.1-3.dsc
 cd unixodbc-2.3.1/
@@ -9,16 +10,31 @@ dpkg-buildpackage -uc -us -B
 cp ./exe/odbc_config /usr/local/bin/
 
 # Microsoft ODBC Driver 13 for Linux
+cd /usr/local/src/
 wget https://download.microsoft.com/download/2/E/5/2E58F097-805C-4AB8-9FC6-71288AB4409D/msodbcsql-13.0.0.0.tar.gz
 tar xf msodbcsql-13.0.0.0.tar.gz
 cd msodbcsql-13.0.0.0/
 ldd lib64/libmsodbcsql-13.0.so.0.0; echo "RET=$?"
 # Replace "$(uname -p)" with "x86_64" in install.sh (as Debian may report "unknown")
+editor ./install.sh
 ./install.sh install
 # /opt/microsoft/msodbcsql/
 # /etc/odbcinst.ini
 
-# pdo_sqlsrv extension binaries
+# phpize PDO driver
+apt-get install unixodbc-dev php7.0-dev
+cd /usr/local/src/
+wget -qO- https://github.com/Microsoft/msphpsql/archive/PHP-7.0-Linux.tar.gz | tar -xz
+cd msphpsql-PHP-7.0-Linux/source/pdo_sqlsrv/
+phpize
+./configure CXXFLAGS=-std=c++11
+make
+make install
+echo -e "; priority=20\nextension=pdo_sqlsrv.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
+phpenmod pdo_sqlsrv
+
+# Or download precompiled pdo_sqlsrv extension binaries
+cd /usr/local/src/
 wget https://github.com/Azure/msphpsql/archive/v4.0.2-Linux.tar.gz
 tar xf msphpsql-4.0.2-Linux.tar.gz
 cp ./msphpsql-4.0.2-Linux/binaries/Ubuntu15/php_pdo_sqlsrv_7_nts.so /usr/lib/php/20151012/
@@ -26,6 +42,7 @@ echo -e "; priority=20\nextension=php_pdo_sqlsrv_7_nts.so" > /etc/php/7.0/mods-a
 phpenmod pdo_sqlsrv
 
 # Test
+cd
 cat > sqlsrv.php <<"EOF"
 <?php
 $db = new PDO("sqlsrv:server=tcp:1.2.3.4,1433", "user", "pass");
