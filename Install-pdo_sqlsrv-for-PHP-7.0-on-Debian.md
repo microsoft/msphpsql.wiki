@@ -1,5 +1,5 @@
 ```bash
-apt-get install unixodbc libgss3 odbcinst php7.0-odbc
+apt-get install unixodbc libgss3 odbcinst
 
 # Compile odbc_config
 cd /usr/local/src/
@@ -21,6 +21,13 @@ editor ./install.sh
 # /opt/microsoft/msodbcsql/
 # /etc/odbcinst.ini
 
+# add php 7 repository, edit /etc/apt/sources.list and add
+# for debian jessie: deb http://packages.dotdeb.org jessie all
+editor /etc/apt/sources.list
+wget https://www.dotdeb.org/dotdeb.gpg
+sudo apt-key add dotdeb.gpg
+sudo apt-get update
+
 # phpize PDO driver
 apt-get install unixodbc-dev php7.0-dev
 cd /usr/local/src/
@@ -35,9 +42,9 @@ phpenmod pdo_sqlsrv
 
 # Or download precompiled pdo_sqlsrv extension binaries
 cd /usr/local/src/
-wget https://github.com/Azure/msphpsql/archive/v4.0.2-Linux.tar.gz
-tar xf msphpsql-4.0.2-Linux.tar.gz
-cp ./msphpsql-4.0.2-Linux/binaries/Ubuntu15/php_pdo_sqlsrv_7_nts.so /usr/lib/php/20151012/
+wget https://github.com/Microsoft/msphpsql/releases/download/4.0.4-Linux/Ubuntu15.zip
+unzip Ubuntu15.zip
+cp ./Ubuntu15/php_pdo_sqlsrv_7_nts.so /usr/lib/php/20151012/
 echo -e "; priority=20\nextension=php_pdo_sqlsrv_7_nts.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
 phpenmod pdo_sqlsrv
 
