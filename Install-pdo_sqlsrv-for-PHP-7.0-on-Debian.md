@@ -36,7 +36,8 @@ cd msphpsql-PHP-7.0-Linux/source/pdo_sqlsrv/
 phpize
 ./configure CXXFLAGS=-std=c++11
 make
-make install
+#make install
+make "INSTALL=$(pwd)/build/shtool install -c --mode=0644" install
 echo -e "; priority=20\nextension=pdo_sqlsrv.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
 phpenmod pdo_sqlsrv
 
