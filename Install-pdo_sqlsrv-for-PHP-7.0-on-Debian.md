@@ -1,7 +1,7 @@
 ```bash
 apt-get install unixodbc libgss3 odbcinst
 
-# Compile odbc_config
+# Compile odbc_config as it is not part of unixodbc package
 cd /usr/local/src/
 apt-get install devscripts debhelper dh-exec dh-autoreconf libreadline-dev libltdl-dev
 dget -ux http://http.debian.net/debian/pool/main/u/unixodbc/unixodbc_2.3.1-3.dsc
@@ -18,20 +18,21 @@ ldd lib64/libmsodbcsql-13.0.so.0.0; echo "RET=$?"
 # Replace "$(uname -p)" with "x86_64" in install.sh (as Debian may report "unknown")
 editor ./install.sh
 ./install.sh install
+# Resulting:
 # /opt/microsoft/msodbcsql/
 # /etc/odbcinst.ini
 
-# add php 7 repository, edit /etc/apt/sources.list and add
-# for debian jessie: deb http://packages.dotdeb.org jessie all
-editor /etc/apt/sources.list
-wget https://www.dotdeb.org/dotdeb.gpg
+# Add PHP 7 repository
+# for Debian jessie:
+echo "deb http://packages.dotdeb.org jessie all" > /etc/apt/sources.list.d/dotdeb.list
+wget -nv https://www.dotdeb.org/dotdeb.gpg
 sudo apt-key add dotdeb.gpg
 sudo apt-get update
 
-# phpize PDO driver
+# Build PDO driver with phpize
 apt-get install unixodbc-dev php7.0-dev
 cd /usr/local/src/
-wget -qO- https://github.com/Microsoft/msphpsql/archive/PHP-7.0-Linux.tar.gz | tar -xz
+wget -nv -O- https://github.com/Microsoft/msphpsql/archive/PHP-7.0-Linux.tar.gz | tar -xz
 cd msphpsql-PHP-7.0-Linux/source/pdo_sqlsrv/
 phpize
 ./configure CXXFLAGS=-std=c++11
