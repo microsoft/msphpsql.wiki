@@ -36,7 +36,7 @@ apt-key add dotdeb.gpg
 apt-get update
 
 # (1) Install PDO driver from pecl
-apt-get install php7.0-dev php-pear
+apt-get install unixodbc-dev php7.0-dev php-pear
 pecl install pdo_sqlsrv-4.0.5
 echo -e "; priority=20\nextension=pdo_sqlsrv.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
 phpenmod pdo_sqlsrv
