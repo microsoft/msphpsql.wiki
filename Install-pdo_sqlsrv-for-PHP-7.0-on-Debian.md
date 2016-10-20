@@ -1,4 +1,7 @@
 ```bash
+# You must be root
+
+# Install UnixODBC
 apt-get install unixodbc libgss3 odbcinst
 
 # Compile odbc_config as it is not part of unixodbc package
@@ -8,14 +11,16 @@ dget -ux http://http.debian.net/debian/pool/main/u/unixodbc/unixodbc_2.3.1-3.dsc
 cd unixodbc-2.3.1/
 dpkg-buildpackage -uc -us -B
 cp ./exe/odbc_config /usr/local/bin/
+# Save this binary for later
 
 # Microsoft ODBC Driver 13 for Linux
 cd /usr/local/src/
-wget https://download.microsoft.com/download/2/E/5/2E58F097-805C-4AB8-9FC6-71288AB4409D/msodbcsql-13.0.0.0.tar.gz
+#wget https://download.microsoft.com/download/2/E/5/2E58F097-805C-4AB8-9FC6-71288AB4409D/msodbcsql-13.0.0.0.tar.gz
+wget -nv -O msodbcsql-13.0.0.0.tar.gz "https://meetsstorenew.blob.core.windows.net/contianerhd/Ubuntu%2013.0%20Tar/msodbcsql-13.0.0.0.tar.gz?st=2016-10-18T17%3A29%3A00Z&se=2022-10-19T17%3A29%3A00Z&sp=rl&sv=2015-04-05&sr=b&sig=cDwPfrouVeIQf0vi%2BnKt%2BzX8Z8caIYvRCmicDL5oknY%3D"
 tar xf msodbcsql-13.0.0.0.tar.gz
 cd msodbcsql-13.0.0.0/
 ldd lib64/libmsodbcsql-13.0.so.0.0; echo "RET=$?"
-# Replace "$(uname -p)" with "x86_64" in install.sh (as Debian may report "unknown")
+# Replace "$(uname -p)" with "x86_64" in install.sh as Debian may report "unknown"
 editor ./install.sh
 ./install.sh install
 # Resulting:
@@ -23,16 +28,18 @@ editor ./install.sh
 # /etc/odbcinst.ini
 
 # Add PHP 7 repository
+cd
 # for Debian jessie:
 echo "deb http://packages.dotdeb.org jessie all" > /etc/apt/sources.list.d/dotdeb.list
 wget -nv https://www.dotdeb.org/dotdeb.gpg
-sudo apt-key add dotdeb.gpg
-sudo apt-get update
+apt-key add dotdeb.gpg
+apt-get update
 
 # Build PDO driver with phpize
 apt-get install unixodbc-dev php7.0-dev
 cd /usr/local/src/
-wget -nv -O- https://github.com/Microsoft/msphpsql/archive/PHP-7.0-Linux.tar.gz | tar -xz
+wget -nv https://github.com/Microsoft/msphpsql/archive/PHP-7.0-Linux.tar.gz
+tar -xf PHP-7.0-Linux.tar.gz
 cd msphpsql-PHP-7.0-Linux/source/pdo_sqlsrv/
 phpize
 ./configure CXXFLAGS=-std=c++11
