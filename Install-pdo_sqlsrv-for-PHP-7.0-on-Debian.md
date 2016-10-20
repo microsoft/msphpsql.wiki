@@ -35,7 +35,13 @@ wget -nv https://www.dotdeb.org/dotdeb.gpg
 apt-key add dotdeb.gpg
 apt-get update
 
-# Build PDO driver with phpize
+# (1) Install PDO driver from pecl
+apt-get install php7.0-dev php-pear
+pecl install pdo_sqlsrv-4.0.5
+echo -e "; priority=20\nextension=pdo_sqlsrv.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
+phpenmod pdo_sqlsrv
+
+# (2) Or build PDO driver with phpize
 apt-get install unixodbc-dev php7.0-dev
 cd /usr/local/src/
 wget -nv https://github.com/Microsoft/msphpsql/archive/PHP-7.0-Linux.tar.gz
@@ -49,9 +55,9 @@ make "INSTALL=$(pwd)/build/shtool install -c --mode=0644" install
 echo -e "; priority=20\nextension=pdo_sqlsrv.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
 phpenmod pdo_sqlsrv
 
-# Or download precompiled pdo_sqlsrv extension binaries
+# (3) Or download precompiled pdo_sqlsrv extension binaries
 cd /usr/local/src/
-wget https://github.com/Microsoft/msphpsql/releases/download/4.0.4-Linux/Ubuntu15.zip
+wget https://github.com/Microsoft/msphpsql/releases/download/v4.0.5-Linux/Ubuntu15.zip
 unzip Ubuntu15.zip
 cp ./Ubuntu15/php_pdo_sqlsrv_7_nts.so /usr/lib/php/20151012/
 echo -e "; priority=20\nextension=php_pdo_sqlsrv_7_nts.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
