@@ -37,7 +37,7 @@ apt-get update
 
 # (1) Install PDO driver from pecl
 apt-get install unixodbc-dev php7.0-dev php-pear
-pecl install pdo_sqlsrv-4.0.5
+pecl install pdo_sqlsrv
 echo -e "; priority=20\nextension=pdo_sqlsrv.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
 phpenmod pdo_sqlsrv
 
@@ -57,8 +57,8 @@ phpenmod pdo_sqlsrv
 
 # (3) Or download precompiled pdo_sqlsrv extension binaries
 cd /usr/local/src/
-wget https://github.com/Microsoft/msphpsql/releases/download/v4.0.5-Linux/Ubuntu15.zip
-unzip Ubuntu15.zip
+wget https://github.com/Microsoft/msphpsql/releases/download/4.0.8-Linux/Ubuntu15.tar
+tar -xf Ubuntu15.tar
 cp ./Ubuntu15/php_pdo_sqlsrv_7_nts.so /usr/lib/php/20151012/
 echo -e "; priority=20\nextension=php_pdo_sqlsrv_7_nts.so" > /etc/php/7.0/mods-available/pdo_sqlsrv.ini
 phpenmod pdo_sqlsrv
