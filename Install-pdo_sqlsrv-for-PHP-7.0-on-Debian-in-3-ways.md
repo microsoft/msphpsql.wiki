@@ -46,7 +46,9 @@ apt-get install unixodbc-dev php7.0-dev
 cd /usr/local/src/
 wget -nv https://github.com/Microsoft/msphpsql/archive/PHP-7.0-Linux.tar.gz
 tar -xf PHP-7.0-Linux.tar.gz
-cd msphpsql-PHP-7.0-Linux/source/pdo_sqlsrv/
+cd msphpsql-PHP-7.0-Linux/source/
+cp -r shared/ pdo_sqlsrv/
+cd pdo_sqlsrv/
 phpize
 ./configure CXXFLAGS=-std=c++11
 make
