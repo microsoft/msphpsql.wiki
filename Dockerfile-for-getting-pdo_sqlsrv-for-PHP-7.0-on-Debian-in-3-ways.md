@@ -55,7 +55,7 @@ RUN sudo apt-get install -y unixodbc-dev php7.0-dev php-pear \
     && sudo phpenmod pdo_sqlsrv \
     && php --rextinfo pdo_sqlsrv \
     && sudo phpdismod pdo_sqlsrv \
-    && sudo rm -f /usr/lib/php/20151012/pdo_sqlsrv.so
+    && sudo pecl uninstall pdo_sqlsrv
 
 # (2) Or Build PDO driver with phpize
 RUN sudo apt-get install -y unixodbc-dev php7.0-dev \
