@@ -21,6 +21,7 @@ tar xf msodbcsql-13.0.0.0.tar.gz
 cd msodbcsql-13.0.0.0/
 ldd lib64/libmsodbcsql-13.0.so.0.0; echo "RET=$?"
 # Replace "$(uname -p)" with "x86_64" in install.sh as Debian may report "unknown"
+# Change the req_dm_ver="2.3.1"; line to req_dm_ver="2.3.4"; due to new unixodbc version. @see https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=818407
 editor ./install.sh
 ./install.sh install
 # Resulting:
