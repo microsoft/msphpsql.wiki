@@ -26,7 +26,7 @@ $connectionInfo = array( "Database"=>"test", "UID"=>"username", "PWD"=>"password
 	
 $conn1 = sqlsrv_connect( "servername", $connectionInfo );
 
-$longSample = str_repeat("a",8500);
+$longSample = str_repeat( "a",8500 );
 $xml1 = 
 '<ParentXMLTag>
   <ChildTag01>'.$longSample.'</ChildTag01>
@@ -46,7 +46,7 @@ sqlsrv_close( $conn1 );
 $conn2 = sqlsrv_connect( "servername", $connectionInfo );
 $column2 = getColumn( $conn2 );
 
-sqlsrv_query( $conn2, "DROP TABLE xml_table");
+sqlsrv_query( $conn2, "DROP TABLE xml_table" );
 sqlsrv_close( $conn2 );
 function getColumn( $conn )
 {
