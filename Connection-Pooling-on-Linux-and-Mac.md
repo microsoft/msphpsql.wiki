@@ -42,7 +42,7 @@ $column1 = getColumn( $conn1 );
 //return the connection to the pool
 sqlsrv_close( $conn1 );
 
-//This connection is from pool
+//This connection is from the pool
 $conn2 = sqlsrv_connect( "servername", $connectionInfo );
 $column2 = getColumn( $conn2 );
 
