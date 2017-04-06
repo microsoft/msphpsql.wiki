@@ -35,7 +35,7 @@ $conn = new PDO( "sqlsrv:server=$serverName ; Database=$database",  $uid, $pwd )
 $conn->setAttribute( PDO::SQLSRV_ATTR_ENCODING, PDO::SQLSRV_ENCODING_SYSTEM );
 ```
 ### 4. Client-side cursor queries
-Client-side cursors allow you to cache an entire result set in memory. Note that, when using these cursors, the data is fetched into local memory right after a query is executed. As a result, Execute APIs are usually much slower. Client-side cursors should be used for small to medium-sized result sets. Large result sets should use server-side cursors. More information about client-side cursors can be found [here](https://docs.microsoft.com/en-us/sql/connect/php/specifying-a-cursor-type-and-selecting-rows).
+Client-side cursors allow you to cache an entire result set in memory. _Note that, when using these cursors, the data is fetched into local memory right after a query is executed. As a result, Execute APIs are usually much slower._ Client-side cursors should be used for small to medium-sized result sets. Large result sets should use server-side cursors. More information about client-side cursors can be found [here](https://docs.microsoft.com/en-us/sql/connect/php/specifying-a-cursor-type-and-selecting-rows).
 
 SQLSRV:
 ```
