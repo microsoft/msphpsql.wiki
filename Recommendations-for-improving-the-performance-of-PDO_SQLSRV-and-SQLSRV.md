@@ -5,20 +5,20 @@ MARS is a feature that works with SQL Server to allow the execution of multiple 
 
 To disable MARS for SQLSRV:
 ```
-$connectionInfo = array( "Database"=>"AdventureWorks", 'MultipleActiveResultSets'=>false);  
-$conn = sqlsrv_connect( $serverName, $connectionInfo);
+$connectionInfo = array( "Database"=>"AdventureWorks", 'MultipleActiveResultSets'=>false );  
+$conn = sqlsrv_connect( $serverName, $connectionInfo );
 ```
 To disable MARS for PDO_SQLSRV:
 ```
- $conn = new PDO(" sqlsrv:server=$serverName ; Database=$database ; MultipleActiveResultSets=false ", $uid, $pwd);
+ $conn = new PDO( "sqlsrv:server=$serverName; Database=$database; MultipleActiveResultSets=false", $uid, $pwd );
 ```
 _The caveat is that disabling MARS means you can only have one active statement/result at a time. So depending on how your PHP code is structured you could encounter errors when executing a second statement or accessing a result._
 ### 2. Fetching numeric data types
 Fetching numeric data as strings may show a performance dip too. SQLSRV returns the data as its default PHP type by default, whereas PDO_SQLSRV returns the numeric data as strings. `SQLSRV_ATTR_FETCHES_NUMERIC_TYPE` flag can be used to fetch numeric data as its default PHP type when using PDO_SQLSRV. 
 ```
-    $conn = new PDO( "sqlsrv:server=$serverName ; Database=$database",  $uid, $pwd );
+    $conn = new PDO( "sqlsrv:server=$serverName; Database=$database",  $uid, $pwd );
     $conn->setAttribute( PDO::ATTR_STRINGIFY_FETCHES,false );
-    $conn->setAttribute( PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE,true );
+    $conn->setAttribute( PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE, true );
 ```
 Note that, when connection option flag ATTR_STRINGIFY_FETCHES is on, even when SQLSRV_ATTR_FETCHES_NUMERIC_TYPE is on, the return value will still be a string.
 ### 3. Encoding 
@@ -27,7 +27,7 @@ _If the code-page of the machine and user account under which the PHP process is
 SQLSRV:
 ```
 $connectionInfo = array( "Database"=>"AdventureWorks", "CharacterSet"=>SQLSRV_ENC_CHAR );  // This is also default
-$conn = sqlsrv_connect( $serverName, $connectionInfo);
+$conn = sqlsrv_connect( $serverName, $connectionInfo );
 ```
 PDO_SQLSRV:
 ```
