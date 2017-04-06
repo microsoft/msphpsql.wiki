@@ -5,7 +5,7 @@ MARS is a feature that works with SQL Server to allow the execution of multiple 
 
 To disable MARS for SQLSRV:
 ```
-$connectionInfo = array( "Database"=>"AdventureWorks", 'MultipleActiveResultSets'=> false);  
+$connectionInfo = array( "Database"=>"AdventureWorks", 'MultipleActiveResultSets'=>false);  
 $conn = sqlsrv_connect( $serverName, $connectionInfo);
 ```
 To disable MARS for PDO_SQLSRV:
@@ -26,7 +26,7 @@ _If the code-page of the machine and user account under which the PHP process is
 
 SQLSRV:
 ```
-$connectionInfo = array( "Database"=>"AdventureWorks", "CharacterSet" =>SQLSRV_ENC_CHAR );  // This is also default
+$connectionInfo = array( "Database"=>"AdventureWorks", "CharacterSet"=>SQLSRV_ENC_CHAR );  // This is also default
 $conn = sqlsrv_connect( $serverName, $connectionInfo);
 ```
 PDO_SQLSRV:
