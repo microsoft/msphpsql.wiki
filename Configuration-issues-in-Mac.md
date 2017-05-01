@@ -1,4 +1,4 @@
-In Mac OS X, if you like to install the latest version of PHP 7.1.x, please make sure to unlink the older versions of PHP first. For example, 
+In Mac OS X, if you like to install the latest version of PHP 7.1.x, please unlink the older versions of PHP first. For example, 
 
 `brew unlink php56`
 
@@ -6,7 +6,7 @@ In Mac OS X, if you like to install the latest version of PHP 7.1.x, please make
 
 If on the other hand you already have an older version of PHP 7.1.x installed, such as PHP 7.1.0, and now the latest is PHP 7.1.4, then you will need to `brew upgrade --cleanup php71`
 
-If `brew install php70 --with-pear` or `brew install php71 --with-pear` fails, one possible reason is you have pear installed previously but not using `brew`. It In this case, brew install PHP without the `--with-pear` option. Then, after PHP is successfully installed, take the following steps to install pear:
+If `brew install php70 --with-pear` or `brew install php71 --with-pear` fails, one possible reason is you have pear installed previously but not using `brew`. In this case, brew install PHP without the `--with-pear` option. Then, after PHP is successfully installed, take the following steps to install pear:
 
 `curl -O http://pear.php.net/go-pear.phar`
 
