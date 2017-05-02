@@ -1,4 +1,5 @@
-In Mac OS X, if you like to install the latest version of PHP 7.1.x, please unlink the older versions of PHP first. For example, 
+## Mac OS X
+If you like to install the latest version of PHP 7.1.x, please unlink the older versions of PHP first. For example, 
 
 `brew unlink php56`
 
@@ -23,3 +24,5 @@ The above step changes the installation base for pear. Then the next step is to 
 After these two options have been configured, press `return` to install pear. When the installation is complete, type `pear version` and see if it's linked with the latest PHP version (`php -v`). For details, please read the [Getting PEAR package](http://pear.php.net/manual/en/installation.getting.php).
 
 If you have problems with pear/pecl, this [checking if PEAR works](http://pear.php.net/manual/en/installation.checking.php) might help.
+
+## Linux
