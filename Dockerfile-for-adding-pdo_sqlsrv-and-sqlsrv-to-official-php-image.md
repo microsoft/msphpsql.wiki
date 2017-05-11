@@ -20,6 +20,6 @@ RUN ACCEPT_EULA=Y apt-get install -y \
     locales \
     && echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && locale-gen
 
-# Install pdo_sqlsrv from PECL. Replace pdo_sqlsrv-4.1.8preview with preferred version.
-RUN pecl install pdo_sqlsrv-4.1.8preview \
-    && docker-php-ext-enable pdo_sqlsrv
+# Install pdo_sqlsrv and sqlsrv from PECL. Replace pdo_sqlsrv-4.1.8preview with preferred version.
+RUN pecl install pdo_sqlsrv-4.1.8preview sqlsrv-4.1.8preview \
+    && docker-php-ext-enable pdo_sqlsrv sqlsrv
