@@ -48,7 +48,7 @@ RUN ACCEPT_EULA=Y apt-get install -y \
 # Install pdo_sqlsrv and sqlsrv from PECL. Replace pdo_sqlsrv-4.1.8preview with preferred version.
 RUN pecl install pdo_sqlsrv-4.1.8preview sqlsrv-4.1.8preview \
     && docker-php-ext-enable pdo_sqlsrv sqlsrv
-
+```
 
 #### Dockerfile for getting pdo_sqlsrv for PHP 7.0 on Debian in 3 ways
 
