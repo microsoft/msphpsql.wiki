@@ -21,7 +21,8 @@
 
 This section is created and maintained by contributors, and is not officially tested.
 
-### Dockerfile for adding pdo_sqlsrv and sqlsrv to official php image
+### Dockerfile for adding pdo_sqlsrv and sqlsrv to official php image.
+Originally created by [Diego Gullo](https://github.com/bizmate)
 
 This uses Microsoft repos for msodbcsql to simplify the installation process.
 
@@ -51,7 +52,7 @@ RUN pecl install pdo_sqlsrv-4.1.8preview sqlsrv-4.1.8preview \
 ```
 
 ### Dockerfile for getting pdo_sqlsrv for PHP 7.0 on Debian in 3 ways
-
+Originally created by [Viktor Szépe](https://github.com/szepeviktor)
 ```dockerfile
 # Prove that the Debian how-to works, please choose one of the 3 installation methods
 # and optionally save the resulting extension: sudo cp /usr/lib/php/20151012/pdo_sqlsrv.so /opt/results/
@@ -143,7 +144,7 @@ RUN sudo apt-get install -y php7.0-cli \
 ```
 
 ### Installing pdo_sqlsrv using Docker image php:7.1
-This page is originally created by @Remco
+This page is originally created by [Remco](https://github.com/rpander93)
 
 ```dockerfile
     FROM php:7.1-apache
