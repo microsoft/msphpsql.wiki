@@ -12,7 +12,7 @@
 
 Azure AD content
 
-<a name="ICR" />
+<a name="Emulate" />
 
 ## Emulate prepare in PDO_SQLSRV driver
 
