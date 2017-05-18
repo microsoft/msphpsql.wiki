@@ -33,3 +33,42 @@ Because the parameters are not actually bounded using the database's parameteriz
 
 If user wishes to bind parameter with different encodings (for instance, UTF-8 or binary), user needs to specify the encoding somewhere in his/her script.
 The PDO_SQLSRV driver first looks at the encoding that is specified in `PDO::bindParam()` (e.g., `$statement->bindParam(:cus_name, "Cardinal", PDO::PARAM_STR, 10, PDO::SQLSRV_ENCODING_UTF8)`). If the user did not specify the encoding in PDO::bindParam(), the driver looks for the statement level encoding, which the user sets in `PDO::prepare()` or `PDOStatement::setAttribute()`. If the user did no specify the encoding at the statement level, then the driver looks for the connection level encoding, which the user sets in `PDO::__construt()` or `PDO::setAttribute()`.
+
+**Example:**
+
+    <?php
+    $serverName = "yourservername";
+    $username = "yourusername";
+    $password = "yourpassword";
+    $database = "tempdb";
+    $connection = new \PDO("sqlsrv:server=$serverName;Database=$database",  $username, $password);
+
+    $stmt_options = array();
+    $stmt_options[PDO::ATTR_EMULATE_PREPARES] = TRUE;
+    $stmt_options[PDO::SQLSRV_ATTR_ENCODING] = PDO::SQLSRV_ENCODING_UTF8;
+
+    // Drop
+    try {
+        $st = $connection->prepare("DROP TABLE TEST", $pdo_options);
+        $st->execute();
+    }
+    catch(\Exception $e) {}
+    // Recreate
+    $st = $connection->prepare("CREATE TABLE TEST([id] [int] IDENTITY(1,1) NOT NULL, [name] nvarchar(max))", $pdo_options);
+    $st->execute();
+    $prefix = '가각';
+    $name = '가각ácasa';
+    $name2 = '가각sample2';
+ 
+    $st = $connection->prepare("INSERT INTO TEST(name) VALUES(:p0)", $pdo_options);
+    $st->execute(['p0' => $name]);
+ 
+    $statement = $connection->prepare("SELECT * FROM TEST WHERE NAME LIKE :p0", $pdo_options);
+    $statement->execute(['p0' => "$prefix%"]);
+    foreach ($statement as $row) {
+        echo "\n" . 'FOUND: ' . $row['name'];
+    }
+
+    $stmt = NULL;
+    $connection = NULL;
+    ?>
