@@ -13,7 +13,7 @@
 
 Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication.
 
-To handle Azure AD, a new connection keyword has been introduced in the PHP drivers for SQL Server. The **Authentication** keyword can take on two values: **SqlPassword** and **ActiveDirectoryPassword**. The underlying ODBC driver supports a third value, **ActiveDirectoryIntegrated**, but the PHP drivers do not support this value and hence do not support Azure AD token-based authentication.
+To handle Azure AD, a new connection keyword has been introduced in the PHP drivers for SQL Server. The **Authentication** keyword can take on two values: **SqlPassword** and **ActiveDirectoryPassword**. 
 
 When using the **Authentication** keyword, the username and password must be passed into the connection string. By default, the **Encrypt** keyword is set to true, so the client will request encyrption; moreover, the server certificate will be validated irrespective of the encryption setting unless **TrustServerCertificate** is set to true. This is distinguished from the old, and less secure, login method, in which the server certificate is not validated unless encryption is specifically requested in the connection string. 
 
@@ -104,6 +104,9 @@ The following example does the same as above with the PDO_SQLSRV driver.
 
     ?>
 
+#### Limitations
+
+On Windows, the underlying ODBC driver supports a third value for the **Authentication** keyword, **ActiveDirectoryIntegrated**, but the PHP drivers do not support this value on any platform and hence also do not support Azure AD token-based authentication.
 
 <a name="Emulate" />
 
