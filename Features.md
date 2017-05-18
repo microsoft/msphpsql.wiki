@@ -3,6 +3,7 @@
 * <a href="#Emulate">Emulate prepare in PDO_SQLSRV driver</a>
 * <a href="#ICR">Idle Connection Resiliency</a>
 * <a href="#sql_variant">Querying sql_variant columns</a>
+* <a href="#pooling">Connection pooling in Linux and Mac</a>
 
 
 
@@ -123,5 +124,11 @@ Connection resiliency content
 sql variant contents
 
 
+
+<a name="pooling" />
+
+## Connection pooling in Linux and Mac
+
+Connection pooling content
 
 
