@@ -111,6 +111,7 @@ The following example does the same as above with the PDO_SQLSRV driver.
 
 Emulate prepare content
 
+
 <a name="ICR" />
 
 ## Idle Connection Resiliency
