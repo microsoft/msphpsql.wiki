@@ -19,7 +19,8 @@
 
 ## Docker files
 
-This section is created and maintained by contributors.
+This section is created and maintained by contributors, and is not officially tested.
+
 
 
 
