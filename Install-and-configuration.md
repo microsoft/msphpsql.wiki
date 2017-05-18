@@ -143,7 +143,7 @@ RUN sudo apt-get install -y php7.0-cli \
 ```
 
 ### Installing pdo_sqlsrv using Docker image php:7.1
-This page is originally created by @rpander93
+This page is originally created by @Remco
 
 ```dockerfile
     FROM php:7.1-apache
