@@ -5,8 +5,10 @@
 
 
 <a name="AzureAD" />
+
 ## Azure Active Directory
 
 
 <a name="ICR" />
+
 ## Idle Connection Resiliency
