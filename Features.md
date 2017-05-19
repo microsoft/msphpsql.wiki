@@ -145,7 +145,7 @@ Connection resiliency applies when the connection is idle. Failures that occur w
 
 The following code connects to a database and executes a query. The connection is interrupted by killing the session and a new query is attempted using the broken connection. This example uses the [AdventureWorks](https://msdn.microsoft.com/en-us/library/ms124501(v=sql.100).aspx) sample database.
 
-```
+```php
 <?php
 // This function breaks the connection by determining its session ID and killing it.
 // A separate connection is used to break the main connection because a session 
