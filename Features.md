@@ -237,7 +237,58 @@ In this example, if we had not specified a buffered cursor, the connection would
 
 ## Querying sql_variant columns
 
-sql variant contents
+**sql_variant** enables these database objects to support values of other data types. A column of type sql_variant may contain rows of different data types. For example, a column defined as sql_variant can store int, binary, and char values.
+
+* SQLSRV simple insert and select
+
+```php
+<?php
+$server = "ServerName";
+$dbName = "DatabaseName";
+$uid = 'yourUserName';
+$pwd = 'yourPassword';
+
+$options = array("Database"=>$dbName, "UID"=>$uid, "PWD"=>$pwd);
+$conn = sqlsrv_connect($server, $options);
+if( $conn === false ) {
+	die( print_r( sqlsrv_errors(), true ));
+}
+
+$table_name = 'myTable';
+$query = "CREATE TABLE $table_name ([c1_int] sql_variant, [c2_varchar] sql_variant)";
+
+$stmt = sqlsrv_query($conn, $query);
+if( $stmt === false ) {
+	die( print_r( sqlsrv_errors(), true ));
+}
+sqlsrv_free_stmt($stmt);
+
+
+$query = "INSERT INTO [$table_name] (c1_int, c2_varchar) VALUES (1, 'test_data')";
+$stmt =  sqlsrv_query($conn, $query);
+if( $stmt === false ) {
+	die( print_r( sqlsrv_errors(), true ));
+}
+sqlsrv_free_stmt($stmt);
+
+$query = "SELECT * FROM $table_name";
+$stmt = sqlsrv_query($conn, $query);
+
+if( sqlsrv_fetch( $stmt ) === false) {
+     die( print_r( sqlsrv_errors(), true));
+}
+
+$col1 = sqlsrv_get_field( $stmt, 0);
+echo "int column value:  $col1 \n";
+
+$col2 = sqlsrv_get_field( $stmt, 1);
+echo "int column value:  $col2 \n";
+
+sqlsrv_free_stmt($stmt);
+sqlsrv_close($conn);
+
+?>
+```
 
 
 
