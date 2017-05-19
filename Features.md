@@ -289,6 +289,12 @@ sqlsrv_close($conn);
 
 ?>
 ```
+Expected output
+
+```
+int column value:  1
+int column value:  test_data
+```
 
 #### PDO_SQLSRV example
 
