@@ -21,6 +21,7 @@ Before using Azure AD with the PHP drivers for SQL Server, ensure that you have 
 
 The following example shows how to connect using **SqlPassword** and **ActiveDirectoryPassword**. To connect to a SQL Server instance (which may be an Azure instance), set **Authentication** to **SqlPassword**. To connect to an Azure SQL database using an Azure AD account username and password, set **Authentication** to **ActiveDirectoryPassword** in the connection string. Set the **UID** and **PWD** keywords to the username and password, respectively. 
 
+```php
     <?php
     // First connect to a local SQL Server instance by setting Authentication to SqlPassword
     $serverName = "myserver.mydomain";
@@ -60,9 +61,11 @@ The following example shows how to connect using **SqlPassword** and **ActiveDir
     }
     
     ?>
+```
     
 The following example does the same as above with the PDO_SQLSRV driver.
-    
+
+```php    
     <?php
     // First connect to a local SQL Server instance by setting Authentication to SqlPassword
     $serverName = "myserver.mydomain";
@@ -103,6 +106,7 @@ The following example does the same as above with the PDO_SQLSRV driver.
     }
 
     ?>
+```
 
 #### Limitations
 
