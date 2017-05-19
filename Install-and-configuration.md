@@ -1,6 +1,6 @@
 ## Contents
-* <a href="#EndToEnd">End to End Install instructions</a> 
-* <a href="#FAQissues">Common install and configuration issues</a>
+* <a href="#EndToEnd">End to End Installation instructions</a> 
+* <a href="#FAQissues">Common installation and configuration issues</a>
 * <a href="#Dockerfiles">Docker files</a>
     
 
@@ -9,11 +9,11 @@
 
 <a name="EndToEnd" />
 
-## End to End Install instructions
+## End to End Installation instructions
 
 <a name="FAQissues" />
 
-### Common install and configuration issues
+### Common installation and configuration issues
 
 #### Mac OS X
 If you like to install the latest version of PHP 7.1.x, please unlink the older versions of PHP first. For example, 
