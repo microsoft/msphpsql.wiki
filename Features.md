@@ -239,7 +239,7 @@ In this example, if we had not specified a buffered cursor, the connection would
 
 **sql_variant** enables these database objects to support values of other data types. A column of type sql_variant may contain rows of different data types. For example, a column defined as sql_variant can store int, binary, and char values.
 
-* SQLSRV simple insert and select
+#### SQLSRV example
 
 ```php
 <?php
@@ -254,7 +254,7 @@ if( $conn === false ) {
 	die( print_r( sqlsrv_errors(), true ));
 }
 
-$table_name = 'myTable';
+$table_name = 'testTable';
 $query = "CREATE TABLE $table_name ([c1_int] sql_variant, [c2_varchar] sql_variant)";
 
 $stmt = sqlsrv_query($conn, $query);
@@ -289,6 +289,8 @@ sqlsrv_close($conn);
 
 ?>
 ```
+
+#### PDO_SQLSRV example
 
 
 
