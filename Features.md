@@ -279,10 +279,10 @@ if( sqlsrv_fetch( $stmt ) === false) {
 }
 
 $col1 = sqlsrv_get_field( $stmt, 0);
-echo "int column value:  $col1 \n";
+echo "First field:  $col1 \n";
 
 $col2 = sqlsrv_get_field( $stmt, 1);
-echo "int column value:  $col2 \n";
+echo "Second field:  $col2 \n";
 
 sqlsrv_free_stmt($stmt);
 sqlsrv_close($conn);
@@ -292,8 +292,8 @@ sqlsrv_close($conn);
 Expected output
 
 ```
-int column value:  1
-int column value:  test_data
+First field:  1
+Second field:  test_data
 ```
 
 #### PDO_SQLSRV example
