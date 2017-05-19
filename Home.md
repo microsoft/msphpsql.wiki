@@ -4,9 +4,9 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
 
 ## Content
 
-1. [Install and Configuration](https://github.com/Microsoft/msphpsql/wiki/Install-and-configuration)
-    1. [End to End Install instructions](https://github.com/Microsoft/msphpsql/wiki/Install-and-configuration#EndToEnd)
-    1. [Common install and configuration issues](https://github.com/Microsoft/msphpsql/wiki/Install-and-configuration#faq-about-install-and-configuration)
+1. [Installation and Configuration](https://github.com/Microsoft/msphpsql/wiki/Install-and-configuration)
+    1. [End to End Installation instructions](https://github.com/Microsoft/msphpsql/wiki/Install-and-configuration#EndToEnd)
+    1. [Common installation and configuration issues](https://github.com/Microsoft/msphpsql/wiki/Install-and-configuration#faq-about-install-and-configuration)
     1. [Docker files](https://github.com/Microsoft/msphpsql/wiki/Install-and-configuration#docker-files)
 
 1. [Features](https://github.com/Microsoft/msphpsql/wiki/Features)
