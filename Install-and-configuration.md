@@ -1,6 +1,6 @@
 ## Contents
 * <a href="#EndToEnd">End to End Install instructions</a> 
-* <a href="#FAQissues">FAQ about install and configuration</a>
+* <a href="#FAQissues">Common install and configuration issues</a>
 * <a href="#Dockerfiles">Docker files</a>
     
 
@@ -13,7 +13,7 @@
 
 <a name="FAQissues" />
 
-## FAQ about install and configuration
+## Common install and configuration issues
 
 <a name="Dockerfiles" />
 
