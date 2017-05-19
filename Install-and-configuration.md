@@ -15,7 +15,7 @@
 
 ## Common installation and configuration issues
 
-### Mac OS X
+#### Mac OS X
 If you like to install the latest version of PHP 7.1.x, please unlink the older versions of PHP first. For example, 
 
 `brew unlink php56`
@@ -42,7 +42,7 @@ After these two options have been configured, press `return` to install pear. Wh
 
 If you have problems with pear/pecl, this [checking if PEAR works](http://pear.php.net/manual/en/installation.checking.php) might help.
 
-### Linux
+#### Linux
 -To be updated. Please stay tuned.
 
 <a name="Dockerfiles" />
