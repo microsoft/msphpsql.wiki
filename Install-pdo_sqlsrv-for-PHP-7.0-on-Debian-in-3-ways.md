@@ -8,7 +8,7 @@ apt-get install unixodbc libgss3 odbcinst
 cd /usr/local/src/
 apt-get install devscripts debhelper dh-exec dh-autoreconf libreadline-dev libltdl-dev
 dget -ux http://http.debian.net/debian/pool/main/u/unixodbc/unixodbc_2.3.4-1.dsc
-cd unixodbc-2.3.1/
+cd unixodbc-2.3.4/
 dpkg-buildpackage -uc -us -B
 cp ./exe/odbc_config /usr/local/bin/
 # Save this binary for later
