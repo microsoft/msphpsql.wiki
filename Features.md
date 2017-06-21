@@ -458,6 +458,7 @@ The TNIR connection keyword controls this setting at the connection-string level
 
 **Example: Turning both TNIR and MultisubnetFailover on**
 
+```php
     <?php
     $serverName = "yourservername";
     $username = "yourusername";
@@ -473,3 +474,4 @@ The TNIR connection keyword controls this setting at the connection-string level
         print_r($e->errorInfo);
     }
     ?>
+```
