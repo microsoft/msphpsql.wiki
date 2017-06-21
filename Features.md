@@ -441,4 +441,36 @@ function getColumn( $conn )
 ```
 
 
+<a name="TNIR" />
 
+## Transparent NetworkIP Resolution (TNIR)
+
+Transparent Network IP Resolution is a revision of the existing MultiSubnetFailover feature, available in PHP Driver for SQL Server 4.3, that affects the connection sequence of the driver in the case where the first resolved IP of the hostname does not respond and there are multiple IPs associated with the hostname. It interacts with MultiSubnetFailover to provide the following three connection sequences: 
+
+1. TNIR Enabled & MultiSubnetFailover Disabled:  One IP is attempted, followed by all IPs in parallel
+2. TNIR Enabled & MultiSubnetFailover Enabled:   All IPs are attempted in parallel
+3. TNIR Disabled & MultiSubnetFailover Disabled: All IPs are attempted one after another
+4. TNIR Disabled & MultiSubnetFailover Enabled:  All IPs are attempted in parallel
+
+TNIR is enabled by default, and MultisubnetFailover is Disabled by default.
+
+The TNIR connection keyword controls this setting at the connection-string level.
+
+**Example: Turning both TNIR and MultisubnetFailover on**
+
+    <?php
+    $serverName = "yourservername";
+    $username = "yourusername";
+    $password = "yourpassword";
+    $connectionString = "sqlsrv:Server=$serverName; TransparentNetworkIPResolution=Enabled; MultiSubnetFailover=true";
+    try {
+        $conn = new PDO($connectionString, $username, $password, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+        /* your code */
+        // close the connection
+        $conn = NULL;
+    }
+    catch(PDOException $e) {
+        echo "Connection failed with TNIR $TNIRValue and MultiSubnetFailover $MSFValueStr.\n";
+        print_r($e->errorInfo);
+    }
+    ?>
