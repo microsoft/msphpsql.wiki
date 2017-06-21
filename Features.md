@@ -459,19 +459,19 @@ The TNIR connection keyword controls this setting at the connection-string level
 **Example: Turning both TNIR and MultisubnetFailover on**
 
 ```php
-    <?php
-    $serverName = "yourservername";
-    $username = "yourusername";
-    $password = "yourpassword";
-    $connectionString = "sqlsrv:Server=$serverName; TransparentNetworkIPResolution=Enabled; MultiSubnetFailover=true";
-    try {
-        $conn = new PDO($connectionString, $username, $password, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
-        /* your code */
-        // close the connection
-        $conn = NULL;
-    }
-    catch(PDOException $e) {
-        print_r($e->errorInfo);
-    }
-    ?>
+<?php
+$serverName = "yourservername";
+$username = "yourusername";
+$password = "yourpassword";
+$connectionString = "sqlsrv:Server=$serverName; TransparentNetworkIPResolution=Enabled; MultiSubnetFailover=true";
+try {
+    $conn = new PDO($connectionString, $username, $password, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));
+    /* your code */
+    // close the connection
+    $conn = NULL;
+}
+catch(PDOException $e) {
+    print_r($e->errorInfo);
+}
+?>
 ```
