@@ -470,7 +470,6 @@ The TNIR connection keyword controls this setting at the connection-string level
         $conn = NULL;
     }
     catch(PDOException $e) {
-        echo "Connection failed with TNIR $TNIRValue and MultiSubnetFailover $MSFValueStr.\n";
         print_r($e->errorInfo);
     }
     ?>
