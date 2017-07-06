@@ -116,7 +116,7 @@ On Windows, the underlying ODBC driver supports a third value for the **Authenti
 
 ## Emulate prepare in PDO_SQLSRV driver
 
-When `PDO::ATTR_EMULATE_PREPARES` is on for a prepared statement, the PDO_SQLSRV driver internally replace the placeholders in a SQL query prepared by `PDO::prepare()` with parameters that are bounded with `PDOStatement::bindBparam()`, and a complete SQL string with no placeholders left is sent to the database.
+When `PDO::ATTR_EMULATE_PREPARES` is on for a prepared statement, the PDO_SQLSRV driver internally replaces the placeholders in a SQL query prepared by `PDO::prepare()` with parameters that are bounded with `PDOStatement::bindParam()`, and a complete SQL string with no placeholders left is sent to the database.
 
 For example, 
 1. `$statement = $PDO->prepare("INSERT into Customers (CustomerName, ContactName) VALUES (:cus_name, :con_name)");`
