@@ -4,6 +4,7 @@
 * <a href="#ICR">Idle Connection Resiliency</a>
 * <a href="#sql_variant">Querying sql_variant columns</a>
 * <a href="#pooling">Connection pooling in Linux and Mac</a>
+* <a href="#lastinsertid">lastInsertID</a>
 
 
 
@@ -474,4 +475,126 @@ catch(PDOException $e) {
     print_r($e->errorInfo);
 }
 ?>
+```
+
+<a name="lastinsertid" />
+
+## lastInsertID
+
+Version 5.0 of the Microsoft PHP Drivers for SQL Server changes the behaviour of `PDO::lastInsertID` to be consistent with the behaviour outlined in the PDO documentation. `PDO::lastInsertID` returns the ID of the last inserted sequence or row, and accepts an optional string `$name` as its only parameter:
+```
+public string PDO::lastInsertId ([ string $name = NULL ] )
+```
+The `$name` argument is the identifier of the sequence object for which the ID is returned. 
+
+Before version 5.0 of the drivers, the behaviour was as follows. The `$name` argument was treated as a table name and not a sequence name. Therefore, passing a sequence object to `lastInsertID` produced no output. Passing a table name produced the last inserted ID for that table.
+
+The behaviour in version 5.0 of the drivers is as follows. If the `$name` argument is the name of a sequence object, the ID of the last inserted sequence element is returned.  If `$name` is not supplied, the ID of the last row inserted into the database is returned. If the name of a table is supplied, `lastInsertID` returns an empty string.  
+
+Note that sequences are supported only on SQL Server 2012 and above.
+
+The following example shows how `lastInsertID` works:
+
+```
+<?php
+$server = "myserver";
+$databaseName = "mydatabase";
+$uid = "myusername";
+$pwd = "mypasword";
+
+try{
+    $database = "tempdb";
+    $conn = new PDO("sqlsrv:Server=$server;Database=$databaseName", $uid, $pwd);
+    
+    // One sequence, two tables
+    $tableName1 = 'seqtable1';
+    $tableName2 = 'seqtable2';
+    $sequenceName = 'sequence1';
+
+    $stmt = $conn->query("IF OBJECT_ID('$sequenceName', 'SO') IS NOT NULL DROP SEQUENCE $sequenceName");
+    $sql = "CREATE TABLE $tableName1 (seqnum INTEGER NOT NULL PRIMARY KEY, SomeNumber INT)";
+    $stmt = $conn->query($sql);
+    $sql = "CREATE TABLE $tableName2 (ID INT IDENTITY(1,2), SomeValue char(10))";
+    $stmt = $conn->query($sql);
+
+    $sql = "CREATE SEQUENCE $sequenceName AS INTEGER START WITH 1 INCREMENT BY 1 MINVALUE 1 MAXVALUE 100 CYCLE";
+    $stmt = $conn->query($sql);
+
+    $ret = $conn->exec("INSERT INTO $tableName1 VALUES( NEXT VALUE FOR $sequenceName, 20 )");
+    $ret = $conn->exec("INSERT INTO $tableName1 VALUES( NEXT VALUE FOR $sequenceName, 40 )");
+    $ret = $conn->exec("INSERT INTO $tableName1 VALUES( NEXT VALUE FOR $sequenceName, 60 )");
+    $ret = $conn->exec("INSERT INTO $tableName2 VALUES( '20' )");
+    
+    // return the last sequence number is sequence name is provided
+    $lastSeq1 = $conn->lastInsertId($sequenceName);
+    
+    // defaults to $tableName2 -- because it returns the last inserted id value
+    $lastRow = $conn->lastInsertId();
+        
+    // providing a table name in lastInsertId should return an empty string
+    $lastSeq2 = $conn->lastInsertId($tableName2);
+    
+    echo "Last sequence number = $lastSeq1\n";
+    echo "Last inserted ID     = $lastRow\n";
+    echo "Last inserted ID when a table name is supplied = $lastSeq2\n";
+
+    // One table, two sequences    
+    $tableName = 'seqtable';
+    $sequence1 = 'sequence1';
+    $sequence2 = 'sequenceNeg1';
+    $stmt = $conn->query("IF OBJECT_ID('$sequence1', 'SO') IS NOT NULL DROP SEQUENCE $sequence1");
+    $stmt = $conn->query("IF OBJECT_ID('$sequence2', 'SO') IS NOT NULL DROP SEQUENCE $sequence2");
+    $sql = "CREATE TABLE $tableName (ID INT IDENTITY(1,1), SeqNumInc INTEGER NOT NULL PRIMARY KEY, SomeNumber INT)";
+    $stmt = $conn->query($sql);
+    $sql = "CREATE SEQUENCE $sequence1 AS INTEGER START WITH 1 INCREMENT BY 1 MINVALUE 1 MAXVALUE 100";
+    $stmt = $conn->query($sql);
+
+    $sql = "CREATE SEQUENCE $sequence2 AS INTEGER START WITH 200 INCREMENT BY -1 MINVALUE 101 MAXVALUE 200";
+    $stmt = $conn->query($sql);
+    $ret = $conn->exec("INSERT INTO $tableName VALUES( NEXT VALUE FOR $sequence1, 20 )");
+    $ret = $conn->exec("INSERT INTO $tableName VALUES( NEXT VALUE FOR $sequence2, 180 )");
+    $ret = $conn->exec("INSERT INTO $tableName VALUES( NEXT VALUE FOR $sequence1, 40 )");
+    $ret = $conn->exec("INSERT INTO $tableName VALUES( NEXT VALUE FOR $sequence2, 160 )");
+    $ret = $conn->exec("INSERT INTO $tableName VALUES( NEXT VALUE FOR $sequence1, 60 )");
+    $ret = $conn->exec("INSERT INTO $tableName VALUES( NEXT VALUE FOR $sequence2, 140 )");
+    
+    // return the last sequence number of 'sequence1'
+    $lastSeq1 = $conn->lastInsertId($sequence1);
+
+    // return the last sequence number of 'sequenceNeg1'
+    $lastSeq2 = $conn->lastInsertId($sequence2);
+
+    // providing a table name in lastInsertId should return an empty string
+    $lastSeq3 = $conn->lastInsertId($tableName);
+    
+    echo "Last sequence number of sequence1    = $lastSeq1\n";
+    echo "Last sequence number of sequenceNeg1 = $lastSeq2\n";
+    echo "Last sequence number when a table name is supplied = $lastSeq3\n";
+
+    $stmt = $conn->query("DROP TABLE $tableName1");
+    $stmt = $conn->query("DROP TABLE $tableName2");
+    $stmt = $conn->query("DROP SEQUENCE $sequenceName");
+    $stmt = $conn->query("DROP TABLE $tableName");
+    $stmt = $conn->query("DROP SEQUENCE $sequence1");
+    $stmt = $conn->query("DROP SEQUENCE $sequence2");
+    $stmt = null;
+    
+    $conn = null;
+}
+    catch (Exception $e){
+    echo "Exception $e\n";
+}
+   
+?>
+```
+Expected output:
+```
+Last sequence number = 3
+Last inserted ID     = 1
+Last inserted ID when a table name is supplied =
+
+Last sequence number of sequence1    = 3
+Last sequence number of sequenceNeg1 = 198
+Last sequence number when a table name is supplied = 
+
 ```
