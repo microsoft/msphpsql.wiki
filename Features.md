@@ -615,7 +615,7 @@ $stmt = sqlsrv_prepare( $conn, 'INSERT INTO Table1 (int_column, date_column) VAL
 sqlsrv_execute( $stmt );
 ```
 
-On the other hand, if the user decides to use `sqlsrv_query` for binding parameter, the user **must** provide the `sqlType` that is **identical** to the column datatype. This is because there is no way for the SQLSRV driver to derive the `sqlType` for the user on a non-prepared statement.
+On the other hand, if the user decides to use `sqlsrv_query` for binding parameter, the user **must** provide the [`sqlType`](https://docs.microsoft.com/en-us/sql/connect/php/constants-microsoft-drivers-for-php-for-sql-server#sqlsrv-driver-constants) that is **identical** to the column datatype. This is because there is no way for the SQLSRV driver to derive the `sqlType` for the user on a non-prepared statement.
 
 ```
 $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
