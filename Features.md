@@ -661,8 +661,8 @@ $stmt->execute( $row2 );
 ## Always Encrypted: Limitations
 
 ### Data Types
-money
-smallmoney
+* money
+* smallmoney
 
 ### SQL Commnads
-arithmetic operations
+* arithmetic operations
