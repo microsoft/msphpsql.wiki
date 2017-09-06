@@ -615,12 +615,28 @@ $stmt = sqlsrv_prepare( $conn, 'INSERT INTO Table1 (int_column, date_column) VAL
 sqlsrv_execute( $stmt );
 ```
 
-On the other hand, if the user decides to use `sqlsrv_query` for binding parameter, the user **must** provide the [`sqlType`](https://docs.microsoft.com/en-us/sql/connect/php/constants-microsoft-drivers-for-php-for-sql-server#sqlsrv-driver-constants) that is **identical** to the column datatype. This is because there is no way for the SQLSRV driver to derive the `sqlType` for the user on a non-prepared statement.
+On the other hand, if the user decides to use `sqlsrv_query` for binding parameter, the user **must** provide the [`sqlType`](https://docs.microsoft.com/en-us/sql/connect/php/constants-microsoft-drivers-for-php-for-sql-server#sqlsrv-driver-constants) that is **identical** to the column datatype. This is because there is no way for the SQLSRV driver to derive the `sqlType` for the user on a non-prepared statement. 
 
 ```
 $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
                       array( array( 100, SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_INT), 
                              array( '2002-11-28', SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_DATE )));
+```
+
+If the user attempt to bind parameter with `sqlsrv_query` without specifying the `sqltype`, the SQLSRV driver will attempt to derive the `sqlType` from a non-prepared statement and will return a `Function sequence error`.
+
+```
+$stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
+                      array( array( 100, SQLSRV_PARAM_IN ), array( '2002-11-28', SQLSRV_PARAM_IN )));
+if( $stmt === false )
+{
+    echo "Failed to without specifying the sqlType.\n";
+    print_r( sqlsrv_errors() );    // Function sequence error from ODBC Driver Manager
+}
+else
+{
+    echo "Insertion successful.\n";
+}
 ```
 
 ### Binding Parameter in PDO_SQLSRV Driver
