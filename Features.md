@@ -655,3 +655,14 @@ $stmt->execute();
 $row2 = array( 200, '2001-05-29' );
 $stmt->execute( $row2 );
 ```
+
+<a name="aelimitation" />
+
+## Always Encrypted: Limitations
+
+### Data Types
+money
+smallmoney
+
+### SQL Commnads
+arithmetic operations
