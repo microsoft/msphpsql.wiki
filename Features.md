@@ -603,7 +603,7 @@ Last sequence number when a table name is supplied =
 
 ## Always Encrypted: Bind Parameter
 
-The current AlwaysEncrypted branch of the Microsoft/msphpsql repository contains source code that support basic CRUD functionalities for [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine). One critical difference in performing SQL commands on encrypted columns is that parameterized query **must** be used. Another critical difference is a lot of datatypes conversions that used to be supported are not supported anymore.
+The current AlwaysEncrypted branch of the Microsoft/msphpsql repository contains source code that supports basic CRUD functionalities for [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine). One critical difference in performing SQL commands on encrypted columns is that parameterized query **must** be used. Another critical difference is a lot of datatypes conversions that used to be supported are not supported anymore.
 
 ### Binding Parameter in SQLSRV Driver
 
@@ -625,7 +625,7 @@ $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUE
 
 ### Binding Parameter in PDO_SQLSRV Driver
 
-In the PDO_SQLSRV driver, parameters can be bound individually using [`PDOStatement::bindParam`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam) or bound altogether using [`PDOStatement::Execute`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-execute). Unlike the SQLSRV driver, both options require a prepared statement. The PDO_SQLSRV driver can determine the `sqlType` for the user. Note that the `PDO::PARAM_` type only affects how the input is interpreted on the PHP side, it is not related to the `sqlType`.
+In the PDO_SQLSRV driver, parameters can be bound individually using [`PDOStatement::bindParam`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam) or bound altogether using [`PDOStatement::Execute`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-execute). Unlike the SQLSRV driver, both options require a prepared statement and the PDO_SQLSRV driver can determine the `sqlType` for the user. Note that the `PDO::PARAM_` type only affects how the input is interpreted on the PHP side, it is not related to the `sqlType`.
 
 ```
 $stmt = $conn->prepare( 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)' );
