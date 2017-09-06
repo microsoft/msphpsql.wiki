@@ -664,5 +664,5 @@ $stmt->execute( $row2 );
 * money
 * smallmoney
 
-### SQL Commnads
+### SQL Commands
 * arithmetic operations
