@@ -607,7 +607,7 @@ The current AlwaysEncrypted branch of the Microsoft/msphpsql repository contains
 
 ### Binding Parameter in SQLSRV Driver
 
-In the SQLSRV driver, parameters can be bound in [`sqlsrv_query`](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-query) or [`sqlsrv_prepare`](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-prepare). If the user decides to use `sqlsrv_prepare` for binding parameters, the user is not required to provide the `sqlType`. The SQLSRV driver helps the user determine the `sqlType` behind the scene.
+In the SQLSRV driver, parameters can be bound in [`sqlsrv_query`](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-query) or [`sqlsrv_prepare`](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-prepare). If the user decides to use `sqlsrv_prepare` for binding parameters, the user is not required to provide the `sqlType`. The SQLSRV driver derive the `sqlType` for each parameter behind the scene.
 
 ```
 $stmt = sqlsrv_prepare( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',
@@ -615,7 +615,7 @@ $stmt = sqlsrv_prepare( $conn, 'INSERT INTO Table1 (int_column, date_column) VAL
 sqlsrv_execute( $stmt );
 ```
 
-On the other hand, if the user decides to use `sqlsrv_query` for binding parameter, the user **must** provide the `sqlType` that is **identical** to the column datatype. This is because there is no way for the SQLSRV driver to determine the `sqlType` for the user on a non-prepared statement.
+On the other hand, if the user decides to use `sqlsrv_query` for binding parameter, the user **must** provide the `sqlType` that is **identical** to the column datatype. This is because there is no way for the SQLSRV driver to derive the `sqlType` for the user on a non-prepared statement.
 
 ```
 $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
@@ -625,7 +625,7 @@ $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUE
 
 ### Binding Parameter in PDO_SQLSRV Driver
 
-In the PDO_SQLSRV driver, parameters can be bound individually using [`PDOStatement::bindParam`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam) or bound altogether using [`PDOStatement::Execute`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-execute). Unlike the SQLSRV driver, both options require a prepared statement and the PDO_SQLSRV driver can determine the `sqlType` for the user. Note that the `PDO::PARAM_` type only affects how the input is interpreted on the PHP side, it is not related to the `sqlType`.
+In the PDO_SQLSRV driver, parameters can be bound individually using [`PDOStatement::bindParam`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam) or bound altogether using [`PDOStatement::Execute`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-execute). Unlike the SQLSRV driver, both options require a prepared statement and the PDO_SQLSRV driver can derive the `sqlType` for the user. Note that the `PDO::PARAM_` type only affects how the input is interpreted on the PHP side, it is not related to the `sqlType`.
 
 ```
 $stmt = $conn->prepare( 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)' );
