@@ -17,4 +17,4 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
     1. [Connection pooling in Linux and Mac](https://github.com/Microsoft/msphpsql/wiki/Features#connection-pooling-in-linux-and-mac)
     1. [Transparent Network IP Resolution](https://github.com/Microsoft/msphpsql/wiki/Features#TNIR)
     1. [lastInsertID](https://github.com/Microsoft/msphpsql/wiki/Features#lastinsertid)
-
+    1. [Always Encrypted: Bind Parameter](https://github.com/Microsoft/msphpsql/wiki/Features#aebindparam)
