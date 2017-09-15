@@ -599,6 +599,71 @@ Last sequence number when a table name is supplied =
 
 ```
 
+<a name="alwaysencrypted" />
+
+## Using Always Encrypted with the PHP driver 5.1.0-preview for SQL Server
+
+Always Encrypted allows client application to encrypt data and never reveal the encryption keys or data to the SQL Server. For more information see [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine).
+
+### Prerequisites
+* Configure Always Encrypted in your database. Follow the directions in [Getting Started with Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine#getting-started-with-always-encrypted) to configure Always Encrypted in your database. Currently the php drivers support the Column Master Keys from [Windows Certificate Store](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) or [Custom KeyStore Provider](https://docs.microsoft.com/en-us/sql/connect/odbc/custom-keystore-providers). Once you have set up your trusted key store, create the [Column Master key](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) and [Column Encryption Key](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-using-sql-server-management-studio).
+* MSODBC driver 17 preview (get it from [here](https://github.com/Microsoft/msphpsql/tree/AlwaysEncrypted/ODBC%2017%20binaries%20preview))
+
+### Enabling Always Encrypted in an PHP Application
+
+If you are using Windows Certification Store. Provide the connection keyword `ColumnEncryption`.
+
+SQLSRV:
+```
+$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>'Enabled' );
+$conn = sqlsrv_connect( $server, $connectionInfo );
+```
+PDO_SQLSRV:
+```
+$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; ";
+$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
+```
+
+If you are using Custom KeyStore Provider. Provide the connection keywords `COlumnEncryption`, `CEKeystoreProvider`, `CEKeystoreName`, and `CEKeystoreEncryptKey`.
+
+SQLSRV:
+```
+$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"enabled", "CEKeystoreProvider"=>$ksp_path, "CEKeystoreName"=>$ksp_name, "CEKeystoreEncryptKey"=>$encrypt_key );
+$conn = sqlsrv_connect( $server, $connectionInfo );
+```
+PDO_SQLSRV:
+```
+$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; CEKeystoreProvider = $ksp_path; CEKeystoreName = $ksp_name; CEKeystoreEncryptKey = $encrypt_key; ";
+$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
+```
+
+### Data Insertion
+
+To insert data into an encrypted column, a parameterized query must be used. Parameters can be bound using the SQLSRV and the PDO_SQLSRV driver.
+
+SQLSRV
+```
+$insertSql = "INSERT INTO Table1 (col1, col2) VALUES (?, ?)";
+$stmt = sqlsrv_prepare( $conn, $insertSql, array( 123, "string data in column 2" ));
+sqlsrv_execute( $stmt );
+```
+PDO_SQLSRV
+```
+$insertSql = "INSERT INTO Table1 (col1, col2) VALUES (?, ?)";
+$stmt = $conn->prepare( $insertSql );
+$intcol = 123;
+$varcharcol = "string data in column 2";
+$stmt->bindParam( 1, $intcol );
+$stmt->bindParam( 2, $varcharcol );
+$stmt->execute();
+```
+See more information about binding parameters in [Always Encrypted: Bind Parameter](https://github.com/Microsoft/msphpsql/wiki/Features#aebindparam).
+
+### Fetching Data
+
+When fetching data using the SQLSRV or the PDO_SQLSRV driver, user does not need to do anything different from the usual column encryption disabled connection.
+
+
 <a name="aebindparam" />
 
 ## Always Encrypted: Bind Parameter
