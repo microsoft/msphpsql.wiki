@@ -623,7 +623,7 @@ $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUE
                              array( '2002-11-28', SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_DATE )));
 ```
 
-If the user attempt to bind parameter with `sqlsrv_query` without specifying the `sqltype`, the SQLSRV driver will attempt to derive the `sqlType` from a non-prepared statement and will return a `Function sequence error`.
+If the user attempt to bind parameter with `sqlsrv_query` without specifying the `sqltype`, the SQLSRV driver will return an error asking the user to provide the `sqlType`.
 
 ```
 $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
@@ -631,7 +631,7 @@ $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUE
 if( $stmt === false )
 {
     echo "Failed to without specifying the sqlType.\n";
-    print_r( sqlsrv_errors() );    // Function sequence error from ODBC Driver Manager
+    print_r( sqlsrv_errors() );    // Must return sqltype error
 }
 else
 {
