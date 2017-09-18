@@ -724,6 +724,8 @@ $stmt->execute( $row2 );
 
 ## Always Encrypted: Limitations
 
+The following lists are limitations in SQL Server regarding Always Encrypted that we have discovered when developing the SQLSRV and PDO_SQLSRV drivers.
+
 ### Data Types
 * money
 * smallmoney
