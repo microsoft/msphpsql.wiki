@@ -5,8 +5,7 @@
 * <a href="#sql_variant">Querying sql_variant columns</a>
 * <a href="#pooling">Connection pooling in Linux and Mac</a>
 * <a href="#lastinsertid">lastInsertID</a>
-
-
+* <a href="#driverConnOption">Optional "Driver" Connection option</a>
 
 <a name="AzureAD" />
 
@@ -731,3 +730,28 @@ $stmt->execute( $row2 );
 
 ### SQL Commands
 * arithmetic operations
+
+<a name="driverConnOption" />
+
+## optional "Driver" connection option
+
+SQLSRV and PDO_SQLSRV rely on Microsoft ODBC driver for SQL Server to communicate with SQL Server. 
+
+By default, Connection is established using ODBC driver 13 for SQL Server, if version 13 is not installed on the client machine, SQLSRV drivers attempt to connect to ODBC driver 11 for SQL Server. If version 11 is not installed then the last attempt is gonna be ODBC driver 17 for SQL Server, and upon failure the error "This extension requires the Microsoft ODBC Driver for SQL Server." is thrown.
+
+If you already know the ODBC version installed on your machine, you can set the "Driver" option as below.
+
+SQLSRV: 
+```
+$connectionOptions = array("Database"=>$database,"UID"=>$userName, "PWD"=>$userPassword, "Driver"=>"ODBC Driver 17 for SQL Server");
+$conn = sqlsrv_connect($server, $connectionOptions);
+```
+PDO_SQLSRV:
+
+```
+ $connectionOptions = "Driver = ODBC Driver 17 for SQL Server";
+ $conn = new PDO( "sqlsrv:server = $server ; $connectionOptions", $uid, $pwd );
+```
+
+Note that valid values are "ODBC Driver 17 for SQL Server", "ODBC Driver 13 for SQL Server", and "ODBC Driver 11 for SQL Server".
+### 
