@@ -20,4 +20,5 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
     1. [Using Always Encrypted with the PHP driver 5.1.0-preview for SQL Server](https://github.com/Microsoft/msphpsql/wiki/Features#aebindparam)
     1. [Always Encrypted: Bind Parameter](https://github.com/Microsoft/msphpsql/wiki/Features#aebindparam)
     1. [Always Encrypted: Limitations](https://github.com/Microsoft/msphpsql/wiki/Features#aelimitation)
+    1. [Optional "Driver" connection option](https://github.com/Microsoft/msphpsql/wiki/Features#driverConnOption)
 
