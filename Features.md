@@ -5,6 +5,9 @@
 * <a href="#sql_variant">Querying sql_variant columns</a>
 * <a href="#pooling">Connection pooling in Linux and Mac</a>
 * <a href="#lastinsertid">lastInsertID</a>
+* <a href="#alwaysencrypted">Using Always Encrypted with the PHP driver 5.1.0-preview for SQL Server</a>
+* <a href="#aebindparam">Always Encrypted: Bind Parameter</a>
+* <a href="#aelimitation">Always Encrypted: Limitations</a>
 * <a href="#driverConnOption">Optional "Driver" Connection option</a>
 
 <a name="AzureAD" />
@@ -724,7 +727,14 @@ $stmt->execute( $row2 );
 
 ## Always Encrypted: Limitations
 
-The following lists are limitations in SQL Server regarding Always Encrypted that we have discovered when developing the SQLSRV and PDO_SQLSRV drivers.
+The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV drivers regarding Always Encrypted.
+
+### SQLSRV
+* `sqlsrv_query` for binding parameters without specifying the sqltype
+
+### PDO_SQLSRV
+* `PDO::SQLSRV_ATTR_DIRECT_QUERY` statement attribute specified in a parameterized query
+* `PDO::ATTR_EMULATE_PREPARE` statement attribute specified in a parameterized query
 
 ### Data Types
 * money
