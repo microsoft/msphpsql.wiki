@@ -732,6 +732,8 @@ The following lists are limitations in SQL Server regarding Always Encrypted tha
 
 ### SQL Commands
 * arithmetic operations
+* pattern matching operations (e.g., LIKE operator)
+* greater/less than
 
 <a name="driverConnOption" />
 
