@@ -223,7 +223,7 @@ Following are instructions for installing ODBC driver 17  and the command line u
 
 #### Red Hat 7
 
-```
+```shell
 yes | sudo yum install -y unixODBC-devel autoconf
 
 # get ODBC driver 13.1
@@ -243,7 +243,7 @@ sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 
 #### SUSE 12
 
-```
+```shell
 yes | sudo zypper install -y unixODBC-devel
 
 # get ODBC driver 13.1
@@ -264,7 +264,7 @@ sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 
 #### Ubuntu 16.04
 
-```
+```shell
 yes | sudo apt-get install -y unixodbc-dev
 
 # get ODBC driver 13.1
@@ -286,7 +286,7 @@ sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 
 #### Debian 8
 
-```
+```shell
 yes | sudo apt-get install -y unixodbc-dev
 
 sudo bash -c "curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -"
