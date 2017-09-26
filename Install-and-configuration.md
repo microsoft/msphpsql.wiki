@@ -2,6 +2,7 @@
 * <a href="#EndToEnd">End to End Installation instructions</a> 
 * <a href="#FAQissues">Common installation and configuration issues</a>
 * <a href="#Dockerfiles">Docker files</a>
+* <a href="#ODBC17">ODBC 17 Linux Installation</a>
     
 
 
@@ -212,3 +213,95 @@ Originally created by [Remco](https://github.com/rpander93)
         && echo "extension=pdo_sqlsrv.so" > /usr/local/etc/php/conf.d/pdo_sqlsrv.ini
 ```
 
+<a name="ODBC17" />
+
+## ODBC 17 Linux Installation
+
+The ODBC driver 17 preview binaries are required to use column encryption with the PHP drivers for SQL Server. The binaries are provided [here](https://github.com/Microsoft/msphpsql/tree/dev/ODBC%2017%20binaries%20preview) for Red Hat 7, Ubuntu 16, Debian 8, and SUSE 12, along with the SQL Server command line utilities.
+
+Following are instructions for installing ODBC driver 17  and the command line utilities on each Linux platform. We recommend installing the packaged version of ODBC driver 13 first to provide the dependencies for ODBC 17, and then removing version 13 and installing 17 using the binaries provided on Github.
+
+#### Red Hat 7
+
+```
+yes | sudo yum install -y unixODBC-devel autoconf
+
+# get ODBC driver 13.1
+sudo bash -c "curl -s https://packages.microsoft.com/config/rhel/7/prod.repo > /etc/yum.repos.d/mssql-release.repo"
+yes | sudo ACCEPT_EULA=Y yum install -y msodbcsql mssql-tools
+
+# now remove ODBC driver 13.1, then download and install 17 from Github
+yes | sudo yum remove -y msodbcsql mssql-tools
+
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Red%20Hat%207/msodbcsql-17.0.0.1-1.x86_64.rpm
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Red%20Hat%207/mssql-tools-17.0.0.1-1.x86_64.rpm
+yes | sudo ACCEPT_EULA=Y yum localinstall -y msodbcsql-17.0.0.1-1.x86_64.rpm
+yes | sudo ACCEPT_EULA=Y yum localinstall -y mssql-tools-17.0.0.1-1.x86_64.rpm
+
+sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
+```
+
+#### SUSE 12
+
+```
+yes | sudo zypper install -y unixODBC-devel
+
+# get ODBC driver 13.1
+sudo bash -c "zypper ar https://packages.microsoft.com/config/sles/12/prod.repo" && true
+sudo zypper refresh
+yes | sudo ACCEPT_EULA=Y zypper install -y msodbcsql mssql-tools
+
+# now remove ODBC driver 13.1, then download and install 17 from Github
+yes | sudo zypper remove -y msodbcsql mssql-tools
+
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/SUSE%2012/msodbcsql-17.0.0.1-1.x86_64.rpm
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/SUSE%2012/mssql-tools-17.0.0.1-1.x86_64.rpm
+yes | sudo ACCEPT_EULA=Y zypper install -y msodbcsql-17.0.0.1-1.x86_64.rpm
+yes | sudo ACCEPT_EULA=Y zypper install -y mssql-tools-17.0.0.1-1.x86_64.rpm
+
+sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
+```
+
+#### Ubuntu 16.04
+
+```
+yes | sudo apt-get install -y unixodbc-dev
+
+# get ODBC driver 13.1
+sudo bash -c "curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -"
+sudo bash -c "curl https://packages.microsoft.com/config/ubuntu/16.04/prod.list > /etc/apt/sources.list.d/mssql-release.list"
+sudo apt-get update
+yes | sudo ACCEPT_EULA=Y apt-get install -y msodbcsql mssql-tools
+
+# now remove ODBC driver 13.1, then download and install 17 from Github
+yes | sudo apt-get purge -y mssql-tools msodbcsql 
+
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Ubuntu%2016/msodbcsql_17.0.0.1-1_amd64.deb
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Ubuntu%2016/mssql-tools_17.0.0.1-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i msodbcsql_17.0.0.1-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.1-1_amd64.deb
+
+sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
+```
+
+#### Debian 8
+
+```
+yes | sudo apt-get install -y unixodbc-dev
+
+sudo bash -c "curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -"
+sudo bash -c "curl https://packages.microsoft.com/config/debian/8/prod.list > /etc/apt/sources.list.d/mssql-release.list"
+sudo apt-get update
+
+# There is no mssql-tools package for Debian available via repository
+sudo ACCEPT_EULA=Y apt-get install msodbcsql
+
+# now remove ODBC driver 13.1, then download and install 17 from Github
+yes | sudo apt-get purge -y msodbcsql 
+      
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%208/msodbcsql_17.0.0.1-1_amd64.deb
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%208/mssql-tools_17.0.0.1-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i msodbcsql_17.0.0.1-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.1-1_amd64.deb
+sudo ln -fsv /opt/mssql-tools/bin/* /usr/bin
+```
