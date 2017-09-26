@@ -740,6 +740,7 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 * money
 * smallmoney
 * xml
+* image
 
 ### SQL Commands
 * arithmetic operations
