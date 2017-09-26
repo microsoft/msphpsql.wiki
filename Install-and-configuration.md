@@ -217,7 +217,7 @@ Originally created by [Remco](https://github.com/rpander93)
 
 ## ODBC 17 Linux Installation
 
-The ODBC driver 17 preview binaries are required to use column encryption with the PHP drivers for SQL Server. The binaries are provided [here](https://github.com/Microsoft/msphpsql/tree/dev/ODBC%2017%20binaries%20preview) for Red Hat 7, Ubuntu 16, Debian 8, and SUSE 12, along with the SQL Server command line utilities.
+The ODBC driver 17 preview binaries are required to use the Always Encrypted feature with the PHP drivers for SQL Server. The binaries are provided [here](https://github.com/Microsoft/msphpsql/tree/dev/ODBC%2017%20binaries%20preview) for Red Hat 7, Ubuntu 16, Debian 8, and SUSE 12, along with the SQL Server command line utilities.
 
 Following are instructions for installing ODBC driver 17  and the command line utilities on each Linux platform. We recommend installing the packaged version of ODBC driver 13 first to provide the dependencies for ODBC 17, and then removing version 13 and installing 17 using the binaries provided on Github.
 
