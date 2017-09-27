@@ -731,10 +731,12 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 
 ### SQLSRV
 * `sqlsrv_query` for binding parameters without specifying the sqltype
+* Scrollable cursor
 
 ### PDO_SQLSRV
 * `PDO::SQLSRV_ATTR_DIRECT_QUERY` statement attribute specified in a parameterized query
 * `PDO::ATTR_EMULATE_PREPARE` statement attribute specified in a parameterized query
+* Scrollable cursor
 
 ### Data Types
 * money
@@ -746,6 +748,7 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 * arithmetic operations
 * pattern matching operations (e.g., LIKE operator)
 * greater/less than
+* ORDER BY
 
 <a name="driverConnOption" />
 
