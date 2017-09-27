@@ -754,11 +754,11 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 
 ## optional "Driver" connection option
 
-SQLSRV and PDO_SQLSRV rely on Microsoft ODBC driver for SQL Server to communicate with SQL Server. 
+SQLSRV and PDO_SQLSRV rely on Microsoft ODBC Driver for SQL Server to communicate with SQL Server. 
 
-By default, Connection is established using ODBC driver 13 for SQL Server, if version 13 is not installed on the client machine, SQLSRV drivers attempt to connect to ODBC driver 11 for SQL Server. If version 11 is not installed then the last attempt is gonna be ODBC driver 17 for SQL Server, and upon failure the error "This extension requires the Microsoft ODBC Driver for SQL Server." is thrown.
+By default, a connection is established using ODBC Driver 13 for SQL Server. If version 13 is not installed on the client machine, SQLSRV drivers attempt to connect to ODBC Driver 11 for SQL Server. If version 11 is not installed, then the last attempt is ODBC Driver 17 for SQL Server, and upon failure the exception "This extension requires the Microsoft ODBC Driver for SQL Server." is thrown.
 
-If you already know the ODBC version installed on your machine, you can set the "Driver" option as below.
+If you already know which ODBC Driver is installed on your machine, you can set the "Driver" option as below.
 
 SQLSRV: 
 ```
