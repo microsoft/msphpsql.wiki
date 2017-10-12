@@ -816,7 +816,8 @@ Therefore, to ensure that the accuracy is preserved when binding decimals as par
 ```
 $input = 9223372036854.80000;
 $stmt = $conn->prepare("INSERT INTO $tbname (col) VALUES (?)");
-// by default it is PDO::PARAM_STR, rounding of the input value occurs if PDO::PARAM_INT is specified
+// by default it is PDO::PARAM_STR, rounding of the input value 
+// occurs if PDO::PARAM_INT is specified
 $stmt->bindParam(1, $input);    
 $stmt->execute();
 ```
