@@ -9,6 +9,9 @@
 * <a href="#aebindparam">Always Encrypted: Bind Parameter</a>
 * <a href="#aelimitation">Always Encrypted: Limitations</a>
 * <a href="#driverConnOption">Optional "Driver" Connection option</a>
+* <a href="#decimalParams">Binding Decimals as Parameters</a>
+
+## 
 
 <a name="AzureAD" />
 
@@ -755,7 +758,7 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 
 <a name="driverConnOption" />
 
-## optional "Driver" connection option
+## Optional "Driver" connection option
 
 SQLSRV and PDO_SQLSRV rely on Microsoft ODBC Driver for SQL Server to communicate with SQL Server. 
 
@@ -776,4 +779,53 @@ PDO_SQLSRV:
 ```
 
 Note that valid values are "ODBC Driver 17 for SQL Server", "ODBC Driver 13 for SQL Server", and "ODBC Driver 11 for SQL Server".
-### 
+
+<a name="decimalParams" />
+
+## Binding Decimals as Parameters
+
+Both SQLSRV and PDO_SQLSRV support binding decimals as parameters (see the examples in [sqlsrv_query](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-query) and [PDOStatement::bindParam](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam)).
+
+However, PHP has warned that floating point numbers have [limited precision](http://php.net/manual/en/language.types.float.php). To illustrate, see the following scenario:
+
+```
+<?php
+
+$number = 0.00001;
+$format_number = number_format($number, 5);
+
+var_dump($format_number);
+
+$number = 999999999999.99999;
+$format_number = number_format($number, 5);
+
+var_dump($format_number);
+?>
+```
+
+The output is 
+
+```
+string(7) "0.00001"
+string(23) "1,000,000,000,000.00000"
+```
+
+Therefore, to ensure that the accuracy is preserved when binding decimals as parameters, it is recommended to use strings as inputs. Below are some examples: 
+
+### PDO_SQLSRV
+```
+$input = 9223372036854.80000;
+$stmt = $conn->prepare("INSERT INTO $tbname (col) VALUES (?)");
+// by default it is PDO::PARAM_STR, rounding of the input value occurs if PDO::PARAM_INT is specified
+$stmt->bindParam(1, $input);    
+$stmt->execute();
+```
+
+### SQLSRV
+```
+$input = "9223372036854.80000";
+$params = array($input);
+$stmt = sqlsrv_prepare($conn, "INSERT INTO $tbname (col) VALUES (?)", $params);
+sqlsrv_execute($stmt);
+```
+
