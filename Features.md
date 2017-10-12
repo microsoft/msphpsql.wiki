@@ -830,3 +830,4 @@ $stmt = sqlsrv_prepare($conn, "INSERT INTO $tbname (col) VALUES (?)", $params);
 sqlsrv_execute($stmt);
 ```
 
+The above suggestion applies to [decimal and numeric](https://docs.microsoft.com/en-us/sql/t-sql/data-types/decimal-and-numeric-transact-sql) data types in SQL Server.
