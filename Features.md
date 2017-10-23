@@ -793,23 +793,21 @@ However, PHP has warned that floating point numbers have [limited precision](htt
 ```
 <?php
 
-$number = 0.00001;
-$format_number = number_format($number, 5);
-
-var_dump($format_number);
-
 $number = 999999999999.99999;
-$format_number = number_format($number, 5);
+printf("%f", $number);
+echo PHP_EOL;
 
-var_dump($format_number);
+$number = 9223372036854.80000;
+printf("%f", $number);
+echo PHP_EOL;
 ?>
 ```
 
 The output is 
 
 ```
-string(7) "0.00001"
-string(23) "1,000,000,000,000.00000"
+1000000000000.000000
+9223372036854.800781
 ```
 
 Therefore, to ensure that the accuracy is preserved when binding decimals as parameters, it is recommended to use strings as inputs. Below are some examples: 
