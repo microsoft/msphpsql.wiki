@@ -751,6 +751,7 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 * ntext
 * xml
 * image
+* sql_variant
 
 ### SQL Commands
 * arithmetic operations
