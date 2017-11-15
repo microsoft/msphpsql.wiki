@@ -1,18 +1,10 @@
 ## Contents
-* <a href="#EndToEnd">End to End Installation instructions</a> 
-* <a href="#FAQissues">Common installation and configuration issues</a>
-* <a href="#Dockerfiles">Docker files</a>
-* <a href="#ODBC17">ODBC 17 Linux Installation</a>
-    
-
-
-
-
-<a name="EndToEnd" />
+* [End to End Installation instructions](#end-to-end-installation-instructions)
+* [Common installation and configuration issues](#common-installation-and-configuration-issues)
+* [Docker files](#docker-files)
+* [ODBC 17 Linux Installation](#odbc-17-linux-installation)
 
 ## End to End Installation instructions
-
-<a name="FAQissues" />
 
 ## Common installation and configuration issues
 
@@ -45,8 +37,6 @@ If you have problems with pear/pecl, this [checking if PEAR works](http://pear.p
 
 #### Linux
 -To be updated. Please stay tuned.
-
-<a name="Dockerfiles" />
 
 ## Docker files
 
@@ -212,9 +202,6 @@ Originally created by [Remco](https://github.com/rpander93)
         && printf "; priority=20\nextension=/usr/lib/php/20160303/pdo_sqlsrv.so" | tee /etc/php/7.1/mods-available/pdo_sqlsrv.ini \
         && echo "extension=pdo_sqlsrv.so" > /usr/local/etc/php/conf.d/pdo_sqlsrv.ini
 ```
-
-<a name="ODBC17" />
-
 ## ODBC 17 Linux Installation
 
 The ODBC driver 17 preview binaries are required to use the Always Encrypted feature with the PHP drivers for SQL Server. The binaries are provided [here](https://github.com/Microsoft/msphpsql/tree/dev/ODBC%2017%20binaries%20preview) for Red Hat 7, Ubuntu 16, Debian 8, and SUSE 12, along with the SQL Server command line utilities.
