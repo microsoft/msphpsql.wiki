@@ -1,8 +1,8 @@
 ## Contents
-* [End to End Installation instructions](#end-to-end-installation-instructions)
-* [Common installation and configuration issues](#common-installation-and-configuration-issues)
-* [Docker files](#docker-files)
-* [ODBC 17 Linux Installation](#odbc-17-linux-installation)
+* [End to End Installation instructions](#user-content-end-to-end-installation-instructions)
+* [Common installation and configuration issues](#user-content-common-installation-and-configuration-issues)
+* [Docker files](#user-content-docker-files)
+* [ODBC 17 Linux Installation](#user-content-odbc-17-linux-installation)
 
 ## End to End Installation instructions
 
