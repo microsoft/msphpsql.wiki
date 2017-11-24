@@ -758,6 +758,7 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 * pattern matching operations (e.g., LIKE operator)
 * greater/less than
 * ORDER BY
+* CLUSTERED INDEX on randomized encrypted columns
 
 <a name="driverConnOption" />
 
