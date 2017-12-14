@@ -739,7 +739,7 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 ### SQLSRV
 * `sqlsrv_query` for binding parameters without specifying the sqltype
 * Scrollable cursor
-* binding parameters in a batch of SQL statements
+* binding parameters in a batch of SQL statements with `sqlsrv_prepare`
 
 ### PDO_SQLSRV
 * `PDO::SQLSRV_ATTR_DIRECT_QUERY` statement attribute specified in a parameterized query
