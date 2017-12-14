@@ -204,9 +204,9 @@ Originally created by [Remco](https://github.com/rpander93)
 ```
 ## ODBC 17 Linux Installation
 
-The ODBC driver 17 preview binaries are required to use the Always Encrypted feature with the PHP drivers for SQL Server. The binaries are provided [here](https://github.com/Microsoft/msphpsql/tree/dev/ODBC%2017%20binaries%20preview) for Red Hat 7, Ubuntu 16, Debian 8, and SUSE 12, along with the SQL Server command line utilities.
+The ODBC driver 17 preview binaries are required to use the Always Encrypted feature with the PHP drivers for SQL Server. They are also required for the Ubuntu 17 and Debian 9 platforms. The binaries are provided [here](https://github.com/Microsoft/msphpsql/tree/dev/ODBC%2017%20binaries%20preview) for Red Hat 7, Ubuntu 16 and 17, Debian 8 and 9, and SUSE 12, along with the SQL Server command line utilities.
 
-Following are instructions for installing ODBC driver 17  and the command line utilities on each Linux platform. We recommend installing the packaged version of ODBC driver 13 first to provide the dependencies for ODBC 17, and then removing version 13 and installing 17 using the binaries provided on Github.
+The following are instructions for installing ODBC driver 17  and the command line utilities on each Linux platform. We recommend installing the packaged version of ODBC driver 13 first to provide the dependencies for ODBC 17, and then removing version 13 and installing 17 using the binaries provided on Github.
 
 #### Red Hat 7
 
@@ -249,7 +249,7 @@ yes | sudo ACCEPT_EULA=Y zypper install -y mssql-tools-17.0.0.1-1.x86_64.rpm
 sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 ```
 
-#### Ubuntu 16.04
+#### Ubuntu 16.04 and 17.10
 
 ```shell
 yes | sudo apt-get install -y unixodbc-dev
@@ -271,7 +271,7 @@ sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.1-1_amd64.deb
 sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 ```
 
-#### Debian 8
+#### Debian 8 and 9
 
 ```shell
 yes | sudo apt-get install -y unixodbc-dev
