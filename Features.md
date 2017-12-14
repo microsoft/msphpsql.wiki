@@ -728,6 +728,7 @@ $stmt->execute( $row2 );
 
 When preparing a statement using `PDO::prepare`, user can set `PDO::SQLSRV_ATTR_DIRECT_QUERY` to true. When this attribute is set to true, the behaviour becomes similar to `sqlsrv_query` (i.e., the statement is not prepare, it is directed executed, and the PDO_SQLSRV driver cannot derive the `sqlType`). Unlike `sqlsrv_query` however, `PDO::prepare` does not have an option to let the user provide a `sqlType`. Thus `PDO::SQLSRV_ATTR_DIRECT_QUERY` is not supported for Column Encryption enabled connection.
 
+Note that binding parameters in a batch of Transact-SQL statements is not supported.
 
 <a name="aelimitation" />
 
