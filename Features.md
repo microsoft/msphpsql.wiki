@@ -763,6 +763,7 @@ The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV 
 * ORDER BY
 * CLUSTERED INDEX on randomized encrypted columns
 * SPARSE column set
+* parameters in the SELECT list
 
 <a name="driverConnOption" />
 
