@@ -736,15 +736,17 @@ Note that binding parameters in a batch of Transact-SQL statements is not suppor
 
 The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV drivers regarding Always Encrypted.
 
+### SQLSRV and PDO_SQLSRV
+* Scrollable cursor
+* non-UTF8 locales in Linux and macOS
+
 ### SQLSRV
 * `sqlsrv_query` for binding parameters without specifying the sqltype
-* Scrollable cursor
 * binding parameters in a batch of SQL statements with `sqlsrv_prepare`
 
 ### PDO_SQLSRV
 * `PDO::SQLSRV_ATTR_DIRECT_QUERY` statement attribute specified in a parameterized query
 * `PDO::ATTR_EMULATE_PREPARE` statement attribute specified in a parameterized query
-* Scrollable cursor
 * binding parameters in a batch of SQL statements
 
 ### Data Types
