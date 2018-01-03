@@ -264,9 +264,9 @@ yes | sudo ACCEPT_EULA=Y apt-get install -y msodbcsql mssql-tools
 yes | sudo apt-get purge -y mssql-tools msodbcsql 
 
 wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Ubuntu%2016/msodbcsql_17.0.0.5-1_amd64.deb
-wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Ubuntu%2016/mssql-tools_17.0.0.1-1_amd64.deb
-sudo ACCEPT_EULA=Y dpkg -i msodbcsql_17.0.0.1-1_amd64.deb
-sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.1-1_amd64.deb
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Ubuntu%2016/mssql-tools_17.0.0.5-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i msodbcsql_17.0.0.5-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.5-1_amd64.deb
 
 sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 ```
