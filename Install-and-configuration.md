@@ -271,7 +271,29 @@ sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.5-1_amd64.deb
 sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 ```
 
-#### Debian 8 and 9
+#### Debian 8
+
+```shell
+yes | sudo apt-get install -y unixodbc-dev
+
+sudo bash -c "curl https://packages.microsoft.codm/keys/microsoft.asc | apt-key add -"
+sudo bash -c "curl https://packages.microsoft.com/config/debian/8/prod.list > /etc/apt/sources.list.d/mssql-release.list"
+sudo apt-get update
+
+# There is no mssql-tools package for Debian available via repository
+sudo ACCEPT_EULA=Y apt-get install msodbcsql
+
+# now remove ODBC driver 13.1, then download and install 17 from Github
+yes | sudo apt-get purge -y msodbcsql 
+      
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%208/msodbcsql_17.0.0.5-1_amd64.deb
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%208//mssql-tools_17.0.0.5-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i msodbcsql_17.0.0.5-1_amd64.deb
+sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.5-1_amd64.deb
+sudo ln -fsv /opt/mssql-tools/bin/* /usr/bin
+```
+
+#### Debian 9
 
 ```shell
 yes | sudo apt-get install -y unixodbc-dev
@@ -286,8 +308,8 @@ sudo ACCEPT_EULA=Y apt-get install msodbcsql
 # now remove ODBC driver 13.1, then download and install 17 from Github
 yes | sudo apt-get purge -y msodbcsql 
       
-wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%208/msodbcsql_17.0.0.5-1_amd64.deb
-wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%20`grep -oe '^[0-9]' /etc/debian_version`/msodbcsql_17.0.0.5-1_amd64.deb
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%209/msodbcsql_17.0.0.5-1_amd64.deb
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%209//mssql-tools_17.0.0.5-1_amd64.deb
 sudo ACCEPT_EULA=Y dpkg -i msodbcsql_17.0.0.5-1_amd64.deb
 sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.5-1_amd64.deb
 sudo ln -fsv /opt/mssql-tools/bin/* /usr/bin
