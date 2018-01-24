@@ -103,7 +103,7 @@ RUN sudo apt-get install -y whiptail \
     unixodbc libgss3 odbcinst devscripts debhelper dh-exec dh-autoreconf libreadline-dev libltdl-dev \
     && dget -u -x http://http.debian.net/debian/pool/main/u/unixodbc/unixodbc_2.3.1-3.dsc \
     && cd unixodbc-*/ \
-    && dpkg-buildpackage -uc -us -B \
+De    && dpkg-buildpackage -uc -us -B \
     && sudo cp -v ./exe/odbc_config /usr/local/bin/
 
 # Fake uname for install.sh
@@ -287,7 +287,7 @@ sudo ACCEPT_EULA=Y apt-get install msodbcsql
 yes | sudo apt-get purge -y msodbcsql 
       
 wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%208/msodbcsql_17.0.0.5-1_amd64.deb
-wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%208/mssql-tools_17.0.0.5-1_amd64.deb
+wget https://github.com/Microsoft/msphpsql/raw/dev/ODBC%2017%20binaries%20preview/Debian%20`grep -oe '^[0-9]' /etc/debian_version`/msodbcsql_17.0.0.5-1_amd64.deb
 sudo ACCEPT_EULA=Y dpkg -i msodbcsql_17.0.0.5-1_amd64.deb
 sudo ACCEPT_EULA=Y dpkg -i mssql-tools_17.0.0.5-1_amd64.deb
 sudo ln -fsv /opt/mssql-tools/bin/* /usr/bin
