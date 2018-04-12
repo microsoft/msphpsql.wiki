@@ -2,6 +2,7 @@
 
 * [Troubleshooting Connection Issues](#troubleshooting-connection-issues)
 * [PDO Load Ordering Issue](#pdo-load-ordering-issue)
+* [Mismatched PHP modules](#mismatched-php-modules)
 
 ## Troubleshooting Connection Issues
 
@@ -62,3 +63,23 @@ Zend Engine v3.2.0, Copyright (c) 1998-2018 Zend Technologies
 This could happen if your php.ini loads pdo_sqlsrv.so but pdo is loaded with its own pdo.ini file (it is probably named something like 10-pdo.ini). These extension-specific .ini files are loaded after php.ini. .
 
 You could avoid this by putting the pdo_sqlsrv_so in it's own ini file that has a load ordering AFTER pdo.ini.
+
+e.g.
+```
+echo extension=pdo_sqlsrv.so >> `php --ini | grep "Scan for additional .ini files" | sed -e "s|.*:\s*||"`/30-pdo_sqlsrv.ini
+```
+and remove the line ``extension=pdo_sqlsrv.so`` from php.ini
+
+##Mismatched PHP modules
+
+Your installed PHP drivers must match your installed PHP version otherwise you might get an error:
+```
+[~]# php --ini
+PHP Warning:  PHP Startup: pdo_sqlsrv: Unable to initialize module
+Module compiled with module API=20160303
+PHP    compiled with module API=20170718
+These options need to match
+ in Unknown on line 0
+```
+
+This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
