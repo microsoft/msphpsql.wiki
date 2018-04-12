@@ -1,12 +1,14 @@
 ## Contents
 
 * [Troubleshooting Connection Issues](#troubleshooting-connection-issues)
+* [Microsoft ODBC for SQL Server Driver versions](#msodbc-versions)
 * [PDO Load Ordering Issue](#pdo-load-ordering-issue)
 * [Mismatched PHP modules](#mismatched-php-modules)
+* [Connecting to Named Instances](#connecting-to-named-instances)
 
 ## Troubleshooting Connection Issues
 
-Most connection issues are due to the Microsoft ODBC for SQL server driver not being installed properly. You can verify your installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
+Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. You can verify your installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
 
 Use the odbcinst tool to check the path of ODBC configuration files:
 ```
@@ -70,6 +72,9 @@ echo extension=pdo_sqlsrv.so >> `php --ini | grep "Scan for additional .ini file
 ```
 and remove the line ``extension=pdo_sqlsrv.so`` from php.ini
 
+##Microsoft ODBC for SQL Server Driver versions
+Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. if you install msodbcsql without providing a version number then the default version 13.1 will be installed. If you want to install the latest version 17 then you must specify msodbcsql17.
+
 ##Mismatched PHP modules
 
 Your installed PHP drivers must match your installed PHP version otherwise you might get an error:
@@ -83,3 +88,13 @@ These options need to match
 ```
 
 This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
+
+#Connecting to Named Instances
+A port number is required to connect to a named instance or will result in the error:
+```
+Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : Login timeout expired.
+Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : MAX_PROVS: Error Locating Server/Instance Specified [xFFFFFFFF]. .
+Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online..
+
+```
+Please refer to the [MSDN page](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns) for a description on connection to named instances. 
