@@ -5,6 +5,7 @@
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
 * <a href="#connect-to-named-instances">How do I connect to Named Instances?</a>
 * <a href="#odbc-file-not-found">How do I debug the error from unixODBC that ODBC driver is not found?</a>
+* <a href="#where-mssqltools">Where are the mssql-tools I just installed?</a>
 
 ## 
 
@@ -12,7 +13,7 @@
 
 ## How to troubleshoot connection issues
 
-Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. You can verify your installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
+Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. Please verify your ODBC installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
 
 Use the odbcinst tool to check the path of ODBC configuration files:
 ```
@@ -179,4 +180,12 @@ If the driver is in place, use 'ldd' (or 'otool' on macOS) tocheck the library d
 	libfreebl3.so => /lib64/libfreebl3.so (0x00007f0b78e03000)
 ```
 
+<a name="where-mssqltools" />
 
+## Where are the mssql-tools I just installed?
+
+After following instructions to install mssql-tools you will find the tools in /opt/mssql-tools/bin. You may want to add that to your path or link them to /usr/bin if you do not want to specify the full path when executing the tools each time:
+
+```
+sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
+```
