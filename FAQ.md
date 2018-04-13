@@ -1,24 +1,22 @@
 ## Contents
 
-* <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues</a>
+* <a href="test">This is a test</a>
 * <a href="#pdo-load-ordering">What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules</a>
 * <a href="#connect-to-named-instances">How do I connect to Named Instances</a>
 
-###
 
-<a name="troubleshoot-connection-issues"/>
+<a name="test"/>
 
-### How to troubleshoot connection issues
+### This is a test
 
-Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. You can verify your installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
-
-
-
+Blah blah blah..
 
 <a name="#pdo-load-ordering">
 
 ### What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so?
+
+
 
 PDO must be loaded before the PDO_SQLSRV driver otherwise would result in an "Unable to load dynamic library" error msg when running any PHP commands:
 ```
