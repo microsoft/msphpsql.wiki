@@ -4,6 +4,7 @@
 * <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
 * <a href="#connect-to-named-instances">How do I connect to Named Instances?</a>
+* <a href="#odbc-file-not-found">Why do I get an error from unixODBC that ODBC driver is not found when it's there?</a>
 
 ## 
 
@@ -115,5 +116,67 @@ Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : A network-related or in
 
 ```
 Please refer to the [MSDN page](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns) for a description on connection to named instances. 
+
+<a name="odbc-file-not-found" />
+
+## Why do I get an error from unixODBC that ODBC driver is not found when it's there?
+
+If you get the error message:
+```
+SQLSTATE: 01000 Code: 0 Message: [unixODBC][Driver Manager]Can't open lib 'ODBC Driver 13 for SQL Server' : file not found #673
+```
+Verify the driver exists and you have permission to access it:
+```
+[~]$ odbcinst -q -d -n "ODBC Driver 13 for SQL Server"
+[ODBC Driver 13 for SQL Server]
+Description=Microsoft ODBC Driver 13 for SQL Server
+Driver=/opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
+UsageCount=1
+[~]$ ls -l /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
+-rwxr-xr-x. 1 root root 16463370 Jan  3 09:38 /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
+```
+If the driver is in place, use 'ldd' (or 'otool' on macOS) tocheck the library dependencies to make sure all the dependent libraries exist:
+```
+[~]$ ldd /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
+	linux-vdso.so.1 =>  (0x00007fff399d2000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00007f0b7e2d3000)
+	librt.so.1 => /lib64/librt.so.1 (0x00007f0b7e0cb000)
+	libodbcinst.so.2 => /lib64/libodbcinst.so.2 (0x00007f0b7deb8000)
+	libcrypto.so.10 => /lib64/libcrypto.so.10 (0x00007f0b7da57000)
+	libkrb5.so.3 => /lib64/libkrb5.so.3 (0x00007f0b7d76f000)
+	libgssapi_krb5.so.2 => /lib64/libgssapi_krb5.so.2 (0x00007f0b7d521000)
+	libcurl.so.4 => /lib64/libcurl.so.4 (0x00007f0b7d2b8000)
+	libssl.so.10 => /lib64/libssl.so.10 (0x00007f0b7d046000)
+	libuuid.so.1 => /lib64/libuuid.so.1 (0x00007f0b7ce40000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00007f0b7cb38000)
+	libm.so.6 => /lib64/libm.so.6 (0x00007f0b7c836000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007f0b7c61f000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f0b7c403000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007f0b7c040000)
+	/lib64/ld-linux-x86-64.so.2 (0x000055c4bf717000)
+	libltdl.so.7 => /lib64/libltdl.so.7 (0x00007f0b7be35000)
+	libz.so.1 => /lib64/libz.so.1 (0x00007f0b7bc1f000)
+	libk5crypto.so.3 => /lib64/libk5crypto.so.3 (0x00007f0b7b9ec000)
+	libcom_err.so.2 => /lib64/libcom_err.so.2 (0x00007f0b7b7e7000)
+	libkrb5support.so.0 => /lib64/libkrb5support.so.0 (0x00007f0b7b5d9000)
+	libkeyutils.so.1 => /lib64/libkeyutils.so.1 (0x00007f0b7b3d5000)
+	libresolv.so.2 => /lib64/libresolv.so.2 (0x00007f0b7b1ba000)
+	libidn.so.11 => /lib64/libidn.so.11 (0x00007f0b7af87000)
+	libssh2.so.1 => /lib64/libssh2.so.1 (0x00007f0b7ad5d000)
+	libssl3.so => /lib64/libssl3.so (0x00007f0b7ab10000)
+	libsmime3.so => /lib64/libsmime3.so (0x00007f0b7a8e9000)
+	libnss3.so => /lib64/libnss3.so (0x00007f0b7a5bf000)
+	libnssutil3.so => /lib64/libnssutil3.so (0x00007f0b7a391000)
+	libplds4.so => /lib64/libplds4.so (0x00007f0b7a18d000)
+	libplc4.so => /lib64/libplc4.so (0x00007f0b79f88000)
+	libnspr4.so => /lib64/libnspr4.so (0x00007f0b79d49000)
+	liblber-2.4.so.2 => /lib64/liblber-2.4.so.2 (0x00007f0b79b3a000)
+	libldap-2.4.so.2 => /lib64/libldap-2.4.so.2 (0x00007f0b798e6000)
+	libselinux.so.1 => /lib64/libselinux.so.1 (0x00007f0b796be000)
+	libsasl2.so.3 => /lib64/libsasl2.so.3 (0x00007f0b794a0000)
+	libpcre.so.1 => /lib64/libpcre.so.1 (0x00007f0b7923e000)
+	libcrypt.so.1 => /lib64/libcrypt.so.1 (0x00007f0b79007000)
+	libfreebl3.so => /lib64/libfreebl3.so (0x00007f0b78e03000)
+```
 
 
