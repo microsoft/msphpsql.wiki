@@ -6,7 +6,7 @@
 * <a href="#connect-to-named-instances">How do I connect to Named Instances</a>
 
 
-<a name="test"/>
+<a name="#test"/>
 
 ### This is a test
 
