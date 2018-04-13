@@ -21,7 +21,9 @@ dafd
 <a name="Emulate" />
 
 ## Emulate prepare in PDO_SQLSRV driver
+
 adsa
+
 
 <a name="#ICR" />
 
