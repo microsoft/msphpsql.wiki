@@ -22,14 +22,14 @@ dafd
 adsa
 
 
-<a name="#Wtf"/>
+<a name="#Wtf" />
 
 ## WTF is this
 
 Blah blah blah..
 
 
-<a name="#pdo">
+<a name="#pdo" />
 
 ## What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so?
 
@@ -53,7 +53,7 @@ echo extension=pdo_sqlsrv.so >> `php --ini | grep "Scan for additional .ini file
 and remove the line ``extension=pdo_sqlsrv.so`` from php.ini
 
 
-<a name="#mismatched-php-modules"/>
+<a name="#mismatched-php-modules" />
 
 ## Why do I get an error about mismatched PHP modules
 
@@ -70,7 +70,7 @@ These options need to match
 This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
 
 
-<a name="#connect-to-named-instances"/>
+<a name="#connect-to-named-instances" />
 
 ## How do I connect to Named Instances
 
