@@ -7,6 +7,8 @@
 * <a href="#odbc-file-not-found">How do I debug the error from unixODBC that ODBC driver is not found?</a>
 * <a href="#where-mssqltools">Where are the mssql-tools I just installed?</a>
 * <a href="#sql-include-not-found">Why am I getting a "sql.h not found" error when compiling the PHP driver?</a>
+* <a href="#macos-upgrade-php">How do I upgrade PHP on macOS?</a>
+* <a href="#pear-install-macos">How do I install pear on macOS?</a>
 
 ## 
 
@@ -196,4 +198,39 @@ sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 ## Why am I getting a "sql.h not found" error when compiling the PHP driver?
 
 The PHP driver requires the unixODBC-dev (or unixODBC-devel package depending on platform) package for compilation. Please see the [Linux and macOS Installation Tutorial for the Microsoft Drivers for PHP for SQL ](https://docs.microsoft.com/en-us/sql/connect/php/installation-tutorial-linux-mac) for installation instructions.
+
+<a name="macos-upgrade-php" />
+
+## How do I upgrade PHP on macOS?
+
+Before upgrading to the latest PHP, please unlink the older versions of PHP first. For example, 
+
+`brew unlink php56`
+
+`brew unlink php71`
+
+If you already have an older version of PHP 7.2.x installed, such as PHP 7.2.0, and want to upgrade to the latest version, then you will need to `brew upgrade --cleanup php72` (likewise with PHP 7.1.x).
+
+
+<a name="pear-install-macos" />
+
+## How do I install pear on macOS?
+
+If `brew install php72 --with-pear` or `brew install php72 --with-pear` fails, one possible reason is you have pear installed previously but not using `brew`. In this case, you can uninstall pear or simply install PHP using brew without the `--with-pear` option. Then, after PHP is successfully installed, take the following steps to install pear:
+
+`curl -O http://pear.php.net/go-pear.phar`
+
+`sudo php -d detect_unicode=0 go-pear.phar`
+
+You will see a list of options of where to install pear, so
+1. Type `1` and hit `return`
+2. Type `/usr/local/pear`
+
+The above step changes the installation base for pear. Then the next step is to change where pear's binaries go:
+1. Type `4` and hit `return`
+2. Type `/usr/local/bin`
+
+After these two options have been configured, press `return` to install pear. When the installation is complete, type `pear version` and see if it's linked with the latest PHP version (`php -v`). For details, please read the [Getting PEAR package](http://pear.php.net/manual/en/installation.getting.php).
+
+If you have problems with pear/pecl, this [checking if PEAR works](http://pear.php.net/manual/en/installation.checking.php) might help.
 
