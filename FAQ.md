@@ -1,12 +1,15 @@
 ## Contents
 
-* [How to troubleshooting connection issues](#troubleshooting-connection-issues)
-* [What is the default version for Microsoft ODBC Driver for SQL Server](#msodbcsql-versions)
-* [PDO Load Ordering Issue](#pdo-load-ordering-issue)
-* [Why do I get an error about mismatched PHP modules?](#mismatched-php-modules)
-* [How do I connecting to Named Instances?](#connecting-to-named-instances)
+* <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues</a>
+* <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
+* <a href="#pdo-load-ordering-issue">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
+* <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
+* <a href="#connecting-to-named-instances">How do I connect to Named Instances?</a>
 
-## How to troubleshooting connection issues
+## 
+<a name="troubleshoot-connection-issues"/>
+
+## How to troubleshoot connection issues
 
 Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. You can verify your installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
 
@@ -51,7 +54,18 @@ Verify connection using isql:
 +---------------------------------------+
 SQL> 
 ```
-## PDO Load Ordering Issue
+
+<a name="msodbcsql-versions"/>
+
+## What is the default version for Microsoft ODBC Driver for SQL Server?
+
+Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. if you install msodbcsql without providing a version number then the default version 13.1 will be installed. If you want to install the latest version 17 then you must specify msodbcsql17.
+
+
+
+<a name="#pdo-load-ordering-issue"/>
+
+## What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"? 
 
 PDO must be loaded before the PDO_SQLSRV driver otherwise would result in an "Unable to load dynamic library" error msg when running any PHP commands:
 ```
@@ -72,9 +86,7 @@ echo extension=pdo_sqlsrv.so >> `php --ini | grep "Scan for additional .ini file
 ```
 and remove the line ``extension=pdo_sqlsrv.so`` from php.ini
 
-## What is the default version for Microsoft ODBC Driver for SQL Server
-
-Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. if you install msodbcsql without providing a version number then the default version 13.1 will be installed. If you want to install the latest version 17 then you must specify msodbcsql17.
+<a name="#mismatched-php-modules"/>
 
 ## Why do I get an error about mismatched PHP modules?
 
@@ -90,6 +102,7 @@ These options need to match
 
 This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
 
+<a name="#connecting-to-named-instances"/>
 ## How do I connecting to Named Instances
 
 A port number is required to connect to a named instance or will result in the error:
