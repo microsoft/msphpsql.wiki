@@ -2,6 +2,8 @@
 
 * <a href="#AzureAD">Azure Active Directory</a>
 * <a href="#Emulate">Emulate prepare in PDO_SQLSRV driver</a>
+* <a href="#ICR">Idle Connection Resiliency</a>
+* <a href="#sql_variant">Querying sql_variant columns</a>
 * <a href="#Wtf">WTF is this</a>
 * <a href="#pdo">What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules</a>
@@ -20,6 +22,19 @@ dafd
 
 ## Emulate prepare in PDO_SQLSRV driver
 adsa
+
+<a name="#ICR" />
+
+## Idle Connection Resiliency
+
+idle conneciton resiliency
+
+
+<a name="#sql_variant" />
+
+## Querying sql_variant columns
+
+asdf
 
 
 <a name="#Wtf" />
