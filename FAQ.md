@@ -115,6 +115,8 @@ Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : A network-related or in
 
 ```
 Please refer to the [MSDN page](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns) for a description on connection to named instances. 
+
+
 <a name="pooling" />
 
 ## Connection pooling in Linux and Mac
@@ -126,28 +128,7 @@ A connection pool
 ## Transparent NetworkIP Resolution (TNIR)
 
 Transparent Network IP Resolution 
-<a name="lastinsertid" />
-
-## lastInsertID
-
-Version 5.0 of the Microsoft PHP Drivers for SQL Server changes the behaviour of `PDO::lastInsertID` to be consistent with the behaviour outlined in the [PDO documentation](http://php.net/manual/en/pdo.lastinsertid.php). `PDO::lastInsertID` returns the ID of the last inserted sequence or row, and accepts an optional string `$name` as its only parameter:
 
 
-<a name="alwaysencrypted" />
 
-## Using Always Encrypted with the PHP driver 5.1.0-preview for SQL Server
-
-Always Encrypted 
-<a name="driverConnOption" />
-
-## Optional "Driver" connection option
-
-SQLSRV and PDO_SQLSRV rely on Microsoft ODBC Driver for SQL Server to communicate with SQL Server. 
-
-
-<a name="decimalParams" />
-
-## Binding Decimals as Parameters
-
-Both SQLSRV and PDO_SQLSRV support binding decimals as parameters (see the examples in [sqlsrv_query](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-query) and [PDOStatement::bindParam](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam)).
 
