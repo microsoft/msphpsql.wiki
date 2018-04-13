@@ -6,6 +6,7 @@
 * <a href="#connect-to-named-instances">How do I connect to Named Instances?</a>
 * <a href="#odbc-file-not-found">How do I debug the error from unixODBC that ODBC driver is not found?</a>
 * <a href="#where-mssqltools">Where are the mssql-tools I just installed?</a>
+* <a href="#sql-include-not-found">Why am I getting a "sql.h not found" error when compiling the PHP driver?</a>
 
 ## 
 
@@ -189,3 +190,10 @@ After following instructions to install mssql-tools you will find the tools in /
 ```
 sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 ```
+
+<a name="sql-include-not-found" />
+
+## Why am I getting a "sql.h not found" error when compiling the PHP driver?
+
+The PHP driver requires the unixODBC-dev (or unixODBC-devel package depending on platform) package for compilation. Please see the [Linux and macOS Installation Tutorial for the Microsoft Drivers for PHP for SQL ](https://docs.microsoft.com/en-us/sql/connect/php/installation-tutorial-linux-mac) for installation instructions.
+
