@@ -2,14 +2,8 @@
 * <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues</a>
 * <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server</a>
 * <a href="#pdo-load-ordering">What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so</a>
-* <a href="#sql_variant">Querying sql_variant columns</a>
-* <a href="#pooling">Connection pooling in Linux and Mac</a>
-* <a href="#lastinsertid">lastInsertID</a>
-* <a href="#alwaysencrypted">Using Always Encrypted with the PHP driver 5.1.0-preview for SQL Server</a>
-* <a href="#aebindparam">Always Encrypted: Bind Parameter</a>
-* <a href="#aelimitation">Always Encrypted: Limitations</a>
-* <a href="#driverConnOption">Optional "Driver" Connection option</a>
-* <a href="#decimalParams">Binding Decimals as Parameters</a>
+* <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules</a>
+* <a href="#connect-to-named-instances">How do I connect to Named Instances</a>
 
 ## 
 
@@ -109,13 +103,18 @@ These options need to match
 This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
 
 
-<a name="sql_variant" />
+<a name="#connect-to-named-instances"/>
 
-## Querying sql_variant columns
+## How do I connect to Named Instances
 
-**sql_variant** 
+A port number is required to connect to a named instance or will result in the error:
+```
+Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : Login timeout expired.
+Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : MAX_PROVS: Error Locating Server/Instance Specified [xFFFFFFFF]. .
+Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online..
 
-
+```
+Please refer to the [MSDN page](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns) for a description on connection to named instances. 
 <a name="pooling" />
 
 ## Connection pooling in Linux and Mac
