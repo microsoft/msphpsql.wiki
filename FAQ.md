@@ -1,7 +1,7 @@
 ## Contents
 
 * [How to troubleshooting connection issues](#troubleshooting-connection-issues)
-* [What is the default version for Microsoft ODBC for SQL Server Driver?](#msodbcsql-versions)
+* [What is the default version for Microsoft ODBC Driver for SQL Server](#msodbcsql-versions)
 * [PDO Load Ordering Issue](#pdo-load-ordering-issue)
 * [Why do I get an error about mismatched PHP modules?](#mismatched-php-modules)
 * [How do I connecting to Named Instances?](#connecting-to-named-instances)
@@ -72,7 +72,8 @@ echo extension=pdo_sqlsrv.so >> `php --ini | grep "Scan for additional .ini file
 ```
 and remove the line ``extension=pdo_sqlsrv.so`` from php.ini
 
-## What is the default version for Microsoft ODBC for SQL Server Driver?
+## What is the default version for Microsoft ODBC Driver for SQL Server
+
 Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. if you install msodbcsql without providing a version number then the default version 13.1 will be installed. If you want to install the latest version 17 then you must specify msodbcsql17.
 
 ## Why do I get an error about mismatched PHP modules?
