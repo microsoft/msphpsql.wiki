@@ -103,7 +103,7 @@ These options need to match
 This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
 
 
-<a name="#connect-to-named-instances"/>
+<a name="#connect-to-named-instances" />
 
 ## How do I connect to Named Instances
 
