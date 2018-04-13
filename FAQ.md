@@ -86,7 +86,7 @@ echo extension=pdo_sqlsrv.so >> `php --ini | grep "Scan for additional .ini file
 and remove the line ``extension=pdo_sqlsrv.so`` from php.ini
 
 
-<a name="#mismatched-php-modules"/>
+<a name="mismatched-php-modules" />
 
 ## Why do I get an error about mismatched PHP modules
 
