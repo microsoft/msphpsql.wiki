@@ -15,12 +15,6 @@
 Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. You can verify your installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
 
 
-<a name="msodbcsql-versions"/>
-
-### What is the default version for Microsoft ODBC Driver for SQL Server
-
-Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. if you install msodbcsql without providing a version number then the default version 13.1 will be installed. If you want to install the latest version 17 then you must specify msodbcsql17.
-
 
 
 <a name="#pdo-load-ordering">
