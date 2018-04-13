@@ -1,9 +1,10 @@
 ## Contents
-* <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues</a>
+
+* <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux/macOS</a>
 * <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
 * <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
-* <a href="#connect-to-named-instances">How do I connect to Named Instances?</a>
+* <a href="#connect-to-named-instances">How do I connect to Named Instances in Linux/macOS?</a>
 * <a href="#odbc-file-not-found">How do I debug the error from unixODBC that ODBC driver is not found?</a>
 * <a href="#where-mssqltools">Where are the mssql-tools I just installed?</a>
 * <a href="#sql-include-not-found">Why am I getting a "sql.h not found" error when compiling the PHP driver?</a>
@@ -14,7 +15,7 @@
 
 <a name="troubleshoot-connection-issues" />
 
-## How to troubleshoot connection issues
+## How to troubleshoot connection issues in Linux/macOS
 
 Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. Please verify your ODBC installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
 
@@ -66,6 +67,7 @@ SQL>
 
 Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. if you install msodbcsql without providing a version number then the default version 13.1 will be installed. If you want to install the latest version 17 then you must specify msodbcsql17.
 
+Please see the [ODBC driver installation guide](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=ssdt-18vs2017) for instructions on how to install the Microsoft ODBC Driver for SQL Server on Linux and macOS.
 
 <a name="pdo-load-ordering" />
 
@@ -82,7 +84,7 @@ Zend Engine v3.2.0, Copyright (c) 1998-2018 Zend Technologies
 ```
 This could happen if your php.ini loads pdo_sqlsrv.so but pdo is loaded with its own pdo.ini file (it is probably named something like 10-pdo.ini). These extension-specific .ini files are loaded after php.ini. .
 
-You could avoid this by putting the pdo_sqlsrv_so in it's own ini file that has a load ordering AFTER pdo.ini.
+You could avoid this by putting the pdo_sqlsrv.so in its own ini file that has a load ordering AFTER pdo.ini.
 
 e.g.
 ```
@@ -110,7 +112,7 @@ This could happen if you compiled the latest version of the drivers with one PHP
 
 <a name="connect-to-named-instances" />
 
-## How do I connect to Named Instances?
+## How do I connect to Named Instance in Linux/macOS?
 
 A port number is required to connect to a named instance or will result in the error:
 ```
@@ -139,7 +141,7 @@ UsageCount=1
 [~]$ ls -l /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
 -rwxr-xr-x. 1 root root 16463370 Jan  3 09:38 /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
 ```
-If the driver is in place, use 'ldd' (or 'otool' on macOS) tocheck the library dependencies to make sure all the dependent libraries exist:
+If the driver is in place, use 'ldd' (or 'otool' on macOS) to check the library dependencies to make sure all the dependent libraries exist:
 ```
 [~]$ ldd /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
 	linux-vdso.so.1 =>  (0x00007fff399d2000)
