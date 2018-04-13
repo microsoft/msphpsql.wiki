@@ -2,9 +2,9 @@
 
 * <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues</a>
 * <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
-* <a href="#pdo-load-ordering-issue">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
+* <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
-* <a href="#connecting-to-named-instances">How do I connect to Named Instances?</a>
+* <a href="#connect-to-named-instances">How do I connect to Named Instances?</a>
 
 ## 
 <a name="troubleshoot-connection-issues"/>
@@ -63,7 +63,7 @@ Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. i
 
 
 
-<a name="#pdo-load-ordering-issue"/>
+<a name="#pdo-load-ordering">
 
 ## What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"? 
 
@@ -104,9 +104,9 @@ These options need to match
 This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
 
 
-<a name="#connecting-to-named-instances"/>
+<a name="#connect-to-named-instances"/>
 
-## How do I connecting to Named Instances
+## How do I connect to Named Instances
 
 A port number is required to connect to a named instance or will result in the error:
 ```
