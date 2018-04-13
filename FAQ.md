@@ -1,6 +1,6 @@
 ## Contents
 
-* <a href="test">This is a test</a>
+* <a href="#test">This is a test</a>
 * <a href="#pdo-load-ordering">What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules</a>
 * <a href="#connect-to-named-instances">How do I connect to Named Instances</a>
