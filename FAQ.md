@@ -1,20 +1,35 @@
 ## Contents
 
+* <a href="#AzureAD">Azure Active Directory</a>
+* <a href="#Emulate">Emulate prepare in PDO_SQLSRV driver</a>
 * <a href="#test">This is a test</a>
 * <a href="#pdo-load-ordering">What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules</a>
 * <a href="#connect-to-named-instances">How do I connect to Named Instances</a>
 
+## 
+
+<a name="AzureAD" />
+
+## Azure Active Directory
+
+dafd
+
+
+<a name="Emulate" />
+
+## Emulate prepare in PDO_SQLSRV driver
+adsa
 
 <a name="#test"/>
 
-### This is a test
+## This is a test
 
 Blah blah blah..
 
 <a name="#pdo-load-ordering">
 
-### What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so?
+## What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so?
 
 
 
@@ -57,7 +72,7 @@ This could happen if you compiled the latest version of the drivers with one PHP
 
 <a name="#connect-to-named-instances"/>
 
-### How do I connect to Named Instances
+## How do I connect to Named Instances
 
 A port number is required to connect to a named instance or will result in the error:
 ```
