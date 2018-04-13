@@ -1,9 +1,9 @@
 ## Contents
 * <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues</a>
-* <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server</a>
-* <a href="#pdo-load-ordering">What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so</a>
-* <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules</a>
-* <a href="#connect-to-named-instances">How do I connect to Named Instances</a>
+* <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
+* <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
+* <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
+* <a href="#connect-to-named-instances">How do I connect to Named Instances?</a>
 
 ## 
 
@@ -57,14 +57,14 @@ SQL>
 
 <a name="msodbcsql-versions" />
 
-## What is the default version for Microsoft ODBC Driver for SQL Server
+## What is the default version for Microsoft ODBC Driver for SQL Server?
 
 Current default version for Microsoft ODBC for SQL Server Driver is 13.1. i.e. if you install msodbcsql without providing a version number then the default version 13.1 will be installed. If you want to install the latest version 17 then you must specify msodbcsql17.
 
 
 <a name="pdo-load-ordering" />
 
-## What is this error PHP Startup: Unable to load dynamic library pdo_sqlsrv.so
+## What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?
 
 PDO must be loaded before the PDO_SQLSRV driver otherwise would result in an "Unable to load dynamic library" error msg when running any PHP commands:
 ```
@@ -88,7 +88,7 @@ and remove the line ``extension=pdo_sqlsrv.so`` from php.ini
 
 <a name="mismatched-php-modules" />
 
-## Why do I get an error about mismatched PHP modules
+## Why do I get an error about mismatched PHP modules?
 
 Your installed PHP drivers must match your installed PHP version otherwise you might get an error:
 ```
@@ -105,7 +105,7 @@ This could happen if you compiled the latest version of the drivers with one PHP
 
 <a name="connect-to-named-instances" />
 
-## How do I connect to Named Instances
+## How do I connect to Named Instances?
 
 A port number is required to connect to a named instance or will result in the error:
 ```
