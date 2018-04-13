@@ -13,7 +13,9 @@
 
 ## 
 
-<a name="AzureAD">Azure Active Directory</a>
+<a name="AzureAD" />
+
+## Azure Active Directory
 
 Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication.
 
