@@ -103,6 +103,7 @@ These options need to match
 This could happen if you compiled the latest version of the drivers with one PHP version and pecl installed another. To rectify this problem, remove the existing modules sqlsrv.so and pdo_sqlsrv.so (which are probably in /usr/lib64/php/modules/) and then try installing everything again.
 
 <a name="#connecting-to-named-instances"/>
+
 ## How do I connecting to Named Instances
 
 A port number is required to connect to a named instance or will result in the error:
