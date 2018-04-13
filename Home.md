@@ -22,5 +22,5 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
     1. [Always Encrypted: Limitations](https://github.com/Microsoft/msphpsql/wiki/Features#aelimitation)
     1. [Optional "Driver" connection option](https://github.com/Microsoft/msphpsql/wiki/Features#driverConnOption)
     1. [Binding Decimals as Parameters](https://github.com/Microsoft/msphpsql/wiki/Features#decimalParams)
-1. [FAQ](https://github.com/Microsoft/msphpsql/wiki/FAQ)
+1. [Frequently Asked Questions](https://github.com/Microsoft/msphpsql/wiki/FAQ)
 
