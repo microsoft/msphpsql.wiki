@@ -207,11 +207,11 @@ The PHP driver requires the unixODBC-dev (or unixODBC-devel package depending on
 
 Before upgrading to the latest PHP, please unlink the older versions of PHP first. For example, 
 
-`brew unlink php56`
+`brew unlink php@5.6`
 
-`brew unlink php71`
+`brew unlink php@7.1`
 
-If you already have an older version of PHP 7.2.x installed, such as PHP 7.2.0, and want to upgrade to the latest version, then you will need to `brew upgrade --cleanup php72` (likewise with PHP 7.1.x).
+If you already have an older version of PHP 7.2.x installed, such as PHP 7.2.0, and want to upgrade to the latest version, then you will need to `brew upgrade --cleanup php@7.2` (likewise with PHP 7.1.x).
 
 
 <a name="pear-install-macos" />
