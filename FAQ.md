@@ -218,7 +218,7 @@ If you already have an older version of PHP 7.2.x installed, such as PHP 7.2.0, 
 
 ## How do I install pear on macOS?
 
-If `brew install php72 --with-pear` or `brew install php72 --with-pear` fails, one possible reason is you have pear installed previously but not using `brew`. In this case, you can uninstall pear or simply install PHP using brew without the `--with-pear` option. Then, after PHP is successfully installed, take the following steps to install pear:
+Normally, `brew install php@7.x` should install pear by default. If it does not, one possible reason is that you have installed pear previously but not using `brew`. In this case, you can uninstall pear or simply install PHP as usual. Then, after PHP is successfully installed, take the following steps to install pear:
 
 `curl -O http://pear.php.net/go-pear.phar`
 
