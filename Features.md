@@ -5,11 +5,12 @@
 * <a href="#sql_variant">Querying sql_variant columns</a>
 * <a href="#pooling">Connection pooling in Linux and Mac</a>
 * <a href="#lastinsertid">lastInsertID</a>
-* <a href="#alwaysencrypted">Using Always Encrypted with the PHP driver 5.1.0-preview for SQL Server</a>
+* <a href="#alwaysencrypted">Using Always Encrypted with the PHP driver</a>
 * <a href="#aebindparam">Always Encrypted: Bind Parameter</a>
 * <a href="#aelimitation">Always Encrypted: Limitations</a>
 * <a href="#driverConnOption">Optional "Driver" Connection option</a>
 * <a href="#decimalParams">Binding Decimals as Parameters</a>
+* <a href="#akv">Using Azure Key Vault for Column Encryption</a>
 
 ## 
 
@@ -606,17 +607,18 @@ Last sequence number when a table name is supplied =
 
 <a name="alwaysencrypted" />
 
-## Using Always Encrypted with the PHP driver 5.1.0-preview for SQL Server
+## Using Always Encrypted with the PHP driver
 
 Always Encrypted allows client application to encrypt data and never reveal the encryption keys or data to the SQL Server. For more information see [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine).
 
 ### Prerequisites
-* Configure Always Encrypted in your database. Follow the directions in [Getting Started with Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine#getting-started-with-always-encrypted) to configure Always Encrypted in your database. Currently the php drivers support the Column Master Keys from [Windows Certificate Store](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) or [Custom KeyStore Provider](https://docs.microsoft.com/en-us/sql/connect/odbc/custom-keystore-providers). Once you have set up your trusted key store, create the [Column Master key](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) and [Column Encryption Key](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/configure-always-encrypted-using-sql-server-management-studio).
-* MSODBC driver 17 preview (get it from [here](https://github.com/Microsoft/msphpsql/tree/AlwaysEncrypted/ODBC%2017%20binaries%20preview))
+* Configure Always Encrypted in your database. Follow the directions in [Getting Started with Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine#getting-started-with-always-encrypted) to configure Always Encrypted in your database. 
+* A keystore that houses the master and column encryption keys is required. Currently the PHP drivers support the [Windows Certificate Store](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) or [Azure Key Vault](https://docs.microsoft.com/en-us/sql/connect/odbc/custom-keystore-providers). Always Encrypted is supported on Windows, Linux, and macOS through Azure Key Vault.
+* MSODBC driver 17, available [here](https://www.microsoft.com/en-us/download/details.aspx?id=56567).
 
-### Enabling Always Encrypted in an PHP Application
+### Enabling Always Encrypted in a PHP Application
 
-If you are using Windows Certification Store. Provide the connection keyword `ColumnEncryption`.
+If you are using Windows Certificate Store, provide the connection keyword `ColumnEncryption`.
 
 SQLSRV:
 ```
@@ -629,18 +631,7 @@ $connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; ";
 $conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
 ```
 
-If you are using Custom KeyStore Provider. Provide the connection keywords `COlumnEncryption`, `CEKeystoreProvider`, `CEKeystoreName`, and `CEKeystoreEncryptKey`.
-
-SQLSRV:
-```
-$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"enabled", "CEKeystoreProvider"=>$ksp_path, "CEKeystoreName"=>$ksp_name, "CEKeystoreEncryptKey"=>$encrypt_key );
-$conn = sqlsrv_connect( $server, $connectionInfo );
-```
-PDO_SQLSRV:
-```
-$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; CEKeystoreProvider = $ksp_path; CEKeystoreName = $ksp_name; CEKeystoreEncryptKey = $encrypt_key; ";
-$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
-```
+If you are using Azure Key Vault, see the [[section on Azure Key Vault|Features#akv]] below.
 
 ### Data Insertion
 
@@ -840,3 +831,37 @@ sqlsrv_execute($stmt);
 ```
 
 The above suggestion applies to [decimal and numeric](https://docs.microsoft.com/en-us/sql/t-sql/data-types/decimal-and-numeric-transact-sql) data types in SQL Server.
+
+<a name="akv" />
+
+## Using Azure Key Vault for Column Encryption
+
+You can use Azure Key Vault (AKV) to store the master and column encryption keys required for Always Encrypted functionality to work. With AKV, Always Encrypted is supported on Windows, Linux, and macOS. To get started with AKV, see the [documentation](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-get-started). To connect to AKV from a PHP script, you can use the credentials for an Azure account consisting of either an Azure Active Directory username and password, or an application client ID and client secret. The encryption keys can be easily created in SQL Server Management Studio or using PowerShell; details [here](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted?view=sql-server-2017#creating-column-master-keys-in-azure-key-vault). Support for AKV is provided by the underlying ODBC Driver (version 17 is required), as detailed [here](https://docs.microsoft.com/en-us/sql/connect/odbc/using-always-encrypted-with-the-odbc-driver?view=sql-server-2017#working-with-column-master-key-stores).
+
+To use AKV from a PHP script, the following keywords are *all* required:
+* **KeyStoreAuthentication**: specifies the kind of credentials used to connect to the vault. This keyword can take one of two possible values: **`KeyVaultPassword`** or **`KeyVaultClientSecret`**. If it is set to **`KeyVaultPassword`**, then you must connect with a username/password combination. If it is set to **`KeyVaultClientSecret`**, then you must connect using an application client ID/client secret combination.
+* **KeyStorePrincipalId**: specifies the name to connect with. If **KeyStoreAuthentication** is set to **`KeyVaultPassword`**, then **KeyStorePrincipalId** must be an Active Directory username. If **KeyStoreAuthentication** is set to **`KeyVaultClientSecret`**, then **KeyStorePrincipalId** must an application client ID.
+* **KeyStoreSecret**: specifies the secret used by the connecting account. If **KeyStoreAuthentication** is set to **`KeyVaultPassword`**, then **KeyStoreSecret** must be the password associated with the username. If **KeyStoreAuthentication** is set to **`KeyVaultClientSecret`**, then **KeyStoreSecret** must be the client secret associated with the application client ID.
+
+In addition, **ColumnEncryption** must be set to **enabled**. These keywords must be added to the connection options as any other keywords. If none of the three AKV-related keywords are present but **ColumnEncryption** is set to **enabled**, then the driver defaults to using the Windows Certificate Store instead.
+
+SQLSRV:
+```
+$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"enabled", "KeyStoreAuthentication"=>"KeyVaultPassword", "KeyStorePrincipalId"=>$AzureADUsername, "KeyStoreSecret"=>$AzureADPassword );
+$conn = sqlsrv_connect( $server, $connectionInfo );
+```
+or
+```
+$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"enabled", "KeyStoreAuthentication"=>"KeyVaultClientSecret", "KeyStorePrincipalId"=>$applicationClientID, "KeyStoreSecret"=>$applicationClientSecret );
+$conn = sqlsrv_connect( $server, $connectionInfo );
+```
+PDO_SQLSRV:
+```
+$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; KeyStoreAuthentication = KeyVaultPassword; KeyStorePrincipalId = $AzureADUsername; KeyStoreSecret = $AzureADPassword; ";
+$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
+```
+or
+```
+$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; KeyStoreAuthentication = KeyVaultClientSecret; KeyStorePrincipalId = $applicationClientID; KeyStoreSecret = $applicationClientSecret; ";
+$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
+```
