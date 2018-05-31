@@ -840,28 +840,48 @@ You can use Azure Key Vault (AKV) to store the master and column encryption keys
 
 To use AKV from a PHP script, the following keywords are *all* required:
 * **KeyStoreAuthentication**: specifies the kind of credentials used to connect to the vault. This keyword can take one of two possible values: **`KeyVaultPassword`** or **`KeyVaultClientSecret`**. If it is set to **`KeyVaultPassword`**, then you must connect with a username/password combination. If it is set to **`KeyVaultClientSecret`**, then you must connect using an application client ID/client secret combination.
-* **KeyStorePrincipalId**: specifies the name to connect with. If **KeyStoreAuthentication** is set to **`KeyVaultPassword`**, then **KeyStorePrincipalId** must be an Active Directory username. If **KeyStoreAuthentication** is set to **`KeyVaultClientSecret`**, then **KeyStorePrincipalId** must an application client ID.
+* **KeyStorePrincipalId**: specifies the name to connect with. If **KeyStoreAuthentication** is set to **`KeyVaultPassword`**, then **KeyStorePrincipalId** must be an Active Directory username. If **KeyStoreAuthentication** is set to **`KeyVaultClientSecret`**, then **KeyStorePrincipalId** must be an application client ID.
 * **KeyStoreSecret**: specifies the secret used by the connecting account. If **KeyStoreAuthentication** is set to **`KeyVaultPassword`**, then **KeyStoreSecret** must be the password associated with the username. If **KeyStoreAuthentication** is set to **`KeyVaultClientSecret`**, then **KeyStoreSecret** must be the client secret associated with the application client ID.
 
-In addition, **ColumnEncryption** must be set to **enabled**. These keywords must be added to the connection options as any other keywords. If none of the three AKV-related keywords are present but **ColumnEncryption** is set to **enabled**, then the driver defaults to using the Windows Certificate Store instead.
+In addition, **ColumnEncryption** must be set to **enabled**. These keywords must be added to the connection options as any other keywords. If none of the three AKV-related keywords are present but **ColumnEncryption** is set to **enabled**, then the driver defaults to using the Windows Certificate Store instead (provided you are running on Windows).
 
 SQLSRV:
 ```
-$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"enabled", "KeyStoreAuthentication"=>"KeyVaultPassword", "KeyStorePrincipalId"=>$AzureADUsername, "KeyStoreSecret"=>$AzureADPassword );
-$conn = sqlsrv_connect( $server, $connectionInfo );
+$connectionInfo = array("Database"=>$databaseName, 
+                        "UID"=>$uid, 
+                        "PWD"=>$pwd, 
+                        "ColumnEncryption"=>"enabled", 
+                        "KeyStoreAuthentication"=>"KeyVaultPassword", 
+                        "KeyStorePrincipalId"=>$AzureADUsername, 
+                        "KeyStoreSecret"=>$AzureADPassword );
+$conn = sqlsrv_connect($server, $connectionInfo);
 ```
 or
 ```
-$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>"enabled", "KeyStoreAuthentication"=>"KeyVaultClientSecret", "KeyStorePrincipalId"=>$applicationClientID, "KeyStoreSecret"=>$applicationClientSecret );
-$conn = sqlsrv_connect( $server, $connectionInfo );
+$connectionInfo = array("Database"=>$databaseName, 
+                        "UID"=>$uid, 
+                        "PWD"=>$pwd, 
+                        "ColumnEncryption"=>"enabled", 
+                        "KeyStoreAuthentication"=>"KeyVaultClientSecret", 
+                        "KeyStorePrincipalId"=>$applicationClientID, 
+                        "KeyStoreSecret"=>$applicationClientSecret);
+$conn = sqlsrv_connect($server, $connectionInfo);
 ```
 PDO_SQLSRV:
 ```
-$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; KeyStoreAuthentication = KeyVaultPassword; KeyStorePrincipalId = $AzureADUsername; KeyStoreSecret = $AzureADPassword; ";
-$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
+$connectionInfo = "Database = $databaseName; 
+                   ColumnEncryption = Enabled; 
+                   KeyStoreAuthentication = KeyVaultPassword; 
+                   KeyStorePrincipalId = $AzureADUsername; 
+                   KeyStoreSecret = $AzureADPassword; ";
+$conn = new PDO("sqlsrv:server = $server; $connectionInfo", $uid, $pwd);
 ```
 or
 ```
-$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; KeyStoreAuthentication = KeyVaultClientSecret; KeyStorePrincipalId = $applicationClientID; KeyStoreSecret = $applicationClientSecret; ";
-$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
+$connectionInfo = "Database = $databaseName; 
+                   ColumnEncryption = Enabled; 
+                   KeyStoreAuthentication = KeyVaultClientSecret; 
+                   KeyStorePrincipalId = $applicationClientID; 
+                   KeyStoreSecret = $applicationClientSecret; ";
+$conn = new PDO("sqlsrv:server = $server; $connectionInfo", $uid, $pwd);
 ```
