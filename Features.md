@@ -18,106 +18,9 @@
 
 ## Azure Active Directory
 
-Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication.
+Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication. 
 
-To handle Azure AD, a new connection keyword has been introduced in the PHP drivers for SQL Server. The **Authentication** keyword can take on two values: **SqlPassword** and **ActiveDirectoryPassword**. 
-
-When using the **Authentication** keyword, the username and password must be passed into the connection string. By default, the **Encrypt** keyword is set to true, so the client will request encyrption; moreover, the server certificate will be validated irrespective of the encryption setting unless **TrustServerCertificate** is set to true. This is distinguished from the old, and less secure, login method, in which the server certificate is not validated unless encryption is specifically requested in the connection string. 
-
-Before using Azure AD with the PHP drivers for SQL Server, ensure that you have installed the [Active Directory Authentication Library for SQL Server](https://www.microsoft.com/en-us/download/details.aspx?id=48742) and the [Microsoft Online Services Sign-In Assistant](https://www.microsoft.com/en-ca/download/details.aspx?id=41950).
-
-The following example shows how to connect using **SqlPassword** and **ActiveDirectoryPassword**. To connect to a SQL Server instance (which may be an Azure instance), set **Authentication** to **SqlPassword**. To connect to an Azure SQL database using an Azure AD account username and password, set **Authentication** to **ActiveDirectoryPassword** in the connection string. Set the **UID** and **PWD** keywords to the username and password, respectively. 
-
-```php
-    <?php
-    // First connect to a local SQL Server instance by setting Authentication to SqlPassword
-    $serverName = "myserver.mydomain";
-
-    $connectionInfo = array( "UID"=>$myusername, "PWD"=>$mypassword, "Authentication"=>'SqlPassword' );
-
-    $conn = sqlsrv_connect( $serverName, $connectionInfo );
-    if( $conn === false )
-    {
-        echo "Could not connect with Authentication=SqlPassword.\n";
-        print_r( sqlsrv_errors() );
-    }
-    else
-    {
-        echo "Connected successfully with Authentication=SqlPassword.\n";
-        sqlsrv_close( $conn );
-    }
-
-    // Now connect to an Azure SQL database by setting Authentication to ActiveDirectoryPassword
-    $azureServer = "myazureserver.database.windows.net";
-    $azureDatabase = "myazuredatabase";
-    $azureUsername = "myuid";
-    $azurePassword = "mypassword";
-    $connectionInfo = array( "Database"=>$azureDatabase, "UID"=>$azureUsername, "PWD"=>$azurePassword, 
-                             "Authentication"=>'ActiveDirectoryPassword' );
-
-    $conn = sqlsrv_connect( $azureServer, $connectionInfo );
-    if( $conn === false )
-    {
-        echo "Could not connect with Authentication=ActiveDirectoryPassword.\n";
-        print_r( sqlsrv_errors() );
-    }
-    else
-    {
-        echo "Connected successfully with Authentication=ActiveDirectoryPassword.\n";
-        sqlsrv_close( $conn );
-    }
-    
-    ?>
-```
-    
-The following example does the same as above with the PDO_SQLSRV driver.
-
-```php    
-    <?php
-    // First connect to a local SQL Server instance by setting Authentication to SqlPassword
-    $serverName = "myserver.mydomain";
-
-    $connectionInfo = "Database = $databaseName; Authentication = SqlPassword;";
-
-    try
-    {
-        $conn = new PDO( "sqlsrv:server = $serverName ; $connectionInfo", $myusername, $mypassword );
-        echo "Connected successfully with Authentication=SqlPassword.\n";
-        $conn = null;
-    }
-    catch( PDOException $e )
-    {
-        echo "Could not connect with Authentication=SqlPassword.\n";
-        print_r( $e->getMessage() );
-        echo "\n";
-    }
-
-    // Now connect to an Azure SQL database by setting Authentication to ActiveDirectoryPassword
-    $azureServer = "myazureserver.database.windows.net";
-    $azureDatabase = "myazuredatabase";
-    $azureUsername = "myuid";
-    $azurePassword = "mypassword";
-    $connectionInfo = "Database = $azureDatabase; Authentication = ActiveDirectoryPassword;";
-
-    try
-    {
-        $conn = new PDO( "sqlsrv:server = $azureServer ; $connectionInfo", $azureUsername, $azurePassword );
-        echo "Connected successfully with Authentication=ActiveDirectoryPassword.\n";
-        $conn = null;
-    }
-    catch( PDOException $e )
-    {
-        echo "Could not connect with Authentication=ActiveDirectoryPassword.\n";
-        print_r( $e->getMessage() );
-        echo "\n";
-    }
-
-    ?>
-```
-
-#### Limitations
-
-On Windows, the underlying ODBC driver supports a third value for the **Authentication** keyword, **ActiveDirectoryIntegrated**, but the PHP drivers do not support this value on any platform and hence also do not support Azure AD token-based authentication.
+Please check the online docs for [Azure AD](https://docs.microsoft.com/en-us/sql/connect/php/azure-active-directory?view=sql-server-2017).
 
 <a name="Emulate" />
 
@@ -205,113 +108,7 @@ The PDO_SQLSRV driver first looks at the encoding that is specified in `PDO::bin
 
 Connection resiliency is the idea that a connection that is broken can be reestablished, within certain constraints. If a connection to Microsoft SQL Server fails, connection resiliency allows the client to automatically attempt to reestablish the connection. Connection resiliency is a property of the data source; only SQL Server 2014 and later and Azure SQL Database support connection resiliency.
 
-Connection resiliency is implemented with two new connection keywords that can be added to connection strings: **`ConnectRetryCount`** and **`ConnectRetryInterval`**.
-
-* **`ConnectRetryCount`** refers to the maximum number of times an attempt to reestablish a broken connection is made before giving up. This is an integer between 0 and 255 (inclusive). The default value is 1, i.e., a single attempt is made to reestablish a connection when broken. A value of 0 means that no reconnection will be attempted.
-* **`ConnectRetryInterval`** refers to the time between attempts to reestablish a connection. This is an integer that varies from 1 second to 60 seconds (inclusive). The default is 1, but note that the application will attempt to reconnect immediately upon detecting a broken connection, and will then wait **`ConnectRetryInterval`** seconds before trying again. This keyword is ignored if **`ConnectRetryCount`** is equal to 0.
-
-These new keywords are invoked exactly the same way that all other connection string keywords are invoked – by passing them as connection options to `sqlsrv_connect()` or when constructing a new connection in PDO. If **`ConnectRetryCount*ConnectRetryInterval`** is larger than **`LoginTimeout`**, then the client will cease attempting to connect once **`LoginTimeout`** is reached; otherwise, it will continue to try to reconnect until **`ConnectRetryCount`** is reached.
-
-#### Remarks
-
-Connection resiliency applies when the connection is idle. Failures that occur while executing a transaction, for example, will not trigger reconnection attempts – they will fail as would otherwise be expected. The following situations, known as non-recoverable session states, will not trigger reconnection attempts:
-
-* Temporary tables
-* Global and local cursors
-* Transaction context and session level transaction locks
-* Application locks
-* EXECUTE AS/REVERT security context
-* OLE automation handles
-* Prepared XML handles
-* Trace flags
-
-#### Example
-
-The following code connects to a database and executes a query. The connection is interrupted by killing the session and a new query is attempted using the broken connection. This example uses the [AdventureWorks](https://msdn.microsoft.com/en-us/library/ms124501(v=sql.100).aspx) sample database.
-
-```php
-<?php
-// This function breaks the connection by determining its session ID and killing it.
-// A separate connection is used to break the main connection because a session 
-// cannot kill itself. The sleep() function ensures enough time has passed for KILL 
-// to finish ending the session.
-function BreakConnection( $conn, $conn_break )
-{
-    $stmt1 = sqlsrv_query( $conn, "SELECT @@SPID" );
-    if ( sqlsrv_fetch( $stmt1 ) )
-    {
-        $spid=sqlsrv_get_field( $stmt1, 0 );
-    }
-
-    $stmt2 = sqlsrv_prepare( $conn_break, "KILL ".$spid );
-    sqlsrv_execute( $stmt2 );
-    sleep(1);
-}
-
-// Connect to the local server using Windows authentication and specify 
-// AdventureWorks as the database in use. Specify values for 
-// ConnectRetryCount and ConnectRetryInterval as well.
-$databaseName = 'AdventureWorks2014';
-$serverName = '(local)';
-$connectionInfo = array( "Database"=>$databaseName, "ConnectRetryCount"=>10, "ConnectRetryInterval"=>10 );
-
-$conn = sqlsrv_connect( $serverName, $connectionInfo );
-if( $conn === false)  
-{  
-     echo "Could not connect.\n";  
-     die( print_r( sqlsrv_errors(), true));  
-}
-
-// A separate connection that will be used to break the main connection $conn
-$conn_break = sqlsrv_connect( $serverName, array( "Database"=>$databaseName) );
-
-// Create a statement to retrieve the contents of a table
-$stmt1 = sqlsrv_query( $conn, "SELECT * FROM HumanResources.Employee", 
-                       array(), array( "Scrollable"=>"buffered" ) );
-if( $stmt1 === false )
-{
-     echo "Error in statement 1.\n";
-     die( print_r( sqlsrv_errors(), true ));
-}
-else
-{
-    echo "Statement 1 successful.\n";
-    $rowcount = sqlsrv_num_rows( $stmt1 );
-    echo $rowcount." rows in result set.\n";
-}
-
-// Now break the connection $conn
-BreakConnection( $conn, $conn_break );
-
-// Create another statement. The connection will be reestablished.
-$stmt2 = sqlsrv_query( $conn, "SELECT * FROM HumanResources.Department", 
-                       array(), array( "Scrollable"=>"buffered" ) );
-if( $stmt2 === false )
-{
-     echo "Error in statement 2.\n";
-     die( print_r( sqlsrv_errors(), true ));
-}
-else
-{
-    echo "Statement 2 successful.\n";
-    $rowcount = sqlsrv_num_rows( $stmt2 );
-    echo $rowcount." rows in result set.\n";
-}
-
-sqlsrv_close( $conn );
-sqlsrv_close( $conn_break );
-?>
-```
-Expected output:
-```
-Statement 1 successful.
-290 rows in result set.
-Statement 2 successful.
-16 rows in result set.
-```
-In this example, if we had not specified a buffered cursor, the connection would not have been reestablished because there would have been an active server-side cursor and thus the connection would not have been idle when broken. However, in that case we could have called sqlsrv_free_stmt() before breaking the connection to vacate the cursor, and the connection would have been successfully reestablished.
-
-
+Please check the online docs for [Connection resiliency](https://docs.microsoft.com/en-us/sql/connect/php/connection-resiliency?view=sql-server-2017).
 
 <a name="sql_variant" />
 
@@ -402,8 +199,8 @@ UsageCount=1
 CPTimeout=120
 ```
 ### Remarks
-- All connections will be pooled if pooling is enabled in the odbcinst.ini file.This means, `ConnectionPooling` connection option has no effect. To disable pooling, in odbcinst.ini, set `Pooling=No` and reload the drivers.
-- unixODBC 2.3.1 (Linux) and unixODBC 2.3.4 (Mac) might not return proper diagnostics information, such as error messages, warnings and informative messages. 
+- All connections will be pooled if pooling is enabled in the odbcinst.ini file. This means, `ConnectionPooling` connection option has no effect. To disable pooling, in odbcinst.ini, set `Pooling=No` and reload the drivers.
+- unixODBC 2.3.1 (Linux) and unixODBC 2.3.4 (Mac) might not return proper diagnostic information, such as error messages, warnings and informative messages. 
 - SQLSRV and PDO_SQLSRV drivers might not be able to properly fetch long data (such as xml, binary) as string because of the bug in unixODBC mentioned above. Long data can be fetched as streams as a workaround. See the example below for SQLSRV.
 ```
 <?php
@@ -497,7 +294,7 @@ Before version 5.0 of the drivers, the behaviour was as follows. The `$name` arg
 
 The behaviour in version 5.0 of the drivers is as follows. If the `$name` argument is the name of a sequence object, the ID of the last inserted sequence element is returned.  If `$name` is not supplied, the ID of the last row inserted into the database is returned. If the name of a table is supplied, `lastInsertID` returns an empty string.  
 
-Note that sequences are supported only on SQL Server 2012 and above.
+Note that sequences are supported only on SQL Server 2012 and above. For details, please check [PDO::lastInsertId](https://docs.microsoft.com/en-us/sql/connect/php/pdo-lastinsertid?view=sql-server-2017).
 
 The following example shows how `lastInsertID` works:
 
@@ -616,55 +413,7 @@ Always Encrypted allows client application to encrypt data and never reveal the 
 * A keystore that houses the master and column encryption keys is required. Currently the PHP drivers support the [Windows Certificate Store](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) or [Azure Key Vault](https://docs.microsoft.com/en-us/sql/connect/odbc/custom-keystore-providers). Always Encrypted is supported on Windows, Linux, and macOS through Azure Key Vault.
 * MSODBC driver 17, available [here](https://www.microsoft.com/en-us/download/details.aspx?id=56567).
 
-### Enabling Always Encrypted in a PHP Application
-
-If you are using Windows Certificate Store, provide the connection keyword `ColumnEncryption`.
-
-SQLSRV:
-```
-$connectionInfo = array( "Database"=>$databaseName, "UID"=>$uid, "PWD"=>$pwd, "ColumnEncryption"=>'Enabled' );
-$conn = sqlsrv_connect( $server, $connectionInfo );
-```
-PDO_SQLSRV:
-```
-$connectionInfo = "Database = $databaseName; ColumnEncryption = Enabled; ";
-$conn = new PDO( "sqlsrv:server = $server ; $connectionInfo", $uid, $pwd );
-```
-
-If you are using Azure Key Vault, see the [[section on Azure Key Vault|Features#akv]] below.
-
-### Data Insertion
-
-To insert data into an encrypted column, a parameterized query must be used. Parameters can be bound using the SQLSRV and the PDO_SQLSRV driver.
-
-SQLSRV
-```
-$insertSql = "INSERT INTO Table1 (col1, col2) VALUES (?, ?)";
-$stmt = sqlsrv_prepare( $conn, $insertSql, array( 123, "string data in column 2" ));
-sqlsrv_execute( $stmt );
-```
-PDO_SQLSRV
-```
-$insertSql = "INSERT INTO Table1 (col1, col2) VALUES (?, ?)";
-$stmt = $conn->prepare( $insertSql );
-$intcol = 123;
-$varcharcol = "string data in column 2";
-$stmt->bindParam( 1, $intcol );
-$stmt->bindParam( 2, $varcharcol );
-$stmt->execute();
-```
-See more information about binding parameters in [Always Encrypted: Bind Parameter](https://github.com/Microsoft/msphpsql/wiki/Features#aebindparam).
-
-### Fetching Data
-
-When fetching data using the SQLSRV or the PDO_SQLSRV driver, user does not need to do anything different from the usual column encryption disabled connection.
-
-
-<a name="aebindparam" />
-
-## Always Encrypted: Bind Parameter
-
-The current AlwaysEncrypted branch of the Microsoft/msphpsql repository contains source code that supports basic CRUD functionalities for [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine). One critical difference in performing SQL commands on encrypted columns is that parameterized query **must** be used. Another critical difference is a lot of datatypes conversions that used to be supported are not supported anymore.
+For details, please check the online docs [Using Always Encrypted with the PHP Drivers for SQL Server](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017).
 
 ### Binding Parameter in SQLSRV Driver
 
@@ -689,13 +438,10 @@ If the user attempt to bind parameter with `sqlsrv_query` without specifying the
 ```
 $stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
                       array( array( 100, SQLSRV_PARAM_IN ), array( '2002-11-28', SQLSRV_PARAM_IN )));
-if( $stmt === false )
-{
+if( $stmt === false ) {
     echo "Failed to without specifying the sqlType.\n";
     print_r( sqlsrv_errors() );    // Must return sqltype error
-}
-else
-{
+} else {
     echo "Insertion successful.\n";
 }
 ```
@@ -725,48 +471,19 @@ Note that binding parameters in a batch of Transact-SQL statements is not suppor
 
 ## Always Encrypted: Limitations
 
-The following lists are limitations in SQL Server and the SQLSRV and PDO_SQLSRV drivers regarding Always Encrypted.
-
-### SQLSRV and PDO_SQLSRV
-* Scrollable cursor
-* non-UTF8 locales in Linux and macOS
-
-### SQLSRV
-* `sqlsrv_query` for binding parameters without specifying the sqltype
-* binding parameters in a batch of SQL statements with `sqlsrv_prepare`
-
-### PDO_SQLSRV
-* `PDO::SQLSRV_ATTR_DIRECT_QUERY` statement attribute specified in a parameterized query
-* `PDO::ATTR_EMULATE_PREPARE` statement attribute specified in a parameterized query
-* binding parameters in a batch of SQL statements
-
-### Data Types
-* money
-* smallmoney
-* text
-* ntext
-* xml
-* image
-* sql_variant
-
-### SQL Commands
-* arithmetic operations
-* pattern matching operations (e.g., LIKE operator)
-* greater/less than
-* ORDER BY
-* CLUSTERED INDEX on randomized encrypted columns
-* SPARSE column set
-* parameters in the SELECT list
+For the lists of limitations in SQL Server and the SQLSRV and PDO_SQLSRV drivers regarding Always Encrypted, please check online docs [here](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017#limitations-of-the-php-drivers-when-using-always-encrypted).
 
 <a name="driverConnOption" />
 
 ## Optional "Driver" connection option
 
-SQLSRV and PDO_SQLSRV rely on Microsoft ODBC Driver for SQL Server to communicate with SQL Server. 
+SQLSRV and PDO_SQLSRV rely on Microsoft ODBC Driver for SQL Server to communicate with SQL Server. If you want to specify which ODBC Driver to use, you can set the "Driver" option with these possible values are:
 
-By default, a connection is established using ODBC Driver 13 for SQL Server. If version 13 is not installed on the client machine, SQLSRV drivers attempt to connect to ODBC Driver 11 for SQL Server. If version 11 is not installed, then the last attempt is ODBC Driver 17 for SQL Server, and upon failure the exception "This extension requires the Microsoft ODBC Driver for SQL Server." is thrown.
+ODBC Driver 17 for SQL Server
+ODBC Driver 13 for SQL Server
+ODBC Driver 11 for SQL Server (Windows only).
 
-If you already know which ODBC Driver is installed on your machine, you can set the "Driver" option as below.
+By default, when the Driver keyword is not specified, the Microsoft Drivers for PHP for SQL Server attempt to find the supported Microsoft ODBC driver(s) in the system, starting with the latest version of ODBC and so on. If none found, the exception "This extension requires the Microsoft ODBC Driver for SQL Server." is thrown.
 
 SQLSRV: 
 ```
@@ -779,8 +496,6 @@ PDO_SQLSRV:
  $connectionOptions = "Driver = ODBC Driver 17 for SQL Server";
  $conn = new PDO( "sqlsrv:server = $server ; $connectionOptions", $uid, $pwd );
 ```
-
-Note that valid values are "ODBC Driver 17 for SQL Server", "ODBC Driver 13 for SQL Server", and "ODBC Driver 11 for SQL Server".
 
 <a name="decimalParams" />
 
@@ -838,50 +553,4 @@ The above suggestion applies to [decimal and numeric](https://docs.microsoft.com
 
 You can use Azure Key Vault (AKV) to store the master and column encryption keys required for Always Encrypted functionality to work. With AKV, Always Encrypted is supported on Windows, Linux, and macOS. To get started with AKV, see the [documentation](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-get-started). To connect to AKV from a PHP script, you can use the credentials for an Azure account consisting of either an Azure Active Directory username and password, or an application client ID and client secret. The encryption keys can be easily created in SQL Server Management Studio or using PowerShell; details [here](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted?view=sql-server-2017#creating-column-master-keys-in-azure-key-vault). Support for AKV is provided by the underlying ODBC Driver (version 17 is required), as detailed [here](https://docs.microsoft.com/en-us/sql/connect/odbc/using-always-encrypted-with-the-odbc-driver?view=sql-server-2017#working-with-column-master-key-stores).
 
-To use AKV from a PHP script, the following keywords are *all* required:
-* **KeyStoreAuthentication**: specifies the kind of credentials used to connect to the vault. This keyword can take one of two possible values: **`KeyVaultPassword`** or **`KeyVaultClientSecret`**. If it is set to **`KeyVaultPassword`**, then you must connect with a username/password combination. If it is set to **`KeyVaultClientSecret`**, then you must connect using an application client ID/client secret combination. These values are case-insensitive.
-* **KeyStorePrincipalId**: specifies the name to connect with. If **KeyStoreAuthentication** is set to **`KeyVaultPassword`**, then **KeyStorePrincipalId** must be an Active Directory username. If **KeyStoreAuthentication** is set to **`KeyVaultClientSecret`**, then **KeyStorePrincipalId** must be an application client ID.
-* **KeyStoreSecret**: specifies the secret used by the connecting account. If **KeyStoreAuthentication** is set to **`KeyVaultPassword`**, then **KeyStoreSecret** must be the password associated with the username. If **KeyStoreAuthentication** is set to **`KeyVaultClientSecret`**, then **KeyStoreSecret** must be the client secret associated with the application client ID.
-
-In addition, **ColumnEncryption** must be set to **enabled** (this is case-insensitive). These keywords must be added to the connection options as any other keywords. If none of the three AKV-related keywords are present but **ColumnEncryption** is set to **enabled**, then the driver defaults to using the Windows Certificate Store instead (provided you are running on Windows).
-
-SQLSRV:
-```
-$connectionInfo = array("Database"=>$databaseName, 
-                        "UID"=>$uid, 
-                        "PWD"=>$pwd, 
-                        "ColumnEncryption"=>"enabled", 
-                        "KeyStoreAuthentication"=>"KeyVaultPassword", 
-                        "KeyStorePrincipalId"=>$AzureADUsername, 
-                        "KeyStoreSecret"=>$AzureADPassword );
-$conn = sqlsrv_connect($server, $connectionInfo);
-```
-or
-```
-$connectionInfo = array("Database"=>$databaseName, 
-                        "UID"=>$uid, 
-                        "PWD"=>$pwd, 
-                        "ColumnEncryption"=>"enabled", 
-                        "KeyStoreAuthentication"=>"KeyVaultClientSecret", 
-                        "KeyStorePrincipalId"=>$applicationClientID, 
-                        "KeyStoreSecret"=>$applicationClientSecret);
-$conn = sqlsrv_connect($server, $connectionInfo);
-```
-PDO_SQLSRV:
-```
-$connectionInfo = "Database = $databaseName; 
-                   ColumnEncryption = enabled; 
-                   KeyStoreAuthentication = KeyVaultPassword; 
-                   KeyStorePrincipalId = $AzureADUsername; 
-                   KeyStoreSecret = $AzureADPassword; ";
-$conn = new PDO("sqlsrv:server = $server; $connectionInfo", $uid, $pwd);
-```
-or
-```
-$connectionInfo = "Database = $databaseName; 
-                   ColumnEncryption = enabled; 
-                   KeyStoreAuthentication = KeyVaultClientSecret; 
-                   KeyStorePrincipalId = $applicationClientID; 
-                   KeyStoreSecret = $applicationClientSecret; ";
-$conn = new PDO("sqlsrv:server = $server; $connectionInfo", $uid, $pwd);
-```
+To use AKV from a PHP script, please check the online docs [Using Azure Key Vault](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017#using-azure-key-vault). 
