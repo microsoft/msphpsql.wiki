@@ -10,6 +10,7 @@
 * <a href="#sql-include-not-found">Why am I getting a "sql.h not found" error when compiling the PHP driver?</a>
 * <a href="#macos-upgrade-php">How do I upgrade PHP on macOS?</a>
 * <a href="#pear-install-macos">How do I install pear on macOS?</a>
+* <a href="#redhat-extension-requires-odbc">Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?</a>
 
 ## 
 
@@ -236,3 +237,24 @@ After these two options have been configured, press `return` to install pear. Wh
 
 If you have problems with pear/pecl, this [checking if PEAR works](http://pear.php.net/manual/en/installation.checking.php) might help.
 
+<a name="redhat-extension-requires-odbc" />
+
+## Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?
+
+If the supported ODBC driver is missing, you would see this error when using the PHP drivers. However, if it is installed and this error persists, please run `odbcinst -j` to find if `odbcinst.ini` is in the expected location. For example, the output should be something like the one below:
+
+```
+myuser@servername ~ $ odbcinst -j
+unixODBC 2.3.1
+DRIVERS............: /etc/odbcinst.ini
+SYSTEM DATA SOURCES: /etc/odbc.ini
+FILE DATA SOURCES..: /etc/ODBCDataSources
+USER DATA SOURCES..: /home/myuser/.odbc.ini
+SQLULEN Size.......: 8
+SQLLEN Size........: 8
+SQLSETPOSIROW Size.: 8
+```
+
+Then you can examine the content of /etc/odbcinst.ini and see if any ODBC driver is listed. If the [driver file] (https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017#driver-files) does exist, perhaps the [Driver Manager](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-driver-manager?view=sql-server-2017) has troubles locating it. In that case, please first check if the [environment variables](https://www.systutorials.com/docs/linux/man/7-unixODBC/) are correct. 
+
+For Red Hat users, issues #805 and #799 might give you some insights. If you still need help, please create a new issue.
