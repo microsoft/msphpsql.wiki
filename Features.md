@@ -446,6 +446,8 @@ if( $stmt === false ) {
 }
 ```
 
+<a name="aebindparam" />
+
 ### Binding Parameter in PDO_SQLSRV Driver
 
 In the PDO_SQLSRV driver, parameters can be bound individually using [`PDOStatement::bindParam`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam) or bound altogether using [`PDOStatement::Execute`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-execute). Unlike the SQLSRV driver, both options require a prepared statement and the PDO_SQLSRV driver can derive the `sqlType` for the user. Note that the `PDO::PARAM_` type only affects how the input is interpreted on the PHP side, it is not related to the `sqlType`.
