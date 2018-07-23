@@ -62,6 +62,8 @@ Verify connection using isql:
 SQL> 
 ```
 
+Useful reference: [Steps to troubleshoot SQL connectivity issues](https://blogs.msdn.microsoft.com/sql_protocols/2008/04/30/steps-to-troubleshoot-sql-connectivity-issues/)
+
 <a name="msodbcsql-versions" />
 
 ## What is the default version for Microsoft ODBC Driver for SQL Server?
@@ -241,20 +243,8 @@ If you have problems with pear/pecl, this [checking if PEAR works](http://pear.p
 
 ## Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?
 
-If the supported ODBC driver is missing, you would see this error when using the PHP drivers. However, if ODBC driver is installed but this error persists, please run `odbcinst -j` to find if `odbcinst.ini` is in the expected location. For example, the output should be something like the one below:
+If the supported ODBC driver is missing, you would see this error when using the PHP drivers. However, if ODBC driver is installed but this error persists, please follow the steps in <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux/macOS</a>. 
 
-```
-myuser@servername ~ $ odbcinst -j
-unixODBC 2.3.1
-DRIVERS............: /etc/odbcinst.ini
-SYSTEM DATA SOURCES: /etc/odbc.ini
-FILE DATA SOURCES..: /etc/ODBCDataSources
-USER DATA SOURCES..: /home/myuser/.odbc.ini
-SQLULEN Size.......: 8
-SQLLEN Size........: 8
-SQLSETPOSIROW Size.: 8
-```
-
-Then you can examine the content of `/etc/odbcinst.ini` and see if any ODBC driver is listed. If the [driver file](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017#driver-files) does exist, perhaps the [Driver Manager](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-driver-manager?view=sql-server-2017) has troubles locating it. In that case, please first check if the [environment variables](https://www.systutorials.com/docs/linux/man/7-unixODBC/) are correct. 
+If the [driver file](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017#driver-files) does exist, perhaps the [Driver Manager](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-driver-manager?view=sql-server-2017) has troubles locating it. In that case, check if the [environment variables](https://www.systutorials.com/docs/linux/man/7-unixODBC/) are correct. 
 
 For Red Hat users, issues [805](https://github.com/Microsoft/msphpsql/issues/805) and [799](https://github.com/Microsoft/msphpsql/issues/799) might give you some insights. If you still need help, please create a new issue.
