@@ -199,68 +199,14 @@ For more information and an example, please check [PDO::lastInsertId](https://do
 
 ## Using Always Encrypted with the PHP driver
 
-Always Encrypted allows client application to encrypt data and never reveal the encryption keys or data to the SQL Server. For more information see [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine).
+Always Encrypted allows client application to encrypt data and never reveal the encryption keys or data to the SQL Server. To understand it or for more background information, please see [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine).
 
 ### Prerequisites
 * Configure Always Encrypted in your database. Follow the directions in [Getting Started with Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine#getting-started-with-always-encrypted) to configure Always Encrypted in your database. 
 * A keystore that houses the master and column encryption keys is required. Currently the PHP drivers support the [Windows Certificate Store](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) or [Azure Key Vault](https://docs.microsoft.com/en-us/sql/connect/odbc/custom-keystore-providers). Always Encrypted is supported on Windows, Linux, and macOS through Azure Key Vault.
 * MSODBC driver 17, available [here](https://www.microsoft.com/en-us/download/details.aspx?id=56567).
 
-For details, please check the online docs [Using Always Encrypted with the PHP Drivers for SQL Server](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017).
-
-### Binding Parameter in SQLSRV Driver
-
-In the SQLSRV driver, parameters can be bound in [`sqlsrv_query`](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-query) or [`sqlsrv_prepare`](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-prepare). If the user decides to use `sqlsrv_prepare` for binding parameters, the user is not required to provide the `sqlType`. The SQLSRV driver derive the `sqlType` for each parameter behind the scene.
-
-```
-$stmt = sqlsrv_prepare( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',
-                        array( array( 100, SQLSRV_PARAM_IN ), array( '2002-11-28', SQLSRV_PARAM_IN )));
-sqlsrv_execute( $stmt );
-```
-
-On the other hand, if the user decides to use `sqlsrv_query` for binding parameter, the user **must** provide the [`sqlType`](https://docs.microsoft.com/en-us/sql/connect/php/constants-microsoft-drivers-for-php-for-sql-server#sqlsrv-driver-constants) that is **identical** to the column datatype. This is because there is no way for the SQLSRV driver to derive the `sqlType` for the user on a non-prepared statement. 
-
-```
-$stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
-                      array( array( 100, SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_INT), 
-                             array( '2002-11-28', SQLSRV_PARAM_IN, null, SQLSRV_SQLTYPE_DATE )));
-```
-
-If the user attempt to bind parameter with `sqlsrv_query` without specifying the `sqltype`, the SQLSRV driver will return an error asking the user to provide the `sqlType`.
-
-```
-$stmt = sqlsrv_query( $conn, 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)',                           
-                      array( array( 100, SQLSRV_PARAM_IN ), array( '2002-11-28', SQLSRV_PARAM_IN )));
-if( $stmt === false ) {
-    echo "Failed to without specifying the sqlType.\n";
-    print_r( sqlsrv_errors() );    // Must return sqltype error
-} else {
-    echo "Insertion successful.\n";
-}
-```
-
-<a name="aebindparam" />
-
-### Binding Parameter in PDO_SQLSRV Driver
-
-In the PDO_SQLSRV driver, parameters can be bound individually using [`PDOStatement::bindParam`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam) or bound altogether using [`PDOStatement::Execute`](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-execute). Unlike the SQLSRV driver, both options require a prepared statement and the PDO_SQLSRV driver can derive the `sqlType` for the user. Note that the `PDO::PARAM_` type only affects how the input is interpreted on the PHP side, it is not related to the `sqlType`.
-
-```
-$stmt = $conn->prepare( 'INSERT INTO Table1 (int_column, date_column) VALUES (?, ?)' );
-
-$row1_int = 100;
-$row1_date = '2002-11-28';
-$stmt->bindParam( 1, $row1_int );
-$stmt->bindParam( 2, $row1_date );
-$stmt->execute();
-
-$row2 = array( 200, '2001-05-29' );
-$stmt->execute( $row2 );
-```
-
-When preparing a statement using `PDO::prepare`, user can set `PDO::SQLSRV_ATTR_DIRECT_QUERY` to true. When this attribute is set to true, the behaviour becomes similar to `sqlsrv_query` (i.e., the statement is not prepare, it is directed executed, and the PDO_SQLSRV driver cannot derive the `sqlType`). Unlike `sqlsrv_query` however, `PDO::prepare` does not have an option to let the user provide a `sqlType`. Thus `PDO::SQLSRV_ATTR_DIRECT_QUERY` is not supported for Column Encryption enabled connection.
-
-Note that binding parameters in a batch of Transact-SQL statements is not supported.
+For details of how to use the Always Encrypted feature, please check the online docs [Using Always Encrypted with the PHP Drivers for SQL Server](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017).
 
 <a name="aelimitation" />
 
