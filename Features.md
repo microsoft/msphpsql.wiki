@@ -6,7 +6,6 @@
 * <a href="#pooling">Connection pooling in Linux and Mac</a>
 * <a href="#lastinsertid">lastInsertID</a>
 * <a href="#alwaysencrypted">Using Always Encrypted with the PHP driver</a>
-* <a href="#aebindparam">Always Encrypted: Bind Parameter</a>
 * <a href="#aelimitation">Always Encrypted: Limitations</a>
 * <a href="#driverConnOption">Optional "Driver" Connection option</a>
 * <a href="#decimalParams">Binding Decimals as Parameters</a>
