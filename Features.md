@@ -20,7 +20,7 @@
 
 Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication. 
 
-Please check the online docs for [Azure AD](https://docs.microsoft.com/en-us/sql/connect/php/azure-active-directory?view=sql-server-2017).
+Please check the online docs for [Azure AD](https://docs.microsoft.com/sql/connect/php/azure-active-directory).
 
 <a name="Emulate" />
 
@@ -28,7 +28,7 @@ Please check the online docs for [Azure AD](https://docs.microsoft.com/en-us/sql
 
 When `PDO::ATTR_EMULATE_PREPARES` is on for a prepared statement, the PDO_SQLSRV driver internally replaces the placeholders in a SQL query prepared by `PDO::prepare()` with parameters that are bounded with `PDOStatement::bindParam()`, and a complete SQL string with no placeholders left is sent to the database.
 
-Please check the online docs for details and an example of how to use [Emulate Prepare](https://docs.microsoft.com/en-us/sql/connect/php/pdo-prepare?view=sql-server-2017)
+Please check the online docs for details and an example of how to use [Emulate Prepare](https://docs.microsoft.com/sql/connect/php/pdo-prepare)
 
 <a name="ICR" />
 
@@ -36,142 +36,23 @@ Please check the online docs for details and an example of how to use [Emulate P
 
 Connection resiliency is the idea that a connection that is broken can be reestablished, within certain constraints. If a connection to Microsoft SQL Server fails, connection resiliency allows the client to automatically attempt to reestablish the connection. Connection resiliency is a property of the data source; only SQL Server 2014 and later and Azure SQL Database support connection resiliency.
 
-Please check the online docs for [Connection resiliency](https://docs.microsoft.com/en-us/sql/connect/php/connection-resiliency?view=sql-server-2017).
+Please check the online docs for [Connection resiliency](https://docs.microsoft.com/sql/connect/php/connection-resiliency).
 
 <a name="sql_variant" />
 
 ## Querying sql_variant columns
 
-**sql_variant** enables these database objects to support values of other data types. A column of type sql_variant may contain rows of different data types. For example, a column defined as sql_variant can store int, binary, and char values.
+**sql_variant** is a data type that stores values of various SQL Server-supported data types. A column of type [sql_variant](https://docs.microsoft.com/sql/t-sql/data-types/sql-variant-transact-sql) may contain rows of different data types. For instance, a column defined as sql_variant can store int, binary, and char values.
 
-#### SQLSRV example
-
-```php
-<?php
-$server = "ServerName";
-$dbName = "DatabaseName";
-$uid = 'yourUserName';
-$pwd = 'yourPassword';
-
-$options = array("Database"=>$dbName, "UID"=>$uid, "PWD"=>$pwd);
-$conn = sqlsrv_connect($server, $options);
-if( $conn === false ) {
-	die( print_r( sqlsrv_errors(), true ));
-}
-
-$table_name = 'testTable';
-$query = "CREATE TABLE $table_name ([c1_int] sql_variant, [c2_varchar] sql_variant)";
-
-$stmt = sqlsrv_query($conn, $query);
-if( $stmt === false ) {
-	die( print_r( sqlsrv_errors(), true ));
-}
-sqlsrv_free_stmt($stmt);
-
-
-$query = "INSERT INTO [$table_name] (c1_int, c2_varchar) VALUES (1, 'test_data')";
-$stmt =  sqlsrv_query($conn, $query);
-if( $stmt === false ) {
-	die( print_r( sqlsrv_errors(), true ));
-}
-sqlsrv_free_stmt($stmt);
-
-$query = "SELECT * FROM $table_name";
-$stmt = sqlsrv_query($conn, $query);
-
-if( sqlsrv_fetch( $stmt ) === false) {
-     die( print_r( sqlsrv_errors(), true));
-}
-
-$col1 = sqlsrv_get_field( $stmt, 0);
-echo "First field:  $col1 \n";
-
-$col2 = sqlsrv_get_field( $stmt, 1);
-echo "Second field:  $col2 \n";
-
-sqlsrv_free_stmt($stmt);
-sqlsrv_close($conn);
-
-?>
-```
-Expected output
-
-```
-First field:  1
-Second field:  test_data
-```
-
-#### PDO_SQLSRV example
-
-
+For an example for SQLSRV driver, please check [sqlsrv_query](https://docs.microsoft.com/sql/connect/php/sqlsrv-query). Likewise, the PDO_SQLSRV example can be found in [PDO::query](https://docs.microsoft.com/sql/connect/php/pdo-query).
 
 <a name="pooling" />
 
 ## Connection pooling in Linux and Mac
 
-A connection pool is a cache of database connections maintained so that the connections can be reused when future requests to the database are required. Connection pools are used to enhance the performance of executing commands on a database. Opening and maintaining a database connection for each user, especially requests made to a dynamic database-driven website application, is costly and wastes resources. In connection pooling, after a connection is created, it is placed in the pool and it is used over again so that a new connection does not have to be established. If all the connections are being used, a new connection is made and is added to the pool. Connection pooling also cuts down on the amount of time a user must wait to establish a connection to the database.
+A connection pool is a cache of database connections maintained so that the connections can be reused when future requests to the database are required. Connection pools are used to enhance the performance of executing commands on a database. Opening and maintaining a database connection for each user, especially requests made to a dynamic database-driven website application, is costly and wastes resources. In connection pooling, after a connection is created, it is placed in the pool and it is used over again so that a new connection does not have to be established. If all connections are being used, a new connection is made and added to the pool. Connection pooling also cuts down on the amount of time a user must wait to establish a connection to the database.
 
-### Windows
-**On Windows**, Connection Pooling is enabled by default in both SQLSRV and PDO_SQLSRV drivers. In addition, `ConnectionPooling` connection option allows users to disable or explicitly enable support for Connection Pooling by setting it to `false` or `true` accordingly.
-
-### Linux and Mac
-On **Linux** and **Mac** however, connection pooling is implemented differently because of the bugs in unixODBC. By default connection pooling is disabled. To enable, in odbcinst.ini, add `Pooling=Yes` to the `[ODBC]` section and a positive `CPTimeout` value to `[ODBC Driver 13 for SQL Server]` section. On Linux, minimally it should look like:
-```
-[ODBC]
-Pooling=Yes
-
-[ODBC Driver 13 for SQL Server]
-Description=Microsoft ODBC Driver 13 for SQL Server
-Driver=/opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.3.0
-UsageCount=1
-CPTimeout=120
-```
-### Remarks
-- All connections will be pooled if pooling is enabled in the odbcinst.ini file. This means, `ConnectionPooling` connection option has no effect. To disable pooling, in odbcinst.ini, set `Pooling=No` and reload the drivers.
-- unixODBC 2.3.1 (Linux) and unixODBC 2.3.4 (Mac) might not return proper diagnostic information, such as error messages, warnings and informative messages. 
-- SQLSRV and PDO_SQLSRV drivers might not be able to properly fetch long data (such as xml, binary) as string because of the bug in unixODBC mentioned above. Long data can be fetched as streams as a workaround. See the example below for SQLSRV.
-```
-<?php
-// Connection options
-$connectionInfo = array( "Database"=>"test", "UID"=>"username", "PWD"=>"password" );
-	
-$conn1 = sqlsrv_connect( "servername", $connectionInfo );
-
-$longSample = str_repeat( "a",8500 );
-$xml1 = 
-'<ParentXMLTag>
-  <ChildTag01>'.$longSample.'</ChildTag01>
-</ParentXMLTag>';
-
-//Create table and insert xml string into it
-sqlsrv_query( $conn1, "CREATE TABLE xml_table (field xml)");
-sqlsrv_query( $conn1, "INSERT into xml_table values ('$xml1')");
-
-//retrieve the inserted xml
-$column1 = getColumn( $conn1 );
-
-//return the connection to the pool
-sqlsrv_close( $conn1 );
-
-//This connection is from the pool
-$conn2 = sqlsrv_connect( "servername", $connectionInfo );
-$column2 = getColumn( $conn2 );
-
-sqlsrv_query( $conn2, "DROP TABLE xml_table" );
-sqlsrv_close( $conn2 );
-function getColumn( $conn )
-{
-	$tsql = "SELECT * from xml_table";
-	$stmt = sqlsrv_query( $conn, $tsql );
-	sqlsrv_fetch( $stmt );
-	$column = sqlsrv_get_field( $stmt, 0, SQLSRV_PHPTYPE_STREAM( SQLSRV_ENC_CHAR ));
-	//$column = sqlsrv_get_field( $stmt, 0, SQLSRV_PHPTYPE_STRING( SQLSRV_ENC_CHAR ));     This might fail on Linux and Mac
-	sqlsrv_free_stmt( $stmt );
-	return ( $column );
-}
-?>
-```
-
+For more details and examples about connection pooling, please check online docs [Connection Pooling](https://docs.microsoft.com/sql/connect/php/connection-pooling-microsoft-drivers-for-php-for-sql-server)
 
 <a name="TNIR" />
 
@@ -179,7 +60,7 @@ function getColumn( $conn )
 
 Transparent Network IP Resolution is a revision of the existing MultiSubnetFailover feature that affects the connection sequence of the driver in the case where the first resolved IP of the hostname does not respond and there are multiple IPs associated with the hostname. It interacts with MultiSubnetFailover to provide different connection sequences.
 
-For details, please check online docs about [Transparent Network IP Resolution (TNIR)](https://docs.microsoft.com/en-us/sql/connect/php/php-driver-for-sql-server-support-for-high-availability-disaster-recovery?view=sql-server-2017#transparent-network-ip-resolution-tnir)
+For details, please check online docs about [Transparent Network IP Resolution (TNIR)](https://docs.microsoft.com/sql/connect/php/php-driver-for-sql-server-support-for-high-availability-disaster-recovery#transparent-network-ip-resolution-tnir)
 
 <a name="lastinsertid" />
 
@@ -193,26 +74,26 @@ The `$name` argument is the identifier of the sequence object for which the ID i
 
 Before version 5.0 of the drivers, the behaviour was as follows. The `$name` argument was treated as a table name and not a sequence name. Therefore, passing a sequence object to `lastInsertID` produced no output. Passing a table name produced the last inserted ID for that table.
 
-For more information and an example, please check [PDO::lastInsertId](https://docs.microsoft.com/en-us/sql/connect/php/pdo-lastinsertid?view=sql-server-2017)
+For more information and an example, please check [PDO::lastInsertId](https://docs.microsoft.com/sql/connect/php/pdo-lastinsertid)
 
 <a name="alwaysencrypted" />
 
 ## Using Always Encrypted with the PHP driver
 
-Always Encrypted allows client application to encrypt data and never reveal the encryption keys or data to the SQL Server. To understand it or for more background information, please see [Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine).
+Always Encrypted allows client application to encrypt data and never reveal the encryption keys or data to the SQL Server. To understand it or for more background information, please see [Always Encrypted](https://docs.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-database-engine).
 
 ### Prerequisites
 * Configure Always Encrypted in your database. Follow the directions in [Getting Started with Always Encrypted](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine#getting-started-with-always-encrypted) to configure Always Encrypted in your database. 
 * A keystore that houses the master and column encryption keys is required. Currently the PHP drivers support the [Windows Certificate Store](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted) or [Azure Key Vault](https://docs.microsoft.com/en-us/sql/connect/odbc/custom-keystore-providers). Always Encrypted is supported on Windows, Linux, and macOS through Azure Key Vault.
-* MSODBC driver 17, available [here](https://www.microsoft.com/en-us/download/details.aspx?id=56567).
+* MSODBC driver 17, available [here](https://www.microsoft.com/download/details.aspx?id=56567).
 
-For details of how to use the Always Encrypted feature, please check the online docs [Using Always Encrypted with the PHP Drivers for SQL Server](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017).
+For details of how to use the Always Encrypted feature, please check the online docs [Using Always Encrypted with the PHP Drivers for SQL Server](https://docs.microsoft.com/sql/connect/php/using-always-encrypted-php-drivers).
 
 <a name="aelimitation" />
 
 ## Always Encrypted: Limitations
 
-For the lists of limitations in SQL Server and the SQLSRV and PDO_SQLSRV drivers regarding Always Encrypted, please check online docs [here](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017#limitations-of-the-php-drivers-when-using-always-encrypted).
+For the lists of limitations in SQL Server and the SQLSRV and PDO_SQLSRV drivers regarding Always Encrypted, please check online docs [here](https://docs.microsoft.com/sql/connect/php/using-always-encrypted-php-drivers#limitations-of-the-php-drivers-when-using-always-encrypted).
 
 <a name="driverConnOption" />
 
@@ -235,14 +116,14 @@ PDO_SQLSRV:
 
 ```
  $connectionOptions = "Driver = ODBC Driver 17 for SQL Server";
- $conn = new PDO( "sqlsrv:server = $server ; $connectionOptions", $uid, $pwd );
+ $conn = new PDO("sqlsrv:server = $server; $connectionOptions", $uid, $pwd);
 ```
 
 <a name="decimalParams" />
 
 ## Binding Decimals as Parameters
 
-Both SQLSRV and PDO_SQLSRV support binding decimals as parameters (see the examples in [sqlsrv_query](https://docs.microsoft.com/en-us/sql/connect/php/sqlsrv-query) and [PDOStatement::bindParam](https://docs.microsoft.com/en-us/sql/connect/php/pdostatement-bindparam)).
+Both SQLSRV and PDO_SQLSRV support binding decimals as parameters (see the examples in [sqlsrv_query](https://docs.microsoft.com/sql/connect/php/sqlsrv-query) and [PDOStatement::bindParam](https://docs.microsoft.com/sql/connect/php/pdostatement-bindparam)).
 
 However, PHP has warned that floating point numbers have [limited precision](http://php.net/manual/en/language.types.float.php). To illustrate, see the following scenario:
 
@@ -286,12 +167,12 @@ $stmt = sqlsrv_prepare($conn, "INSERT INTO $tbname (col) VALUES (?)", $params);
 sqlsrv_execute($stmt);
 ```
 
-The above suggestion applies to [decimal and numeric](https://docs.microsoft.com/en-us/sql/t-sql/data-types/decimal-and-numeric-transact-sql) data types in SQL Server.
+The above suggestion applies to [decimal and numeric](https://docs.microsoft.com/sql/t-sql/data-types/decimal-and-numeric-transact-sql) data types in SQL Server.
 
 <a name="akv" />
 
 ## Using Azure Key Vault for Column Encryption
 
-You can use Azure Key Vault (AKV) to store the master and column encryption keys required for Always Encrypted functionality to work. With AKV, Always Encrypted is supported on Windows, Linux, and macOS. To get started with AKV, see the [documentation](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-get-started). To connect to AKV from a PHP script, you can use the credentials for an Azure account consisting of either an Azure Active Directory username and password, or an application client ID and client secret. The encryption keys can be easily created in SQL Server Management Studio or using PowerShell; details [here](https://docs.microsoft.com/en-us/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted?view=sql-server-2017#creating-column-master-keys-in-azure-key-vault). Support for AKV is provided by the underlying ODBC Driver (version 17 is required), as detailed [here](https://docs.microsoft.com/en-us/sql/connect/odbc/using-always-encrypted-with-the-odbc-driver?view=sql-server-2017#working-with-column-master-key-stores).
+You can use Azure Key Vault (AKV) to store the master and column encryption keys required for Always Encrypted functionality to work. With AKV, Always Encrypted is supported on Windows, Linux, and macOS. To get started with AKV, see the [documentation](https://docs.microsoft.com/azure/key-vault/key-vault-get-started). To connect to AKV from a PHP script, you can use the credentials for an Azure account consisting of either an Azure Active Directory username and password, or an application client ID and client secret. The encryption keys can be easily created in SQL Server Management Studio or using PowerShell; details [here](https://docs.microsoft.com/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted#creating-column-master-keys-in-azure-key-vault). Support for AKV is provided by the underlying ODBC Driver (version 17 is required), as detailed [here](https://docs.microsoft.com/sql/connect/odbc/using-always-encrypted-with-the-odbc-driver#working-with-column-master-key-stores).
 
-To use AKV from a PHP script, please check the online docs [Using Azure Key Vault](https://docs.microsoft.com/en-us/sql/connect/php/using-always-encrypted-php-drivers?view=sql-server-2017#using-azure-key-vault). 
+To use AKV from a PHP script, please check the online docs [Using Azure Key Vault](https://docs.microsoft.com/sql/connect/php/using-always-encrypted-php-drivers#using-azure-key-vault). 
