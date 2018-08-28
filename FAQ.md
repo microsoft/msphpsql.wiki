@@ -62,7 +62,9 @@ Verify connection using isql:
 SQL> 
 ```
 
-Useful reference: [Steps to troubleshoot SQL connectivity issues](https://blogs.msdn.microsoft.com/sql_protocols/2008/04/30/steps-to-troubleshoot-sql-connectivity-issues/)
+Some useful references: 
+* [Having two copies of the unixODBC driver manager installed](https://docs.microsoft.com/en-ca/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017#troubleshooting-connection-problems)
+* [Steps to troubleshoot SQL connectivity issues](https://blogs.msdn.microsoft.com/sql_protocols/2008/04/30/steps-to-troubleshoot-sql-connectivity-issues/)
 
 <a name="msodbcsql-versions" />
 
