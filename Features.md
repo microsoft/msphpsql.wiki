@@ -222,7 +222,7 @@ sqlsrv_close( $conn);
 ?>
 ```
 
-On the other hand, when using PDO_SQLSRV, datetime, Date, Time, DateTime2, and DateTimeOffset types are by default returned as strings. Starting with 5.4.0-preview, the new flag PDO_STMT_OPTION_FETCHES_DATETIME_TYPE is introduced such that these types can be retrieved as PHP DateTime objects. This flag can be set as a connection attribute or statement attribute, and the latter always override the corresponding connection attribute. 
+On the other hand, when using PDO_SQLSRV, datetime, Date, Time, DateTime2, and DateTimeOffset types are by default returned as strings. Starting with 5.4.0-preview, the new flag PDO_STMT_OPTION_FETCHES_DATETIME_TYPE is introduced such that these types can be retrieved as PHP DateTime objects. This flag can be set as a connection attribute or statement attribute, and the latter always overrides the corresponding connection attribute. 
 
 Note that for both drivers, retrieving DateTime as objects are only allowed for regular fetching, not as output parameters. In addition, neither `PDO::ATTR_STRINGIFY_FETCHES` nor `PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE` affects whether DateTime data types are returned as strings or not.  
 
@@ -234,7 +234,7 @@ $conn->setAttribute(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE, true);
 $query = "SELECT aDateTimeCol FROM $tableName";
 $stmt = $conn->prepare($query);
 $stmt->execute();
-$row = $stmt->fetch(PDO::FETCH_ASSOC);  // Expect aDateTimeCol value to be a PHP DateTime type
+$row = $stmt->fetch(PDO::FETCH_ASSOC);  // Expect a DateTimeCol value to be a PHP DateTime type
 ```
 
 Likewise, this example shows how to set the statement attribute:
@@ -244,7 +244,7 @@ $query = "SELECT aDateTimeCol FROM $tableName";
 $stmt = $conn->prepare($query);
 $stmt->setAttribute(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE, true);
 $stmt->execute();
-$row = $stmt->fetch(PDO::FETCH_NUM);  // expect aDateTimeCol value to be a PHP DateTime type
+$row = $stmt->fetch(PDO::FETCH_NUM);  // expect a DateTimeCol value to be a PHP DateTime type
 var_dump($row[0]);
 ```
 
