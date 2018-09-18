@@ -10,7 +10,7 @@
 * <a href="#driverConnOption">Optional "Driver" Connection option</a>
 * <a href="#decimalParams">Binding Decimals as Parameters</a>
 * <a href="#akv">Using Azure Key Vault for Column Encryption</a>
-* <a href="#datetime">Retrieving DateTime values as strings or objects</a>
+* <a href="#datetime">Retrieving DateTime values as strings or PHP DateTime objects</a>
 
 ## 
 
@@ -209,7 +209,7 @@ $conn = sqlsrv_connect($serverName, $connectionInfo);
 // Here should check if $conn is valid, but let us assume the connection is successful
 
 $options = array('ReturnDatesAsStrings' => true);
-$query = "SELECT aDateTimeCol FROM $tableName";
+$query = "SELECT DateTimeCol FROM $tableName";
 $stmt = sqlsrv_prepare($conn, $query, array(), $options);
 // Again, assume $stmt is valid
 sqlsrv_execute($stmt);
@@ -222,7 +222,7 @@ sqlsrv_close( $conn);
 ?>
 ```
 
-On the other hand, when using PDO_SQLSRV, datetime, Date, Time, DateTime2, and DateTimeOffset types are by default returned as strings. Starting with 5.4.0-preview, the new flag PDO_STMT_OPTION_FETCHES_DATETIME_TYPE is introduced such that these types can be retrieved as PHP DateTime objects. This flag can be set as a connection attribute or statement attribute, and the latter always overrides the corresponding connection attribute. 
+On the other hand, when using PDO_SQLSRV, datetime, Date, Time, DateTime2, and DateTimeOffset types are by default returned as strings. Starting with 5.4.0-preview, the new flag `PDO_STMT_OPTION_FETCHES_DATETIME_TYPE` is introduced such that these types can be retrieved as PHP DateTime objects. This flag can be set as a connection attribute or statement attribute, and the latter always overrides the corresponding connection attribute. 
 
 Note that for both drivers, retrieving DateTime as objects are only allowed for regular fetching, not as output parameters. In addition, neither `PDO::ATTR_STRINGIFY_FETCHES` nor `PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE` affects whether DateTime data types are returned as strings or not.  
 
@@ -231,28 +231,33 @@ For example, assuming the connection is successful and `$conn` a valid PHP resou
 ```
 // To set the connection attribute 
 $conn->setAttribute(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE, true);
-$query = "SELECT aDateTimeCol FROM $tableName";
+$query = "SELECT DateTimeCol FROM $tableName";
 $stmt = $conn->prepare($query);
 $stmt->execute();
-$row = $stmt->fetch(PDO::FETCH_ASSOC);  // Expect a DateTimeCol value to be a PHP DateTime type
+
+// Expect a DateTimeCol value as a PHP DateTime type
+$row = $stmt->fetch(PDO::FETCH_ASSOC);  
+var_dump($row);
 ```
 
 Likewise, this example shows how to set the statement attribute:
 
 ```
-$query = "SELECT aDateTimeCol FROM $tableName";
+$query = "SELECT DateTimeCol FROM $tableName";
 $stmt = $conn->prepare($query);
 $stmt->setAttribute(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE, true);
 $stmt->execute();
-$row = $stmt->fetch(PDO::FETCH_NUM);  // expect a DateTimeCol value to be a PHP DateTime type
-var_dump($row[0]);
+
+// Expect a DateTimeCol value as a PHP DateTime type
+$row = $stmt->fetch(PDO::FETCH_NUM);  
+var_dump($row);
 ```
 
 Alternatively, the user can set the statement attribute as an option:
 
 ```
 $dateObj = null;
-$query = "SELECT aDateTimeCol FROM $tableName";
+$query = "SELECT DateTimeCol FROM $tableName";
 $options = array(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE => true);
 $stmt = $conn->prepare($query, $options);
 $stmt->execute();
@@ -265,7 +270,7 @@ The following example shows how to achieve the opposite:
 
 ```
 $dateStr = null;
-$query = "SELECT aDateTimeCol FROM $tableName";
+$query = "SELECT DateTimeCol FROM $tableName";
 $options = array(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE => false);
 $stmt = $conn->prepare($query, $options);
 $stmt->execute();
