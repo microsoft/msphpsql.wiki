@@ -17,9 +17,23 @@
 
 ## Azure Active Directory
 
-Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication. 
+Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication. For details please check the online docs for [Azure AD](https://docs.microsoft.com/sql/connect/php/azure-active-directory).
 
-Please check the online docs for [Azure AD](https://docs.microsoft.com/sql/connect/php/azure-active-directory).
+Support for Azure AD access token is introduced in 5.4.0-preview, and ODBC Driver version 17+ is required in Linux / macOS. Users can connect using a new connection option `AccessToken` with a valid access token byte string, but the connection string must not contain keywords for user ID, password, and Authentication. For more technical details, please read [Authenticating with an Access Token](https://docs.microsoft.com/en-us/sql/connect/odbc/using-azure-active-directory?view=sql-server-2017#authenticating-with-an-access-token).
+
+The examples below assume the PHP variable `$accToken` contains the valid access token byte string in the format extracted from an OAuth JSON response:
+
+```
+// Using pdo_sqlsrv to connect: do not pass in $uid or $pwd
+$connectionInfo = "Database = $azureAdDatabase; AccessToken = $accToken;";
+$conn = new PDO("sqlsrv:server = $azureAdServer; $connectionInfo");
+```
+
+```
+// Using sqlsrv to connect: no need to add UID or PWD connection options 
+$connectionInfo = array("Database"=>$azureAdDatabase, "AccessToken"=>$accToken);
+$conn = sqlsrv_connect($azureAdServer, $connectionInfo);
+```
 
 <a name="Emulate" />
 
