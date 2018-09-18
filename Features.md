@@ -10,6 +10,7 @@
 * <a href="#driverConnOption">Optional "Driver" Connection option</a>
 * <a href="#decimalParams">Binding Decimals as Parameters</a>
 * <a href="#akv">Using Azure Key Vault for Column Encryption</a>
+* <a href="#datetime">Retrieving DateTime values as strings or objects</a>
 
 ## 
 
@@ -23,14 +24,16 @@ Support for Azure AD access token is introduced in 5.4.0-preview, and ODBC Drive
 
 The examples below assume the PHP variable `$accToken` contains the valid access token byte string in the format extracted from an OAuth JSON response:
 
+### PDO_SQLSRV
 ```
-// Using pdo_sqlsrv to connect: do not pass in $uid or $pwd
+// Using an access token to connect: do not pass in $uid or $pwd
 $connectionInfo = "Database = $azureAdDatabase; AccessToken = $accToken;";
 $conn = new PDO("sqlsrv:server = $azureAdServer; $connectionInfo");
 ```
 
+### SQLSRV
 ```
-// Using sqlsrv to connect: no need to add UID or PWD connection options 
+// Using an access token to connect: do not use UID or PWD connection options 
 $connectionInfo = array("Database"=>$azureAdDatabase, "AccessToken"=>$accToken);
 $conn = sqlsrv_connect($azureAdServer, $connectionInfo);
 ```
@@ -189,3 +192,84 @@ The above suggestion applies to [decimal and numeric](https://docs.microsoft.com
 You can use Azure Key Vault (AKV) to store the master and column encryption keys required for Always Encrypted functionality to work. With AKV, Always Encrypted is supported on Windows, Linux, and macOS. To get started with AKV, see the [documentation](https://docs.microsoft.com/azure/key-vault/key-vault-get-started). To connect to AKV from a PHP script, you can use the credentials for an Azure account consisting of either an Azure Active Directory username and password, or an application client ID and client secret. The encryption keys can be easily created in SQL Server Management Studio or using PowerShell; details [here](https://docs.microsoft.com/sql/relational-databases/security/encryption/create-and-store-column-master-keys-always-encrypted#creating-column-master-keys-in-azure-key-vault). Support for AKV is provided by the underlying ODBC Driver (version 17 is required), as detailed [here](https://docs.microsoft.com/sql/connect/odbc/using-always-encrypted-with-the-odbc-driver#working-with-column-master-key-stores).
 
 To use AKV from a PHP script, please check the online docs [Using Azure Key Vault](https://docs.microsoft.com/sql/connect/php/using-always-encrypted-php-drivers#using-azure-key-vault). 
+
+<a name="datetime" />
+
+## Retrieving DateTime values as strings or PHP DateTime objects
+
+When using SQLSRV, by default, datetime, Date, Time, DateTime2, and DateTimeOffset types are returned as PHP DateTime types. To retrieve these data types as strings, set [the connection option `ReturnDatesAsStrings`](https://docs.microsoft.com/sql/connect/php/how-to-retrieve-date-and-time-type-as-strings-using-the-sqlsrv-driver?view=sql-server-2017) to true.
+
+Starting with 5.4.0-preview, the option `ReturnDatesAsStrings` is added to the statement level, which always override the corresponding connection option. For example, 
+
+```
+<?php  
+$serverName = 'MyServer';  
+$connectionInfo = array('Database' => 'MyDatabase', 'ReturnDatesAsStrings' => false);  
+$conn = sqlsrv_connect($serverName, $connectionInfo);  
+// Here should check if $conn is valid, but let us assume the connection is successful
+
+$options = array('ReturnDatesAsStrings' => true);
+$query = "SELECT aDateTimeCol FROM $tableName";
+$stmt = sqlsrv_prepare($conn, $query, array(), $options);
+// Again, assume $stmt is valid
+sqlsrv_execute($stmt);
+
+// Expect the fetched value to be a string
+$field = sqlsrv_get_field($stmt, 0); 
+echo $field . PHP_EOL;
+
+sqlsrv_close( $conn);  
+?>
+```
+
+On the other hand, when using PDO_SQLSRV, datetime, Date, Time, DateTime2, and DateTimeOffset types are by default returned as strings. Starting with 5.4.0-preview, the new flag PDO_STMT_OPTION_FETCHES_DATETIME_TYPE is introduced such that these types can be retrieved as PHP DateTime objects. This flag can be set as a connection attribute or statement attribute, and the latter always override the corresponding connection attribute. 
+
+Note that for both drivers, retrieving DateTime as objects are only allowed for regular fetching, not as output parameters. In addition, neither `PDO::ATTR_STRINGIFY_FETCHES` nor `PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE` affects whether DateTime data types are returned as strings or not.  
+
+For example, assuming the connection is successful and `$conn` a valid PHP resource object:
+
+```
+// To set the connection attribute 
+$conn->setAttribute(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE, true);
+$query = "SELECT aDateTimeCol FROM $tableName";
+$stmt = $conn->prepare($query);
+$stmt->execute();
+$row = $stmt->fetch(PDO::FETCH_ASSOC);  // Expect aDateTimeCol value to be a PHP DateTime type
+```
+
+Likewise, this example shows how to set the statement attribute:
+
+```
+$query = "SELECT aDateTimeCol FROM $tableName";
+$stmt = $conn->prepare($query);
+$stmt->setAttribute(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE, true);
+$stmt->execute();
+$row = $stmt->fetch(PDO::FETCH_NUM);  // expect aDateTimeCol value to be a PHP DateTime type
+var_dump($row[0]);
+```
+
+Alternatively, the user can set the statement attribute as an option:
+
+```
+$dateObj = null;
+$query = "SELECT aDateTimeCol FROM $tableName";
+$options = array(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE => true);
+$stmt = $conn->prepare($query, $options);
+$stmt->execute();
+$stmt->bindColumn(1, $dateObj, PDO::PARAM_LOB);
+$row = $stmt->fetch(PDO::FETCH_BOUND);
+var_dump($dateObj);
+```
+
+The following example shows how to achieve the opposite:
+
+```
+$dateStr = null;
+$query = "SELECT aDateTimeCol FROM $tableName";
+$options = array(PDO::SQLSRV_ATTR_FETCHES_DATETIME_TYPE => false);
+$stmt = $conn->prepare($query, $options);
+$stmt->execute();
+$stmt->bindColumn(1, $dateStr);
+$row = $stmt->fetch(PDO::FETCH_BOUND);
+echo $dateStr . PHP_EOL;
+```
