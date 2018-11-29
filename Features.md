@@ -287,7 +287,7 @@ echo $dateStr . PHP_EOL;
 Unlike integers and floats, which can be retrieved as numbers, in order to preserve the accuracy of [decimal or numeric types](https://docs.microsoft.com/sql/t-sql/data-types/decimal-and-numeric-transact-sql), their values are always fetched as strings with exact precisions. However, if the values are less than 1, the leading zeroes are missing. Note that the same applies to [money and smallmoney](
 https://docs.microsoft.com/sql/t-sql/data-types/money-and-smallmoney-transact-sql) fields because they are a subset of decimal fields with fixed precisions and scales.
 
-Starting with 5.5.0-preview, the option `FormatDecimals` is added to sqlsrv connection and statement levels, which allows the users to format decimal strings. Note that this option expects a boolean value (i.e. true or false) and only affects the decimal / numeric data of fetched results. In other words, the `FormatDecimals` option has no effect on other operations like insertion or update.
+Starting with 5.5.0-preview, the option `FormatDecimals` is added to sqlsrv connection and statement levels, which allows the user to format decimal strings. This option expects a boolean value (i.e. true or false) and only affects the decimal / numeric data of fetched results. In other words, the `FormatDecimals` option has no effect on other operations like insertion or update.
 
 By default, `FormatDecimals` is false. If set to true, the leading zeroes to decimal strings will be added, if missing. 
 In addition, another option is provided at connection and statement levels, `DecimalPlaces`, for users to configure the number of decimal places when displaying money and smallmoney data. It accepts integer values in the range of [0, 4]. The underlying data remains the same, but rounding may occur when shown. For this reason, it is not recommended to use the formatted results as inputs to any calculations. 
@@ -296,7 +296,7 @@ Note that `DecimalPlaces` option only affects money data, and `FormatDecimals` m
 
 For output params, leading zeroes will be added for any decimal fields if `FormatDecimals` is true, but only if either `SQLSRV_SQLTYPE_DECIMAL` or `SQLSRV_SQLTYPE_NUMERIC` is set correctly to match the data fields. 
 
-The equivalent connection and statement attributes in pdo_sqlsrv is `PDO::SQLSRV_ATTR_FORMAT_DECIMALS` and `PDO::SQLSRV_ATTR_DECIMAL_PLACES`, but we do not support formatting output params in pdo_sqlsrv. 
+The equivalent connection and statement attributes in pdo_sqlsrv are `PDO::SQLSRV_ATTR_FORMAT_DECIMALS` and `PDO::SQLSRV_ATTR_DECIMAL_PLACES`, but we do not support formatting output params in pdo_sqlsrv. 
 
 For both drivers, the statement attributes always override the corresponding connection attributes.
 
@@ -366,7 +366,7 @@ $result = $stmt->fetch(PDO::FETCH_BOUND);
 echo $field;   // expect a number string with 3 decimal places, overriding the corresponding connection attribute
 ```
 
-If the user does not want formatting at all, set the statement attribute to override the connection attribute, like this:
+If the user does not want formatting at all, the statement attribute can be set to override the connection attribute, like this:
 
 ```
 $query = "SELECT smallmoney1 FROM $tableName";
