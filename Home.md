@@ -22,5 +22,5 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
     * [Binding Decimals as Parameters](https://github.com/Microsoft/msphpsql/wiki/Features#decimalParams)
     * [Using Azure Key Vault for Column Encryption](https://github.com/Microsoft/msphpsql/wiki/Features#akv)
     * [Retrieving DateTime values as strings or PHP DateTime objects](https://github.com/Microsoft/msphpsql/wiki/Features#datetime)
-    * [Statement option to format fetched decimal or numeric values](https://github.com/Microsoft/msphpsql/wiki/Features#formatDecimals)
+    * [Configurable options to format fetched decimal or numeric values](https://github.com/Microsoft/msphpsql/wiki/Features#formatDecimals)
 
