@@ -302,13 +302,13 @@ For both drivers, the statement attributes always override the corresponding con
 
 The following example shows a simple fetch. Note that error handling is omitted to make things simple.  
 ```
-$connectionInfo = array("UID" => $uid, "PWD" => $pwd, "Database"=>"myDB", 'FormatDecimals' => true);  
-$serverName = "myServer";  
-$conn = sqlsrv_connect( $serverName, $connectionInfo);  
+$connectionInfo = array("UID" => $username, "PWD" => $password, "Database"=>"myDB", "FormatDecimals" => true);  
+$server = "myServer";  // IP address also works
+$conn = sqlsrv_connect( $server, $connectionInfo);  
 
 $numDigits = 2;
 $query = "SELECT money1 FROM $tableName";
-$options = array('DecimalPlaces' => $numDigits);
+$options = array("DecimalPlaces" => $numDigits);
 $stmt = sqlsrv_prepare($conn, $query, array(), $options);
 sqlsrv_execute($stmt);
 
@@ -340,13 +340,13 @@ This pdo_sqlsrv example shows how to set the connection attributes.
 $attrs = array(PDO::SQLSRV_ATTR_FORMAT_DECIMALS => true,
                   PDO::SQLSRV_ATTR_DECIMAL_PLACES => 2);
  
-$conn = new PDO("sqlsrv:Server=myServer; Database = myDB", $uid, $pwd, $attrs);   
+$conn = new PDO("sqlsrv:Server=myServer; Database = myDB", $username, $password, $attrs);   
 ```
 
 Alternatively, the user can set the attributes after connection is successful.
 
 ```
-$conn = new PDO("sqlsrv:Server=myServer; Database = myDB", $uid, $pwd);
+$conn = new PDO("sqlsrv:Server=myServer; Database = myDB", $username, $password);
 $conn->setAttribute(PDO::SQLSRV_ATTR_FORMAT_DECIMALS, true);
 $conn->setAttribute(PDO::SQLSRV_ATTR_DECIMAL_PLACES, 2);
 ```
