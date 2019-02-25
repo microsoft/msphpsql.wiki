@@ -19,9 +19,9 @@
 
 ## Azure Active Directory
 
-Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication. For details please check the online docs for [Azure AD](https://docs.microsoft.com/sql/connect/php/azure-active-directory).
+Azure Active Directory (Azure AD) is a central user ID management technology that operates as an alternative to SQL Server authentication. Azure AD allows connections to Microsoft Azure SQL Database and SQL Data Warehouse with federated identities in Azure AD using a username and password or using Windows Integrated Authentication. 
 
-Starting with 5.6.0, the support for Azure AD access token (requires ODBC Driver version 17+ in Linux / macOS) and Managed Identities for Azure resources (requires ODBC Driver version 17.3+) are introduced. For details and examples, please check [Connect Using Azure Active Directory Authentication](https://docs.microsoft.com/sql/connect/php/azure-active-directory?view=sql-server-2017). 
+Starting with 5.6.0, the support for Azure AD access token (requires ODBC Driver version 17 or above in Linux or macOS) and managed identities for Azure resources (requires ODBC Driver version 17.3.1.1 or above) are introduced. Please check [Connect Using Azure Active Directory Authentication](https://docs.microsoft.com/sql/connect/php/azure-active-directory?view=sql-server-2017) for more details. 
 
 <a name="Emulate" />
 
@@ -182,11 +182,14 @@ To use AKV from a PHP script, please check the online docs [Using Azure Key Vaul
 
 ## Retrieving DateTime values as strings or PHP DateTime objects
 
-When using SQLSRV, by default, datetime, Date, Time, DateTime2, and DateTimeOffset types are returned as PHP DateTime types. To retrieve these data types as strings, set the connection option `ReturnDatesAsStrings` to true. The same option is added to the statement level in 5.6.0, which always override the corresponding connection option. For details, please read [How to: Retrieve Date and Time Types as Strings Using the SQLSRV Driver](https://docs.microsoft.com/sql/connect/php/how-to-retrieve-date-and-time-type-as-strings-using-the-sqlsrv-driver?view=sql-server-2017).
+When using SQLSRV, by default, datetime, Date, Time, DateTime2, and DateTimeOffset types are returned as PHP DateTime types. To retrieve these data types as strings, set the connection option `ReturnDatesAsStrings` to true. The same option is added to the statement level in 5.6.0, which always override the corresponding connection option. 
 
 On the other hand, when using PDO_SQLSRV, datetime, Date, Time, DateTime2, and DateTimeOffset types are by default returned as strings. Starting with 5.6.0, the new flag `PDO_STMT_OPTION_FETCHES_DATETIME_TYPE` is introduced such that these types can be retrieved as PHP DateTime objects. This flag can be set as a connection attribute or statement attribute, and the latter always overrides the corresponding connection attribute.
 
-Note that for both drivers, retrieving DateTime as objects are only allowed for regular fetching, not as output parameters. In addition, neither `PDO::ATTR_STRINGIFY_FETCHES` nor `PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE` affects whether DateTime data types are returned as strings or not. For details, please check [How to: Retrieve Date and Time Types as PHP DateTime Objects Using the PDO_SQLSRV Driver](https://docs.microsoft.com/sql/connect/php/how-to-retrieve-datetime-objects-using-pdo-sqlsrv-driver?view=sql-server-2017).
+Note that for both drivers, retrieving DateTime as objects are only allowed for regular fetching, not as output parameters. In addition, neither `PDO::ATTR_STRINGIFY_FETCHES` nor `PDO::SQLSRV_ATTR_FETCHES_NUMERIC_TYPE` affects whether DateTime data types are returned as strings or not. For details, please read 
+
+- [How to: Retrieve Date and Time Types as Strings Using the SQLSRV Driver](https://docs.microsoft.com/sql/connect/php/how-to-retrieve-date-and-time-type-as-strings-using-the-sqlsrv-driver?view=sql-server-2017)
+- [How to: Retrieve Date and Time Types as PHP DateTime Objects Using the PDO_SQLSRV Driver](https://docs.microsoft.com/sql/connect/php/how-to-retrieve-datetime-objects-using-pdo-sqlsrv-driver?view=sql-server-2017)
 
 <a name="formatDecimals" />
 
@@ -204,6 +207,6 @@ Note that `DecimalPlaces` option only affects money data, and `FormatDecimals` m
 
 The equivalent connection and statement attributes in pdo_sqlsrv are `PDO::SQLSRV_ATTR_FORMAT_DECIMALS` and `PDO::SQLSRV_ATTR_DECIMAL_PLACES`. For both drivers, the statement attributes always override the corresponding connection attributes. For details, please check
 
-[Formatting Decimal Strings and Money Values (SQLSRV Driver)](https://docs.microsoft.com/sql/connect/php/formatting-decimals-sqlsrv-driver?view=sql-server-2017)
-[Formatting Decimal Strings and Money Values (PDO_SQLSRV Driver)](https://docs.microsoft.com/sql/connect/php/formatting-decimals-pdo-sqlsrv-driver?view=sql-server-2017)
+- [Formatting Decimal Strings and Money Values (SQLSRV Driver)](https://docs.microsoft.com/sql/connect/php/formatting-decimals-sqlsrv-driver?view=sql-server-2017)
+- [Formatting Decimal Strings and Money Values (PDO_SQLSRV Driver)](https://docs.microsoft.com/sql/connect/php/formatting-decimals-pdo-sqlsrv-driver?view=sql-server-2017)
 
