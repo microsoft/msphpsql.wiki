@@ -23,4 +23,5 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
     * [Using Azure Key Vault for Column Encryption](https://github.com/Microsoft/msphpsql/wiki/Features#akv)
     * [Retrieving DateTime values as strings or PHP DateTime objects](https://github.com/Microsoft/msphpsql/wiki/Features#datetime)
     * [Configurable options to format fetched decimal or numeric values](https://github.com/Microsoft/msphpsql/wiki/Features#formatDecimals)
+    * [Language Selection](https://github.com/Microsoft/msphpsql/wiki/Features#language)
 
