@@ -1,4 +1,4 @@
-# The following instruction is outdated. Please visit the [documentation] (https://docs.microsoft.com/sql/connect/php/installation-tutorial-linux-mac?view=sql-server-2017), which is kept up-to-date.
+### The following instruction is outdated. Please visit the [documentation](https://docs.microsoft.com/sql/connect/php/installation-tutorial-linux-mac?view=sql-server-2017), which is kept up-to-date.
 
 ```bash
 # You must be root
