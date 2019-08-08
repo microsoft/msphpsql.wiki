@@ -30,7 +30,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
     autoconf \
     libcurl4 \
     g++ \
-    gcc    \
+    gcc \
     git \
     lcov \
     libxml2-dev \
@@ -42,7 +42,6 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
     python-pip \
     re2c \
     unixodbc-dev \
-    zip && unzip && apt-get clean && \
     sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/g' /etc/locale.gen && \
     locale-gen en_US.UTF-8 && \ 
     curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
