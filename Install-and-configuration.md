@@ -11,7 +11,61 @@ Please browse the [Frequently Asked Questions](https://github.com/Microsoft/msph
 
 ## Docker files
 
-This section is created and maintained by contributors, and is not officially tested.
+### Dockerfile for adding pdo_sqlsrv and sqlsrv using php-fpm to Ubuntu bionic image.
+
+This is meant to be an example. It is not actively maintained. 
+
+```dockerfile
+FROM ubuntu:bionic
+
+WORKDIR /home/jennyt/workspace
+
+RUN apt-get update -y && \
+    DEBIAN_FRONTEND=noninteractive \
+    apt-get install -y \
+    software-properties-common && \
+    add-apt-repository ppa:ondrej/php -y
+
+RUN apt-get update -y && \
+    DEBIAN_FRONTEND=noninteractive \
+    apt-get install -y \
+    apt-utils \
+    autoconf \
+    curl \
+    libcurl4 \
+    g++ \
+    gcc \
+    git \
+    lcov \
+    libxml2-dev \
+    locales \
+    make \
+    php7.3 \
+    php7.3-dev \
+    php7.3-fpm \
+    python-pip \
+    re2c \
+    unixodbc-dev \
+    zip && unzip && apt-get clean
+
+RUN curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -	
+RUN curl https://packages.microsoft.com/config/ubuntu/18.04/prod.list > /etc/apt/sources.list.d/mssql-release.list	
+
+RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && ACCEPT_EULA=Y apt-get install -y msodbcsql17 mssql-tools
+ENV PATH="/opt/mssql-tools/bin:${PATH}"	
+
+RUN pecl config-set php_ini /etc/php/7.3/fpm/php.ini && \
+    pear config-set php_ini /etc/php/7.3/fpm/php.ini && \
+    pecl channel-update pecl.php.net
+
+RUN pecl install pdo_sqlsrv && \
+    pecl install sqlsrv && \
+    printf "; priority=20\nextension=sqlsrv.so\n" > /etc/php/7.3/mods-available/sqlsrv.ini && \
+    printf "; priority=30\nextension=pdo_sqlsrv.so\n" > /etc/php/7.3/mods-available/pdo_sqlsrv.ini && \
+    phpenmod sqlsrv pdo_sqlsrv
+```
+
+The section below were contributions by various users. They are not officially tested.
 
 ### Dockerfile for adding pdo_sqlsrv and sqlsrv to official php image.
 Originally created by [Diego Gullo](https://github.com/bizmate)
