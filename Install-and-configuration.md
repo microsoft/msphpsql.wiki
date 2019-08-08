@@ -18,7 +18,7 @@ This is meant to be an example. It is not actively maintained.
 ```dockerfile
 FROM ubuntu:bionic
 
-WORKDIR /home/jennyt/workspace
+WORKDIR /tmp
 
 RUN apt-get update -y && \
     DEBIAN_FRONTEND=noninteractive \
