@@ -18,7 +18,7 @@ This is meant to be an example. It is not actively maintained.
 ```dockerfile
 FROM ubuntu:bionic
 
-WORKDIR /tmp
+WORKDIR /tmp/
 
 RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
     apt-get -y install curl apt-transport-https \
@@ -43,6 +43,8 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
     re2c \
     unixodbc-dev \
     zip && unzip && apt-get clean && \
+    sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/g' /etc/locale.gen && \
+    locale-gen en_US.UTF-8 && \ 
     curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
     curl https://packages.microsoft.com/config/ubuntu/18.04/prod.list > /etc/apt/sources.list.d/mssql-release.list && \
     apt-get -y update && \
@@ -50,6 +52,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
     update-alternatives --set php /usr/bin/php7.3 
     
 ENV PATH="/opt/mssql-tools/bin:${PATH}"	
+ENV LANG='en_US.UTF-8' LANGUAGE='en_US:en' LC_ALL='en_US.UTF-8'
 
 RUN pecl config-set php_ini /etc/php/7.3/fpm/php.ini && \
     pear config-set php_ini /etc/php/7.3/fpm/php.ini && \
