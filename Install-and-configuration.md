@@ -20,21 +20,17 @@ FROM ubuntu:bionic
 
 WORKDIR /tmp
 
-RUN apt-get update -y && \
-    DEBIAN_FRONTEND=noninteractive \
-    apt-get install -y \
-    software-properties-common && \
-    add-apt-repository ppa:ondrej/php -y
-
-RUN apt-get update -y && \
-    DEBIAN_FRONTEND=noninteractive \
-    apt-get install -y \
+RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
+    apt-get -y install curl apt-transport-https \
+    software-properties-common gnupg && \
+    add-apt-repository ppa:ondrej/php -y && \
+    apt-get update && \
+    apt-get -y install \
     apt-utils \
     autoconf \
-    curl \
     libcurl4 \
     g++ \
-    gcc \
+    gcc    \
     git \
     lcov \
     libxml2-dev \
@@ -46,12 +42,13 @@ RUN apt-get update -y && \
     python-pip \
     re2c \
     unixodbc-dev \
-    zip && unzip && apt-get clean
-
-RUN curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add -	
-RUN curl https://packages.microsoft.com/config/ubuntu/18.04/prod.list > /etc/apt/sources.list.d/mssql-release.list	
-
-RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && ACCEPT_EULA=Y apt-get install -y msodbcsql17 mssql-tools
+    zip && unzip && apt-get clean && \
+    curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
+    curl https://packages.microsoft.com/config/ubuntu/18.04/prod.list > /etc/apt/sources.list.d/mssql-release.list && \
+    apt-get -y update && \
+    export ACCEPT_EULA=Y && apt-get -y install msodbcsql17 mssql-tools && \
+    update-alternatives --set php /usr/bin/php7.3 
+    
 ENV PATH="/opt/mssql-tools/bin:${PATH}"	
 
 RUN pecl config-set php_ini /etc/php/7.3/fpm/php.ini && \
