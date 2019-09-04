@@ -220,6 +220,34 @@ The SQLSRV and PDO_SQLSRV drivers allow the user to specify a preferred language
 
 Note that this option only affects the language of messages returned from the server. It does not affect the language used by the drivers themselves, as they are currently available only in English, and it does not affect the language of the underlying ODBC driver, whose language is determined by the localised version installed on the client system. Therefore, it is possible that changing the `Language` setting will result in messages being returned in different languages, depending on whether they come from the PHP driver, the ODBC driver, or SQL Server.
 
+The following example sets Language to German:
+```
+$conn = sqlsrv_connect('myserver', array('uid'=>'sa', 
+                                        'pwd'=>'mypassword',
+                                        'CharacterSet'=>'UTF-8',
+                                        'Language'=>'German'));
+
+$stmt = sqlsrv_query($conn, "select *, BadColumn from sys.syslanguages");
+if (!$stmt) {
+    print_r(sqlsrv_errors());
+}
+```
+The output is:
+```
+Array
+(
+    [0] => Array
+        (
+            [0] => 42S22
+            [SQLSTATE] => 42S22
+            [1] => 207
+            [code] => 207
+            [2] => [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Ungültiger Spaltenname "BadColumn".
+            [message] => [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Ungültiger Spaltenname "BadColumn".
+        )
+
+)
+```
 <a name="dataClass" />
 
 ## Data Classification Sensitivity Metadata
