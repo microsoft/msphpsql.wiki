@@ -24,4 +24,5 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
     * [Retrieving DateTime values as strings or PHP DateTime objects](https://github.com/Microsoft/msphpsql/wiki/Features#datetime)
     * [Configurable options to format fetched decimal or numeric values](https://github.com/Microsoft/msphpsql/wiki/Features#formatDecimals)
     * [Language Selection](https://github.com/Microsoft/msphpsql/wiki/Features#language)
+    * [Data Classification Sensitivity Metadata](https://github.com/microsoft/msphpsql/wiki/Features#dataClass)
 
