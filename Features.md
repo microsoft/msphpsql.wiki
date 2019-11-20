@@ -438,13 +438,13 @@ If `PDO::SQLSRV_ATTR_DATA_CLASSIFICATION` is false (the default case), the outpu
 
 ## PHP Extended String Types for PDO
 
-New PDO constants were introduced in PHP 7.2 to add support for [binding Unicode and non-Unicode strings](https://wiki.php.net/rfc/extended-string-types-for-pdo). That is, Unicode strings can be surrounded with quotes with an N as a prefix. (i.e. N'string' instead of 'string'.)
+New PDO constants were introduced in PHP 7.2 to add support for [binding Unicode and non-Unicode strings](https://wiki.php.net/rfc/extended-string-types-for-pdo). That is, Unicode strings can be surrounded with quotes with an N as a prefix. (i.e. `N'string'` instead of `'string'`.)
 
 1. PDO::PARAM_STR_NATL - a new type for Unicode strings, to be applied as a bitwise-OR to PDO::PARAM_STR
 1. PDO::PARAM_STR_CHAR - a new type for non-Unicode strings, to be applied as a bitwise-OR to PDO::PARAM_STR
 1. PDO::ATTR_DEFAULT_STR_PARAM - set to either PDO::PARAM_STR_NATL or PDO::PARAM_STR_CHAR to indicate a value to bitwise-OR to PDO::PARAM_STR by default
 
-When using the pdo_sqlsrv driver, these new string constants will affect how PDO::quote() works and **only** emulated prepared statements, which is not the default case like pdo_mysql and pdo_dblib.  
+When using the pdo_sqlsrv driver, these new string constants affect how PDO::quote() works, and affect emulated prepared statements. They do not affect real prepared statements.
 
 ### PDO::quote()
 
@@ -461,7 +461,9 @@ $db->quote('foo', PDO::PARAM_STR | PDO::PARAM_STR_CHAR); // 'foo'
 
 The `PDO::ATTR_EMULATE_PREPARES` attribute is `false` by default, so set `PDO::ATTR_EMULATE_PREPARES` to true when using PDO::prepare() to emulate prepare the statement. For more details, please check the [emulate prepare examples](https://docs.microsoft.com/sql/connect/php/pdo-prepare?view=sql-server-ver15#example-2).
 
-To ensure that the `N` prefix is used to quote the string values, previously we can use the UTF8 encoding constant, `PDO::SQLSRV_ENCODING_UTF8`. With PHP 7.2 and above, we can use the new constant `PDO::PARAM_STR_NATL`.
+Note that pdo_sqlsrv behavior is different from pdo_mysql and pdo_dblib, as emulate prepared statements is the default for those drivers.
+
+To ensure that the `N` prefix is used to quote the string values, previously we can use the UTF8 encoding constant, `PDO::SQLSRV_ENCODING_UTF8`. With PHP 7.2 and above, we can also use the new constant `PDO::PARAM_STR_NATL`.
 
 #### Using driver option PDO::SQLSRV_ENCODING_UTF8 when binding
 
