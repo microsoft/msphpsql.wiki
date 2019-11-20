@@ -510,7 +510,7 @@ $stmt->execute([':value' => $p]);
 
 ### Real prepare statements
 
-The emulate prepare function is turned off by default, so the extended string types will be ignored.
+The emulate prepare attribute is `false` by default, so the extended string types will be ignored.
 
 Note that the default encoding for pdo_sqlsrv driver is UTF-8. Thus, there is no need to do anything extra for Unicode values. On the other hand, if the bound data is targeted for CHAR/VARCHAR columns rather than NCHAR/NVARCHAR ones, the user can use the option `PDO::SQLSRV_ENCODING_SYSTEM` to avoid implicit conversions.
 
