@@ -15,7 +15,7 @@
 * <a href="#language">Language Selection</a>
 * <a href="#dataClass">Data Classification Sensitivity Metadata</a>
 * <a href="#natlTypes">PHP Extended String Types for PDO</a>
-* <a href="#aeenclave">Always Encrypted with Secure Enclaves</a>
+* <a href="#alwaysencryptedV2">Always Encrypted with Secure Enclaves</a>
 
 ## 
 
@@ -539,7 +539,7 @@ $p = 'my data';
 $statement->bindParam(':myVarcharValue', $p, PDO::PARAM_STR, 0, PDO::SQLSRV_ENCODING_SYSTEM);
 ```
 
-<a name="aeenclave" />
+<a name="alwaysencryptedV2" />
 
 ## Always Encrypted with Secure Enclaves
 
