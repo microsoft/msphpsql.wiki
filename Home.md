@@ -26,4 +26,4 @@ http://msdn.microsoft.com/en-us/library/dd903047%28SQL.11%29.aspx
     * [Language Selection](https://github.com/Microsoft/msphpsql/wiki/Features#language)
     * [Data Classification Sensitivity Metadata](https://github.com/microsoft/msphpsql/wiki/Features#dataClass)
     * [PHP Extended String Types for PDO](https://github.com/microsoft/msphpsql/wiki/Features#natlTypes)
-    * [Alway Encrypted with Secure Enclaves](https://github.com/microsoft/msphpsql/wiki/Features#always-encrypted-with-secure-enclaves)
+    * [Always Encrypted with Secure Enclaves](https://github.com/microsoft/msphpsql/wiki/Features#always-encrypted-with-secure-enclaves)
