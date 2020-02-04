@@ -326,97 +326,23 @@ New PDO constants were introduced in PHP 7.2 to add support for [binding Unicode
 
 When using the pdo_sqlsrv driver, these new string constants affect how PDO::quote() works, and affect emulated prepared statements. They do not affect real prepared statements.
 
-### PDO::quote()
-
-```
-$db->quote('über', PDO::PARAM_STR | PDO::PARAM_STR_NATL); // N'über'
-$db->quote('foo'); // 'foo'
-
-$db->setAttribute(PDO::ATTR_DEFAULT_STR_PARAM, PDO::PARAM_STR_NATL);
-$db->quote('über'); // N'über'
-$db->quote('foo', PDO::PARAM_STR | PDO::PARAM_STR_CHAR); // 'foo'
-```
+For an example of how the new constants affect PDO::quote(), see [the Docs page](https://docs.microsoft.com/sql/connect/php/pdo-quote#example-1).
 
 ### Emulate prepare statements
 
-The `PDO::ATTR_EMULATE_PREPARES` attribute is `false` by default, so set `PDO::ATTR_EMULATE_PREPARES` to true when using PDO::prepare() to emulate prepare the statement. For more details, please check the [emulate prepare examples](https://docs.microsoft.com/sql/connect/php/pdo-prepare?view=sql-server-ver15#example-2).
+The `PDO::ATTR_EMULATE_PREPARES` attribute is `false` by default, so set `PDO::ATTR_EMULATE_PREPARES` to true when using PDO::prepare() to emulate prepare the statement. For more details, please check the [emulate prepare examples](https://docs.microsoft.com/sql/connect/php/pdo-prepare#example-2).
 
 Note that pdo_sqlsrv behavior is different from pdo_mysql and pdo_dblib, as emulate prepared statements is the default for those drivers.
 
 To ensure that the `N` prefix is used to quote the string values, previously we can use the UTF8 encoding constant, `PDO::SQLSRV_ENCODING_UTF8`. With PHP 7.2 and above, we can also use the new constant `PDO::PARAM_STR_NATL`.
 
-#### Using driver option PDO::SQLSRV_ENCODING_UTF8 when binding
-
-```
-$p = '가각';
-$sql = 'SELECT :value';
-$options = array(PDO::ATTR_EMULATE_PREPARES => true);
-$stmt = $conn->prepare($sql, $options);
-$stmt->bindParam(':value', $p, PDO::PARAM_STR, 0, PDO::SQLSRV_ENCODING_UTF8);
-$stmt->execute();
-```
-
-#### Using the PDO::SQLSRV_ATTR_ENCODING attribute 
-
-```
-$p = '가각';
-$sql = 'SELECT :value';
-$options = array(PDO::ATTR_EMULATE_PREPARES => true, PDO::SQLSRV_ATTR_ENCODING => PDO::SQLSRV_ENCODING_UTF8);
-$stmt = $conn->prepare($sql, $options);
-$stmt->execute([':value' => $p]);
-```
-
-#### Using the new constant PDO::PARAM_STR_NATL
-
-```
-$p = '가각';
-$sql = 'SELECT :value';
-$options = array(PDO::ATTR_EMULATE_PREPARES => true);
-$stmt = $conn->prepare($sql, $options);
-$stmt->bindParam(':value', $p, PDO::PARAM_STR | PDO::PARAM_STR_NATL);
-$stmt->execute();
-```
-
-#### Setting the default string param type PDO::PARAM_STR_NATL
-
-```
-$conn->setAttribute(PDO::ATTR_DEFAULT_STR_PARAM, PDO::PARAM_STR_NATL);
-$p = '가각';
-$sql = 'SELECT :value';
-$options = array(PDO::ATTR_EMULATE_PREPARES => true);
-$stmt = $conn->prepare($sql, $options);
-$stmt->execute([':value' => $p]);
-```
+For examples showing how to use the new PDO constants, see [the Docs page for PDO::prepare()](https://docs.microsoft.com/sql/connect/php/pdo-prepare#encoding).
 
 ### Real prepare statements
 
 The emulate prepare attribute is `false` by default, so the extended string types will be ignored.
 
-Note that the default encoding for pdo_sqlsrv driver is UTF-8. Thus, there is no need to do anything extra for Unicode values. On the other hand, if the bound data is targeted for CHAR/VARCHAR columns rather than NCHAR/NVARCHAR ones, the user can use the option `PDO::SQLSRV_ENCODING_SYSTEM` to avoid implicit conversions.
-
-```
-$options = array(PDO::SQLSRV_ATTR_ENCODING => PDO::SQLSRV_ENCODING_SYSTEM);
-$statement = $pdo->prepare(
-  'SELECT *
-   FROM myTable
-   WHERE myVarcharColumn = :myVarcharValue',  
-  $options
-);
-
-$statement->bindValue(':myVarcharValue', 'my data', PDO::PARAM_STR);
-```
-
-Below shows an alternative:
-
-```
-$statement = $pdo->prepare(
-  'SELECT *
-   FROM myTable
-   WHERE myVarcharColumn = :myVarcharValue'
-);
-$p = 'my data';
-$statement->bindParam(':myVarcharValue', $p, PDO::PARAM_STR, 0, PDO::SQLSRV_ENCODING_SYSTEM);
-```
+Note that the default encoding for pdo_sqlsrv driver is UTF-8. Thus, there is no need to do anything extra for Unicode values. On the other hand, if the bound data is targeted for CHAR/VARCHAR columns rather than NCHAR/NVARCHAR ones, the user can use the option `PDO::SQLSRV_ENCODING_SYSTEM` to avoid implicit conversions. For examples, see [the Docs page for PDO::prepare()](https://docs.microsoft.com/sql/connect/php/pdo-prepare#example-2).
 
 <a name="alwaysencryptedV2" />
 
