@@ -1,5 +1,6 @@
 ## Contents
 
+* <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
 * <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux/macOS</a>
 * <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
 * <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
@@ -13,6 +14,42 @@
 * <a href="#redhat-extension-requires-odbc">Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?</a>
 
 ## 
+
+<a name="recipe-for-target-failed" />
+
+## Why pecl install fails with "Makefile: recipe for target" error?
+
+Most pecl compilation issues are due to installing sqlsrv or pdo_sqlsrv drivers against an unsupported php version. Please check the [Support Matrix for PHP versions](https://docs.microsoft.com/sql/connect/php/microsoft-php-drivers-for-sql-server-support-matrix?view=sql-server-ver15#php-version-support).
+
+For example, when installing sqlsrv with `sudo pecl install sqlsrv` without the version number, pecl will install the latest stable release. Since sqlsrv does not support PHP 7.4 until version 5.8.0, and installing it prior to the release of [version 5.8.0](https://github.com/microsoft/msphpsql/releases/tag/v5.8.0) with PHP 7.4 will guarantee it fails, as you can see in issues [1071](https://github.com/microsoft/msphpsql/issues/1071), [1072](https://github.com/microsoft/msphpsql/issues/1072) and [1078](https://github.com/microsoft/msphpsql/issues/1078).  
+
+Note that your Linux or macOS systems may have shipped with php, or some systems have more than one php versions installed. If you're using Ubuntu, consider reading [How to Switch between Multiple PHP Version on Ubuntu](https://tecadmin.net/switch-between-multiple-php-version-on-ubuntu/).
+
+Before you do a `pecl install`, make sure you run `php -v` to check the php version. How about `which php` and `php --ini`? Do the versions match? In addition, run `pecl version` to see if it is associated with the correct php version.
+
+For example, if `php -v` gives you `PHP 7.4.4 (cli) (built: Mar 20 2020 13:47:45) ( NTS )` then `pecl version` should show something like this:
+
+```
+PEAR Version: 1.10.8
+PHP Version: 7.4.4
+Zend Engine Version: 3.4.0
+```
+
+Another useful script is [php-config](https://www.php.net/manual/en/install.pecl.php-config.php). 
+
+For PHP 7.4.*, `php-config --phpapi` should show `20190902`. Likewise, `php-config --includes` will display a long list of include paths, like `-I/usr/include/php/20190902 -I/usr/include/php/20190902/main -I/usr/include/php/20190902/TSRM ...` etc.
+
+This table shows the php versions and their corresponding php apis and include paths:
+
+PHP Version | PHP API | Include path 
+------------ | ------------- | -------------
+PHP 7.4.* | 20190902 | /usr/include/php/20190902
+PHP 7.3.* | 20180731 | /usr/include/php/20180731
+PHP 7.2.* | 20170718 | /usr/include/php/20170718
+
+The pecl compilation log normally displays php's various include paths, so by looking for `/usr/include/php` you can easily tell which php version pecl is used when attempting to compile the extension. 
+
+Lastly but not necessarily required, you can run `pear config-show` to examine the [PEAR's configuration options](https://pear.php.net/manual/en/guide.users.commandline.config.php). It might be helpful to troubleshoot the compilation issues.
 
 <a name="troubleshoot-connection-issues" />
 
