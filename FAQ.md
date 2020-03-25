@@ -119,14 +119,14 @@ This could happen if you compiled the latest version of the drivers with one PHP
 
 ## How do I connect to Named Instance in Linux/macOS?
 
-A port number is required to connect to a named instance or will result in the error:
+To connect to a named instance on a static port, use `Server=servername,port_number`. Connecting to a dynamic port is not supported before ODBC version 17.4. Otherwise, you will see an error like this:
 ```
 Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : Login timeout expired.
 Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : MAX_PROVS: Error Locating Server/Instance Specified [xFFFFFFFF]. .
 Sqlcmd: Error: Microsoft ODBC Driver 13 for SQL Server : A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online..
 
 ```
-Please refer to the [MSDN page](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns) for a description on connection to named instances. 
+Please refer to the [online doc](https://docs.microsoft.com/sql/connect/odbc/linux-mac/connection-string-keywords-and-data-source-names-dsns?view=sql-server-ver15) for details about connecting to named instances. 
 
 <a name="odbc-file-not-found" />
 
