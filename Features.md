@@ -106,9 +106,9 @@ For the lists of limitations in SQL Server and the SQLSRV and PDO_SQLSRV drivers
 
 SQLSRV and PDO_SQLSRV rely on Microsoft ODBC Driver for SQL Server to communicate with SQL Server. If you want to specify which ODBC Driver to use, you can set the "Driver" option with these possible values are:
 
-ODBC Driver 17 for SQL Server
-ODBC Driver 13 for SQL Server
-ODBC Driver 11 for SQL Server (Windows only).
+1. ODBC Driver 17 for SQL Server
+1. ODBC Driver 13 for SQL Server
+1. ODBC Driver 11 for SQL Server (Windows only).
 
 By default, when the Driver keyword is not specified, the Microsoft Drivers for PHP for SQL Server attempt to find the supported Microsoft ODBC driver(s) in the system, starting with the latest version of ODBC and so on. If none found, the exception "This extension requires the Microsoft ODBC Driver for SQL Server." is thrown.
 
