@@ -23,7 +23,7 @@ Most pecl compilation issues are due to installing sqlsrv or pdo_sqlsrv drivers 
 
 For example, when installing sqlsrv with `sudo pecl install sqlsrv` without the version number, pecl will install the latest stable release. Since sqlsrv does not support PHP 7.4 until version 5.8.0, installing it prior to the release of [version 5.8.0](https://github.com/microsoft/msphpsql/releases/tag/v5.8.0) with PHP 7.4 will guarantee it fails, as you can see in issues [1071](https://github.com/microsoft/msphpsql/issues/1071), [1072](https://github.com/microsoft/msphpsql/issues/1072) and [1078](https://github.com/microsoft/msphpsql/issues/1078).  
 
-Note that your Linux or macOS systems may have shipped with php, or some systems have more than one php versions installed. If you're using Ubuntu, consider reading [How to Switch between Multiple PHP Version on Ubuntu](https://tecadmin.net/switch-between-multiple-php-version-on-ubuntu/).
+Note that your Linux or macOS systems may have shipped with php, or some systems have more than one php versions installed. If you're using Ubuntu, consider reading [How to Switch between Multiple PHP Version on Ubuntu](https://tecadmin.net/switch-between-multiple-php-version-on-ubuntu/), or you can find an example of [installation script provided by a user](https://github.com/microsoft/msphpsql/issues/1145#issuecomment-653898842). 
 
 Before you do a `pecl install`, make sure you run `php -v` to check the php version. How about `which php` and `php --ini`? Do the versions match? In addition, run `pecl version` to see if it is associated with the correct php version.
 
