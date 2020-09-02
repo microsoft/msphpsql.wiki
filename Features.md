@@ -16,6 +16,7 @@
 * <a href="#dataClass">Data Classification Sensitivity Metadata</a>
 * <a href="#natlTypes">PHP Extended String Types for PDO</a>
 * <a href="#alwaysencryptedV2">Always Encrypted with Secure Enclaves</a>
+* <a href="#pdoErrorInfo">PDO ErrorInfo extended to report additional ODBC messages</a>
 
 ## 
 
@@ -408,3 +409,73 @@ Note that the default encoding for pdo_sqlsrv driver is UTF-8. Thus, there is no
 [Always Encrypted with Secure Enclaves](https://docs.microsoft.com/sql/relational-databases/security/encryption/always-encrypted-enclaves?view=sqlallproducts-allversions) is the second iteration of the Always Encrypted feature for SQL Server. Always Encrypted with Secure Enclaves allows users to perform rich computations against encrypted data by creating a secure enclave - a region of memory on the server where encrypted data in a database is decrypted so that computations may be performed. Support for Always Encrypted with Secure Enclaves is available in the PHP Driver for SQL Server starting with 5.7.1-preview. Always Encrypted with Secure Enclaves requires SQL Server 2019 or later and version 17.4+ of the ODBC driver.
 
 For details and examples, see [the docs page on Always Encrypted with Secure Enclaves](https://docs.microsoft.com/sql/connect/php/always-encrypted-secure-enclaves).
+
+<a name="pdoErrorInfo" />
+
+## PDO ErrorInfo extended to report additional ODBC messages
+
+When an exception occurs, ODBC Driver sometimes returns more than one error to help users diagnose. Unlike sqlsrv, pdo_sqlsrv always shows the first error only. As a response to this [bug report](https://bugs.php.net/bug.php?id=78196), [PDO::errorInfo](https://www.php.net/manual/en/pdo.errorinfo.php) and [PDOStatement::errorInfo](https://www.php.net/manual/en/pdostatement.errorinfo.php) have been updated to indicate that drivers should display *at least* the following three fields:
+```
+0	SQLSTATE error code (a five characters alphanumeric identifier defined in the ANSI SQL standard).
+1	Driver specific error code.
+2	Driver specific error message.
+```
+
+Starting with 5.9.0-preview, the default behavior of pdo_sqlsrv is to show additional ODBC errors, if they are available. For example:
+
+```
+try {
+    $conn = new PDO("sqlsrv:server=$server;", $uid, $pwd);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $stmt = $conn->prepare("SET NOCOUNT ON; USE $database; SELECT 1/0 AS col1");
+    $stmt->execute();
+} catch (PDOException $e) {
+    var_dump($e->errorInfo);
+}
+```
+
+Running the above script should have thrown an exception, and the output is like this:
+
+```
+array(6) {
+  [0]=>
+  string(5) "01000"
+  [1]=>
+  int(5701)
+  [2]=>
+  string(91) "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Changed database context to 'tempdb'."
+  [3]=>
+  string(5) "22012"
+  [4]=>
+  int(8134)
+  [5]=>
+  string(87) "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Divide by zero error encountered."
+}
+```
+
+If the user prefers the previous way, a new configuration option `pdo_sqlsrv.report_additional_errors` can be used to turn it off. Simply add the following line in the beginning of any php script:
+
+```
+ini_set('pdo_sqlsrv.report_additional_errors', 0);
+```
+
+In this case, using the same example, the error info shown will be smaller:
+
+```
+array(3) {
+  [0]=>
+  string(5) "01000"
+  [1]=>
+  int(5701)
+  [2]=>
+  string(91) "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Changed database context to 'tempdb'."
+}
+```
+
+If necessary, the user may choose to add the following line to the php.ini file in order to turn off this feature in all their php scripts:
+
+```
+pdo_sqlsrv.report_additional_errors = 0
+```
+
+
