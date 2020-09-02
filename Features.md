@@ -314,6 +314,63 @@ The sqlsrv_field_metadata() function will return data classification sensitivity
 
 Similarly, one of the fields returned by PDOStatement::getColumnMeta() is "flags", which specifies the flags set for the column (always `0`). For details and an example, see [the docs page for PDOStatement::getColumnMeta](https://docs.microsoft.com/sql/connect/php/pdostatement-getcolumnmeta#sensitivity-data-classification-metadata).
 
+### RANK retrieval 
+
+Beginning with 5.9.0-preview, PHP drivers added classification rank retrieval when using ODBC Driver 17.4.2 or above. The user may define rank when using [ADD SENSITIVITY CLASSIFICATION](
+https://docs.microsoft.com/sql/t-sql/statements/add-sensitivity-classification-transact-sql?view=sql-server-ver15) to classify any data column. For example, if the user assigns `NONE` and `LOW` to BirthDate and SSN respectively, when using sqlsrv or pdo_sqlsrv, the JSON representation is shown as follows:
+
+```
+{"0":{"Label":{"name":"Confidential Personal Data","id":""},"Information Type":{"name":"Birthdays","id":""},"rank":0},"rank":0}
+{"0":{"Label":{"name":"Highly Confidential - GDPR","id":""},"Information Type":{"name":"Credentials","id":""},"rank":10},"rank":10}
+```
+
+As shown in [sensitivity classification](https://docs.microsoft.com/sql/relational-databases/system-catalog-views/sys-sensitivity-classifications-transact-sql?view=sql-server-ver15), the numerical values of the ranks are:
+
+```
+0 for NONE
+10 for LOW
+20 for MEDIUM
+30 for HIGH
+40 for CRITICAL
+```
+
+Hence, if instead of `RANK=NONE` the user defines `RANK=CRITICAL` when classifying the column BirthDate, the classification metadata when using pdo_sqlsrv will be
+
+```
+array(1) {
+  ["Data Classification"]=>
+  array(2) {
+    [0]=>
+    array(3) {
+      ["Label"]=>
+      array(2) {
+        ["name"]=>
+        string(26) "Confidential Personal Data"
+        ["id"]=>
+        string(0) ""
+      }
+      ["Information Type"]=>
+      array(2) {
+        ["name"]=>
+        string(9) "Birthdays"
+        ["id"]=>
+        string(0) ""
+      }
+      ["rank"]=>
+      int(40)
+    }
+    ["rank"]=>
+    int(40)
+  }
+}
+```
+
+This shows the JSON representation:
+
+```
+{"0":{"Label":{"name":"Confidential Personal Data","id":""},"Information Type":{"name":"Birthdays","id":""},"rank":40},"rank":40}
+```
+
 <a name="natlTypes" />
 
 ## PHP Extended String Types for PDO
