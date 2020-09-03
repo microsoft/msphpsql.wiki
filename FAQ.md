@@ -1,6 +1,7 @@
 ## Contents
 
 * <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
+* <a href="#pecl-mkdir-file-exists-macos">Why pecl install fails on macOS with "Warning: mkdir(): File exists in System.php" message?</a>
 * <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux/macOS</a>
 * <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
 * <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
@@ -50,6 +51,24 @@ PHP 7.2.* | 20170718 | /usr/include/php/20170718
 The pecl compilation log normally displays php's various include paths, so by looking for `/usr/include/php` you can easily tell which php version pecl is used when attempting to compile the extension. 
 
 Lastly but not necessarily required, you can run `pear config-show` to examine the [PEAR's configuration options](https://pear.php.net/manual/en/guide.users.commandline.config.php). It might be helpful to troubleshoot the compilation issues.
+
+<a name="pecl-mkdir-file-exists-macos" />
+
+## Why pecl install fails on macOS with "Warning: mkdir(): File exists in System.php" message?
+
+When following the [macOS instructions](https://github.com/microsoft/msphpsql/blob/master/Linux-mac-install.md#installing-the-drivers-on-macos-high-sierra-mojave-and-catalina) to install sqlsrv or pdo_sqlsrv, sometimes `pecl install` responds with an error like this one below (see issue [1186](https://github.com/microsoft/msphpsql/issues/1186)):
+
+```
+Build process completed successfully
+Installing '/usr/local/Cellar/php/7.4.9/pecl/20190902/sqlsrv.so'
+
+Warning: mkdir(): File exists in System.php on line 294
+
+Warning: mkdir(): File exists in /usr/local/Cellar/php/7.4.9/share/php/pear/System.php on line 294
+ERROR: failed to mkdir /usr/local/Cellar/php/7.4.9/pecl/20190902
+```
+
+Because [a symbolic link might have been created](https://github.com/Homebrew/homebrew-core/issues/41081) but the directory does not exist. You can [*fix* this by creating the directory manually](https://patriqueouimet.ca/tip/installing-php-and-pecl-extensions-on-macos). 
 
 <a name="troubleshoot-connection-issues" />
 
