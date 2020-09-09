@@ -317,7 +317,7 @@ Similarly, one of the fields returned by PDOStatement::getColumnMeta() is "flags
 
 ### RANK retrieval 
 
-Beginning with 5.9.0-preview, PHP drivers added classification rank retrieval when using ODBC Driver 17.4.2 or above. The user may define rank when using [ADD SENSITIVITY CLASSIFICATION](
+Beginning with 5.9.0-preview1, PHP drivers added classification rank retrieval when using ODBC Driver 17.4.2 or above. The user may define rank when using [ADD SENSITIVITY CLASSIFICATION](
 https://docs.microsoft.com/sql/t-sql/statements/add-sensitivity-classification-transact-sql?view=sql-server-ver15) to classify any data column. For example, if the user assigns `NONE` and `LOW` to BirthDate and SSN respectively, when using sqlsrv or pdo_sqlsrv, the JSON representation is shown as follows:
 
 ```
@@ -421,7 +421,7 @@ When an exception occurs, ODBC Driver sometimes returns more than one error to h
 2	Driver specific error message.
 ```
 
-Starting with 5.9.0-preview, the default behavior of pdo_sqlsrv is to show additional ODBC errors, if they are available. For example:
+Starting with 5.9.0-preview1, the default behavior of pdo_sqlsrv is to show additional ODBC errors, if they are available. For example:
 
 ```
 try {
@@ -477,5 +477,3 @@ If necessary, the user may choose to add the following line to the php.ini file 
 ```
 pdo_sqlsrv.report_additional_errors = 0
 ```
-
-
