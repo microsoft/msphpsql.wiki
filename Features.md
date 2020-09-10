@@ -477,3 +477,14 @@ If necessary, the user may choose to add the following line to the php.ini file 
 ```
 pdo_sqlsrv.report_additional_errors = 0
 ```
+
+[Logging](https://docs.microsoft.com/sql/connect/php/logging-activity?view=sql-server-ver15#logging-activity-using-the-pdo_sqlsrv-driver) is available for pdo_sqlsrv users. Previously, ODBC warnings are logged as errors, but beginning with 5.9.0-preview1, [error codes](https://docs.microsoft.com/sql/odbc/reference/appendixes/appendix-a-odbc-error-codes?view=sql-server-ver15) with prefix "01" are logged as warnings. 
+
+That is, if the user wants to log errors only, make sure the php.ini is updated as shown below:
+
+```
+[pdo_sqlsrv]  
+pdo_sqlsrv.log_severity = 1
+```
+
+In this case, the log file will not include the warnings. 
