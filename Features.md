@@ -260,9 +260,7 @@ Array
 - Sensitivity Labels - define the sensitivity level of the data stored in the column
 - Information Types - provide additional granularity into the type of data stored in the column
 
-We can use the classification engine of SQL Server Management Studio (SSMS) to scan the database for columns containing potentially sensitive data, which then provides a list of recommended column classifications. We can also manually classify columns as an alternative, or in addition to the recommendation-based classification. 
-
-Another option is to use Transact-SQL to classify sensitivity data. Theoretically, each column may have more than one tuple of (label, information type), but for simplicity the following examples use only one tuple per column.
+Users may use Transact-SQL to classify sensitivity data, and each column may have more than one tuple of (label, information type), but for simplicity the following examples use only one tuple per column.
 
 Take a `Patients` table for example:
 
