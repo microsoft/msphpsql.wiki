@@ -315,60 +315,8 @@ Similarly, one of the fields returned by PDOStatement::getColumnMeta() is "flags
 
 ### RANK retrieval 
 
-Beginning with 5.9.0-preview1, PHP drivers added classification rank retrieval when using ODBC Driver 17.4.2 or above. The user may define rank when using [ADD SENSITIVITY CLASSIFICATION](
-https://docs.microsoft.com/sql/t-sql/statements/add-sensitivity-classification-transact-sql?view=sql-server-ver15) to classify any data column. For example, if the user assigns `NONE` and `LOW` to BirthDate and SSN respectively, when using sqlsrv or pdo_sqlsrv, the JSON representation is shown as follows:
-
-```
-{"0":{"Label":{"name":"Confidential Personal Data","id":""},"Information Type":{"name":"Birthdays","id":""},"rank":0},"rank":0}
-{"0":{"Label":{"name":"Highly Confidential - GDPR","id":""},"Information Type":{"name":"Credentials","id":""},"rank":10},"rank":10}
-```
-
-As shown in [sensitivity classification](https://docs.microsoft.com/sql/relational-databases/system-catalog-views/sys-sensitivity-classifications-transact-sql?view=sql-server-ver15), the numerical values of the ranks are:
-
-```
-0 for NONE
-10 for LOW
-20 for MEDIUM
-30 for HIGH
-40 for CRITICAL
-```
-
-Hence, if instead of `RANK=NONE` the user defines `RANK=CRITICAL` when classifying the column BirthDate, the classification metadata when using pdo_sqlsrv will be
-
-```
-array(1) {
-  ["Data Classification"]=>
-  array(2) {
-    [0]=>
-    array(3) {
-      ["Label"]=>
-      array(2) {
-        ["name"]=>
-        string(26) "Confidential Personal Data"
-        ["id"]=>
-        string(0) ""
-      }
-      ["Information Type"]=>
-      array(2) {
-        ["name"]=>
-        string(9) "Birthdays"
-        ["id"]=>
-        string(0) ""
-      }
-      ["rank"]=>
-      int(40)
-    }
-    ["rank"]=>
-    int(40)
-  }
-}
-```
-
-This shows the JSON representation:
-
-```
-{"0":{"Label":{"name":"Confidential Personal Data","id":""},"Information Type":{"name":"Birthdays","id":""},"rank":40},"rank":40}
-```
+Beginning with 5.9.0, PHP drivers added classification rank retrieval when using ODBC Driver 17.4.2 or above. The user may define rank when using [ADD SENSITIVITY CLASSIFICATION](
+https://docs.microsoft.com/sql/t-sql/statements/add-sensitivity-classification-transact-sql?view=sql-server-ver15) to classify any data column. For more examples, check the aforementioned pages about retrieving metadata. 
 
 <a name="natlTypes" />
 
@@ -419,70 +367,4 @@ When an exception occurs, ODBC Driver sometimes returns more than one error to h
 2	Driver specific error message.
 ```
 
-Starting with 5.9.0-preview1, the default behavior of pdo_sqlsrv is to show additional ODBC errors, if they are available. For example:
-
-```
-try {
-    $conn = new PDO("sqlsrv:server=$server;", $uid, $pwd);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $stmt = $conn->prepare("SET NOCOUNT ON; USE $database; SELECT 1/0 AS col1");
-    $stmt->execute();
-} catch (PDOException $e) {
-    var_dump($e->errorInfo);
-}
-```
-
-Running the above script should have thrown an exception, and the output is like this:
-
-```
-array(6) {
-  [0]=>
-  string(5) "01000"
-  [1]=>
-  int(5701)
-  [2]=>
-  string(91) "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Changed database context to 'tempdb'."
-  [3]=>
-  string(5) "22012"
-  [4]=>
-  int(8134)
-  [5]=>
-  string(87) "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Divide by zero error encountered."
-}
-```
-
-If the user prefers the previous way, a new configuration option `pdo_sqlsrv.report_additional_errors` can be used to turn it off. Simply add the following line in the beginning of any php script:
-
-```
-ini_set('pdo_sqlsrv.report_additional_errors', 0);
-```
-
-In this case, using the same example, the error info shown will be smaller:
-
-```
-array(3) {
-  [0]=>
-  string(5) "01000"
-  [1]=>
-  int(5701)
-  [2]=>
-  string(91) "[Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Changed database context to 'tempdb'."
-}
-```
-
-If necessary, the user may choose to add the following line to the php.ini file in order to turn off this feature in all their php scripts:
-
-```
-pdo_sqlsrv.report_additional_errors = 0
-```
-
-[Logging](https://docs.microsoft.com/sql/connect/php/logging-activity?view=sql-server-ver15#logging-activity-using-the-pdo_sqlsrv-driver) is available for pdo_sqlsrv users. Previously, ODBC warnings are logged as errors, but beginning with 5.9.0-preview1, [error codes](https://docs.microsoft.com/sql/odbc/reference/appendixes/appendix-a-odbc-error-codes?view=sql-server-ver15) with prefix "01" are logged as warnings. 
-
-That is, if the user wants to log errors only, make sure the php.ini is updated as shown below:
-
-```
-[pdo_sqlsrv]  
-pdo_sqlsrv.log_severity = 1
-```
-
-In this case, the log file will not include the warnings. 
+Starting with 5.9.0, the default behavior of pdo_sqlsrv is to show additional ODBC errors, if they are available. See [PDO::errorInfo](https://docs.microsoft.com/sql/connect/php/pdo-errorinfo) for details and examples.
