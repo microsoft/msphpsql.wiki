@@ -44,6 +44,7 @@ This table shows the php versions and their corresponding php apis and include p
 
 PHP Version | PHP API | Include path 
 ------------ | ------------- | -------------
+PHP 8.0.* | 20200930 | /usr/include/php/20200930
 PHP 7.4.* | 20190902 | /usr/include/php/20190902
 PHP 7.3.* | 20180731 | /usr/include/php/20180731
 PHP 7.2.* | 20170718 | /usr/include/php/20170718
