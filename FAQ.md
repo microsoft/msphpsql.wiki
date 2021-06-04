@@ -1,5 +1,6 @@
 ## Contents
 
+* <a href="#unable-to-connect-ubuntu20">Unable to connect to SQL Server with Debian 10, Ubuntu 20.04 or above</a>
 * <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
 * <a href="#pecl-mkdir-file-exists-macos">Why pecl install fails on macOS with "Warning: mkdir(): File exists in System.php" message?</a>
 * <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux/macOS</a>
@@ -15,6 +16,14 @@
 * <a href="#redhat-extension-requires-odbc">Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?</a>
 
 ## 
+
+<a name="unable-to-connect-ubuntu20" />
+
+## Unable to connect to SQL Server from Debian 10, Ubuntu 20.04 or above
+
+If your server is older than SQL Server 2017, check [TLS 1.2 support](https://support.microsoft.com/en-us/topic/kb3135244-tls-1-2-support-for-microsoft-sql-server-e4472ef8-90a9-13c1-e4d8-44aad198cdbe) and [How to confirm SQL connection is using TLS 1.2](https://social.technet.microsoft.com/Forums/en-US/a8fbb819-02c0-4b42-b593-0282605732f1/how-to-confirm-sql-connection-is-using-tls-12?forum=sqlsecurity).
+
+For your information, please find detailed suggestions and/or workarounds in these related issues: [#1021](https://github.com/microsoft/msphpsql/issues/1021), [#1023](https://github.com/microsoft/msphpsql/issues/1023), [#1112](https://github.com/microsoft/msphpsql/issues/1112)
 
 <a name="recipe-for-target-failed" />
 
