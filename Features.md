@@ -374,7 +374,7 @@ Starting with 5.9.0, the default behavior of pdo_sqlsrv is to show additional OD
 
 ## Table-Valued Parameters
 
-Starting with 5.10.0beta1, the support for [Table-Valued Parameters](https://docs.microsoft.com/sql/relational-databases/tables/use-table-valued-parameters-database-engine) is introduced. The example of how to use Table-Valued Parameters with PHP Drivers is shown below.
+Starting with 5.10.0-beta1, the support for [Table-Valued Parameters](https://docs.microsoft.com/sql/relational-databases/tables/use-table-valued-parameters-database-engine) is introduced. The example of how to use Table-Valued Parameters with PHP Drivers is shown below.
 
 First, create tables, a table type, and a stored procedure:
 ```sql
