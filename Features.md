@@ -17,6 +17,7 @@
 * <a href="#natlTypes">PHP Extended String Types for PDO</a>
 * <a href="#alwaysencryptedV2">Always Encrypted with Secure Enclaves</a>
 * <a href="#pdoErrorInfo">PDO ErrorInfo extended to report additional ODBC messages</a>
+* <a href="#tvp">Table-Valued Parameters</a>
 
 ## 
 
@@ -368,3 +369,145 @@ When an exception occurs, ODBC Driver sometimes returns more than one error to h
 ```
 
 Starting with 5.9.0, the default behavior of pdo_sqlsrv is to show additional ODBC errors, if they are available. See [PDO::errorInfo](https://docs.microsoft.com/sql/connect/php/pdo-errorinfo) for details and examples.
+
+<a name="tvp" />
+
+## Table-Valued Parameters
+
+Starting with 5.10.0beta1, the support for [Table-Valued Parameters](https://docs.microsoft.com/sql/relational-databases/tables/use-table-valued-parameters-database-engine) is introduced. The example of how to use Table-Valued Parameters with PHP Drivers is shown below.
+
+First, create tables, a table type, and a stored procedure:
+```sql
+CREATE TABLE TVPOrd(
+    OrdNo INTEGER IDENTITY(1,1), 
+    OrdDate DATETIME, 
+    CustID VARCHAR(10))
+
+
+CREATE TABLE TVPItem(
+    OrdNo INTEGER, 
+    ItemNo INTEGER IDENTITY(1,1), 
+    ProductCode CHAR(10), 
+    OrderQty INTEGER, 
+    SalesDate DATE, 
+    Label NVARCHAR(30), 
+    Price DECIMAL(5,2), 
+    Photo VARBINARY(MAX))
+
+
+--Create TABLE type for use as a TVP
+CREATE TYPE TVPParam AS TABLE(
+                ProductCode CHAR(10), 
+                OrderQty INTEGER, 
+                SalesDate DATE, 
+                Label NVARCHAR(30), 
+                Price DECIMAL(5,2), 
+                Photo VARBINARY(MAX))
+
+
+--Create procedure with TVP parameters
+CREATE PROCEDURE TVPOrderEntry(
+        @CustID VARCHAR(10), 
+        @Items TVPParam READONLY,
+        @OrdNo INTEGER OUTPUT, 
+        @OrdDate DATETIME OUTPUT)
+AS
+BEGIN
+    SET @OrdDate = GETDATE(); SET NOCOUNT ON; 
+    INSERT INTO TVPOrd (OrdDate, CustID) VALUES (@OrdDate, @CustID);
+    SELECT @OrdNo = SCOPE_IDENTITY();
+    INSERT INTO TVPItem (OrdNo, ProductCode, OrderQty, SalesDate, Label, Price, Photo)
+    SELECT @OrdNo, ProductCode, OrderQty, SalesDate, Label, Price, Photo 
+    FROM @Items
+END
+```
+
+The PHP drivers use row-wise binding for Table-Valued Parameters (TVPs), and the user must provide the TVP type name as a non-empty string. In this example, the name is `TVPParam`. The TVP is essentially a key-value pair with TVP type name as the key and the input data as a nested array, like this:
+
+```php
+$image1 = fopen($pic1, 'rb');
+$image2 = fopen($pic2, 'rb');
+$image3 = fopen($pic3, 'rb');
+
+$items = [
+    ['0062836700', 367, "2009-03-12", 'AWC Tee Male Shirt', '20.75', $image1],
+    ['1250153272', 256, "2017-11-07", 'Superlight Black Bicycle', '998.45', $image2],
+    ['1328781505', 260, "2010-03-03", 'Silver Chain for Bikes', '88.98', $image3],
+];
+
+// Create a TVP input array
+$tvpType = 'TVPParam';
+$tvpInput = array($tvpType => $items);
+
+// To execute the stored procedure, either execute a direct query or prepare this query: 
+$callTVPOrderEntry = "{call TVPOrderEntry(?, ?, ?, ?)}";
+```
+
+If using SQLSRV, the user may call sqlsrv_query(), like this:
+
+```php
+$custCode = 'SRV_123';
+$ordNo = 0;
+$ordDate = null;
+$params = array($custCode,
+                array($tvpInput, SQLSRV_PARAM_IN, SQLSRV_PHPTYPE_TABLE, SQLSRV_SQLTYPE_TABLE), // or simply array($tvpInput),
+                array(&$ordNo, SQLSRV_PARAM_OUT),
+                array(&$ordDate, SQLSRV_PARAM_OUT, SQLSRV_PHPTYPE_STRING(SQLSRV_ENC_CHAR)));
+$stmt = sqlsrv_query($conn, $callTVPOrderEntry, $params);
+if (!$stmt) {
+    print_r(sqlsrv_errors());
+}
+sqlsrv_next_result($stmt);
+```
+
+The user may also use sqlsrv_prepare()/sqlsrv_execute() instead. In addition, in SQLSRV, the user can call sqlsrv_send_stream_data() to send TVP data post execution, like this:
+
+```php
+$options = array("SendStreamParamsAtExec" => 0);
+$stmt = sqlsrv_prepare($conn, $callTVPOrderEntry, $params, $options);
+if (!$stmt) {
+    print_r(sqlsrv_errors());
+}
+$res = sqlsrv_execute($stmt);
+if (!$res) {
+    print_r(sqlsrv_errors());
+}
+
+// Now call sqlsrv_send_stream_data in a loop
+while (sqlsrv_send_stream_data($stmt)) {
+}
+sqlsrv_next_result($stmt);
+```
+
+If using PDO_SQLSRV, the user must use prepare/execute with bindParam() and specify the TVP input as a PDO::PARAM_LOB. Otherwise, this error will return: `"…Operand type clash: nvarchar is incompatible with …"`. If the stored procedure only takes input parameters, the user can use bindValue() instead of bindParam().
+
+```php
+try {
+    $stmt = $conn->prepare($callTVPOrderEntry);
+    $stmt->bindParam(1, $custCode);
+    $stmt->bindParam(2, $tvpInput, PDO::PARAM_LOB);
+    // 3 - OrdNo output
+    $stmt->bindParam(3, $ordNo, PDO::PARAM_INT, 10);
+    // 4 - OrdDate output
+    $stmt->bindParam(4, $ordDate, PDO::PARAM_STR, 20);
+    $stmt->execute();
+} catch (PDOException $e) {
+    ...
+}
+
+```
+
+If the user is not using the default DBO schema, then the schema name must be provided. Even if the schema name contains space character, do not use delimiters like `[` or `]`. Consider the following example. 
+
+```php
+    $inputs = [
+        ['ABC', 12345, null],
+        ['DEF', 6789, 'This is a test']
+    ];
+    $schema = 'Sales DB';
+    $tvpType = 'TestTVP';
+
+    // i.e. the TVP type name is "[Sales DB].[TestTVP]"
+    $tvpInput = array($tvpType => $inputs, $schema);
+```
+
