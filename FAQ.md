@@ -272,6 +272,13 @@ sudo ln -sfnv /opt/mssql-tools/bin/* /usr/bin
 
 The PHP driver requires the unixODBC-dev (or unixODBC-devel package depending on platform) package for compilation. Please see the [Linux and macOS Installation Tutorial for the Microsoft Drivers for PHP for SQL ](https://docs.microsoft.com/en-us/sql/connect/php/installation-tutorial-linux-mac) for installation instructions.
 
+If using Apple M1 ARM64, set the flags as below for pecl install:
+
+```
+sudo CXXFLAGS="-I/opt/homebrew/opt/unixodbc/include/" LDFLAGS="-L/opt/homebrew/lib/" pecl install sqlsrv
+sudo CXXFLAGS="-I/opt/homebrew/opt/unixodbc/include/" LDFLAGS="-L/opt/homebrew/lib/" pecl install pdo_sqlsrv
+```
+
 <a name="macos-upgrade-php" />
 
 ## How do I upgrade PHP on macOS?
