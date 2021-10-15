@@ -4,6 +4,7 @@
 * <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
 * <a href="#pecl-mkdir-file-exists-macos">Why pecl install fails on macOS with "Warning: mkdir(): File exists in System.php" message?</a>
 * <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux</a>
+* <a href="#troubleshoot-connection-issues-macOS">How to troubleshoot connection issues in macOS</a>
 * <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
 * <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
@@ -84,7 +85,7 @@ Because [a symbolic link might have been created](https://github.com/Homebrew/ho
 
 ## How to troubleshoot connection issues in Linux
 
-Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. Please verify your ODBC installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
+Please first verify your [ODBC installation in Linux](https://docs.microsoft.com/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server) using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
 
 Use the odbcinst tool to check the path of ODBC configuration files. For example, in Ubuntu 18.04:
 ```
@@ -131,6 +132,52 @@ SQL>
 Some useful references: 
 * [Having two copies of the unixODBC driver manager installed](https://docs.microsoft.com/en-ca/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server?view=sql-server-2017#troubleshooting-connection-problems)
 * [Steps to troubleshoot SQL connectivity issues](https://blogs.msdn.microsoft.com/sql_protocols/2008/04/30/steps-to-troubleshoot-sql-connectivity-issues/)
+
+<a name="troubleshoot-connection-issues-macOS" />
+
+## How to troubleshoot connection issues in macOS
+
+Please first verify your [ODBC installation in macOS](https://docs.microsoft.com/sql/connect/odbc/linux-mac/install-microsoft-odbc-driver-sql-server-macos) using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
+
+Use the odbcinst tool to check the path of ODBC configuration files. For example, in Catalina:
+```
+[~]$ odbcinst -j
+unixODBC 2.3.9
+DRIVERS............: /usr/local/etc/odbcinst.ini
+SYSTEM DATA SOURCES: /usr/local/etc/odbc.ini
+FILE DATA SOURCES..: /usr/local/etc/ODBCDataSources
+USER DATA SOURCES..: /Users/bamboo/.odbc.ini
+SQLULEN Size.......: 8
+SQLLEN Size........: 8
+SQLSETPOSIROW Size.: 8
+```
+Verify ODBC Driver entry by `cat /usr/local/etc/odbcinst.ini`:
+```
+[ODBC Driver 17 for SQL Server]
+Description=Microsoft ODBC Driver 17 for SQL Server
+Driver=/usr/local/lib/libmsodbcsql.17.dylib
+UsageCount=1
+
+[~]$ ls -l /usr/local/lib/libmsodbcsql.17.dylib
+-rwxr-xr-x 1 user1 admin  56 Oct 13 12:42 /usr/local/lib/libmsodbcsql.17.dylib -> ../Cellar/msodbcsql17/17.8.1.1/lib/libmsodbcsql.17.dylib
+```
+Or you can do a `brew info msodbcsql17`. You should find the ODBC version and other information in the output.
+
+Verify connection using `isql`:
+```
+[~]$ isql -v -k "Driver=ODBC Driver 17 for SQL Server;Server=<server>;UID=<uid>;PWD=<pwd>;database=<db>"
++---------------------------------------+
+| Connected!                            |
+|                                       |
+| sql-statement                         |
+| help [tablename]                      |
+| quit                                  |
+|                                       |
++---------------------------------------+
+SQL> 
+```
+
+If you still have connection issues with ODBC driver in macOS, please post your question to [homebrew-mssql-release](https://github.com/microsoft/homebrew-mssql-release).
 
 <a name="msodbcsql-versions" />
 
