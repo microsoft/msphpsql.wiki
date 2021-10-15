@@ -3,7 +3,7 @@
 * <a href="#unable-to-connect-ubuntu20">Unable to connect to SQL Server with Debian 10, Ubuntu 20.04 or above</a>
 * <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
 * <a href="#pecl-mkdir-file-exists-macos">Why pecl install fails on macOS with "Warning: mkdir(): File exists in System.php" message?</a>
-* <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux/macOS</a>
+* <a href="#troubleshoot-connection-issues">How to troubleshoot connection issues in Linux</a>
 * <a href="#msodbcsql-versions">What is the default version for Microsoft ODBC Driver for SQL Server?</a>
 * <a href="#pdo-load-ordering">What is this error "PHP Startup: Unable to load dynamic library 'pdo_sqlsrv.so'"?</a>
 * <a href="#mismatched-php-modules">Why do I get an error about mismatched PHP modules?</a>
@@ -82,14 +82,14 @@ Because [a symbolic link might have been created](https://github.com/Homebrew/ho
 
 <a name="troubleshoot-connection-issues" />
 
-## How to troubleshoot connection issues in Linux/macOS
+## How to troubleshoot connection issues in Linux
 
 Most connection issues are due to the Microsoft ODBC for SQL Server Driver not being installed properly. Please verify your ODBC installation using the unixODBC tools to make sure you can connect to the Microsoft SQL server with the ODBC driver independent of the PHP driver.
 
-Use the odbcinst tool to check the path of ODBC configuration files:
+Use the odbcinst tool to check the path of ODBC configuration files. For example, in Ubuntu 18.04:
 ```
 [~]$ odbcinst -j
-unixODBC 2.3.1
+unixODBC 2.3.7
 DRIVERS............: /etc/odbcinst.ini
 SYSTEM DATA SOURCES: /etc/odbc.ini
 FILE DATA SOURCES..: /etc/ODBCDataSources
@@ -98,23 +98,23 @@ SQLULEN Size.......: 8
 SQLLEN Size........: 8
 SQLSETPOSIROW Size.: 8
 ```
-Verify ODBC Driver entry in odbcinst.ini:
+Verify ODBC Driver entry by `cat /etc/odbcinst.ini`:
 ```
-[ODBC Driver 13 for SQL Server]
-Description=Microsoft ODBC Driver 13 for SQL Server
-Driver=/opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
+[ODBC Driver 17 for SQL Server]
+Description=Microsoft ODBC Driver 17 for SQL Server
+Driver=/opt/microsoft/msodbcsql17/lib64/libmsodbcsql-17.8.so.1.1
 UsageCount=1
 
-[~]$ ls -l /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
--rwxr-xr-x. 1 root root 16463370 Jan  3 09:38 /opt/microsoft/msodbcsql/lib64/libmsodbcsql-13.1.so.9.2
+[~]$ ls -l /opt/microsoft/msodbcsql17/lib64/libmsodbcsql-17.8.so.1.1
+-rwxr-xr-x 1 root root 2063728 Jun 26 03:33 /opt/microsoft/msodbcsql17/lib64/libmsodbcsql-17.8.so.1.1
 ```
-Define a test DSN in odbc.ini:
+Define a test DSN in `/etc/odbc.ini`:
 ```
 [MSSQLTest]
-Driver = ODBC Driver 13 for SQL Server
+Driver = ODBC Driver 17 for SQL Server
 Server = tcp:sqlserver.mydomain.com
 ```
-Verify connection using isql:
+Verify connection using `isql`:
 ```
 [~]$ isql -v MSSQLTest uid password
 +---------------------------------------+
