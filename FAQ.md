@@ -177,6 +177,36 @@ Verify connection using `isql`:
 SQL> 
 ```
 
+When using Apple M1, pay attention to this: if your command prompt is running in x64 emulation mode on the M1, the x64 package will be installed. If you're not running in emulation mode in your command prompt, the ARM64 package will be installed.
+
+Use the odbcinst tool to check the path of ODBC configuration files. For example, in Big Sur (ARM Mac):
+```
+[~]$ odbcinst -j
+unixODBC 2.3.9
+DRIVERS............: /opt/homebrew/etc/odbcinst.ini
+SYSTEM DATA SOURCES: /opt/homebrew/etc/odbc.ini
+FILE DATA SOURCES..: /opt/homebrew/etc/ODBCDataSources
+USER DATA SOURCES..: /Users/bamboo/.odbc.ini
+SQLULEN Size.......: 8
+SQLLEN Size........: 8
+SQLSETPOSIROW Size.: 8
+```
+Verify ODBC Driver entry by `cat /opt/homebrew/etc/odbcinst.ini`:
+```
+[ODBC Driver 17 for SQL Server]
+Description=Microsoft ODBC Driver 17 for SQL Server
+Driver=/opt/homebrew/lib/libmsodbcsql.17.dylib
+UsageCount=1
+
+[~]$ ls -l /opt/homebrew/lib/libmsodbcsql.17.dylib
+-rwxr-xr-x 1 user1 admin  56 Oct 15 11:27 /opt/homebrew/lib/libmsodbcsql.17.dylib -> ../Cellar/msodbcsql17/17.8.1.1/lib/libmsodbcsql.17.dylib
+```
+Or you can do a `brew info msodbcsql17`. You should find the ODBC version and other information in the output.
+
+Do not mix binaries installed in emulation mode with others in native mode. You can check `which isql`, and it should show `/opt/homebrew/bin/isql`. Another way to check if `isql` is native, run `file /opt/homebrew/bin/isql`. The expected output is `/opt/homebrew/bin/isql: Mach-O 64-bit executable arm64`.
+
+Then you can do a simple connection test using `isql` as shown above. Please check [this related thread](https://github.com/microsoft/homebrew-mssql-release/issues/53) for more insights.
+
 If you still have connection issues with ODBC driver in macOS, please post your question to [homebrew-mssql-release](https://github.com/microsoft/homebrew-mssql-release).
 
 <a name="msodbcsql-versions" />
