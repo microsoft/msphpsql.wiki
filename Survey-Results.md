@@ -6,7 +6,7 @@ Please feel free to let us know how we are doing by taking our pulse survey:
 
 ## Results 
 
-These are the results as of November 2019. We will update the charts on a regular basis.
+These are the results for 2021. We will update the charts on a regular basis.
  
 ![](https://github.com/microsoft/msphpsql/blob/dev/media/php_versions.PNG)
 ![](https://github.com/microsoft/msphpsql/blob/dev/media/os_development.PNG)
