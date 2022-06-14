@@ -2,7 +2,7 @@
 
 Please feel free to let us know how we are doing by taking our pulse survey:
 
-<a href="https://forms.office.com/r/UQT30D2iJQ"><img style="float: right;"  height="67" width="156" src="https://sqlchoice.blob.core.windows.net/sqlchoice/static/images/survey.png"></a>
+<a href="https://aka.ms/mssqlphpsurvey"><img style="float: right;"  height="67" width="156" src="https://sqlchoice.blob.core.windows.net/sqlchoice/static/images/survey.png"></a>
 
 ## Results 
 
