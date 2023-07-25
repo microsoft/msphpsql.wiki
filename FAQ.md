@@ -1,5 +1,5 @@
 ## Contents
-
+* [SSL Provider: [error:0A000102:SSL routines::unsupported protocol]](#OpenSSL-unsupported-protocol)
 * <a href="#unable-to-connect-ubuntu20">Unable to connect to SQL Server with Debian 10, Ubuntu 20.04 or above</a>
 * <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
 * <a href="#pecl-mkdir-file-exists-macos">Why pecl install fails on macOS with "Warning: mkdir(): File exists in System.php" message?</a>
@@ -16,7 +16,14 @@
 * <a href="#pear-install-macos">How do I install pear on macOS?</a>
 * <a href="#redhat-extension-requires-odbc">Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?</a>
 
-## 
+## OpenSSL unsupported protocol  
+Error: SQLSTATE[08001]: [Microsoft][ODBC Driver 18 for SQL Server]SSL Provider: [error:0A000102:SSL routines::unsupported protocol]  
+  
+Usually caused by SQL Server version don't support TLS 1.2.  
+  
+Solution1: Update SQL Server with cumulative update package [Latest updates and version history for SQL Server](https://learn.microsoft.com/en-us/troubleshoot/sql/releases/download-and-install-latest-updates).  
+  
+Solution2: Configure OpenSSL to use old TLS, see comment [here](https://github.com/microsoft/msphpsql/issues/1462#issuecomment-1645992247).
 
 <a name="unable-to-connect-ubuntu20" />
 
