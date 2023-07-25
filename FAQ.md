@@ -1,5 +1,5 @@
 ## Contents
-* [SSL Provider: [error:0A000102:SSL routines::unsupported protocol]](#openSSL-unsupported-protocol)
+* [SSL Provider: [error:0A000102:SSL routines::unsupported protocol]](#openssl-unsupported-protocol)
 * <a href="#unable-to-connect-ubuntu20">Unable to connect to SQL Server with Debian 10, Ubuntu 20.04 or above</a>
 * <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
 * <a href="#pecl-mkdir-file-exists-macos">Why pecl install fails on macOS with "Warning: mkdir(): File exists in System.php" message?</a>
