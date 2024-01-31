@@ -8,4 +8,6 @@ Please feel free to let us know how we are doing by taking our pulse survey:
 
 These are the results. We will update the file on a regular basis.
 
-[PHP_Survey.pdf](https://github.com/microsoft/msphpsql/files/12541165/PHP_Survey.pdf)
+Last update: 1/31/2024  
+[php_survey.pdf](https://github.com/microsoft/msphpsql/files/14117762/php_survey.pdf)
+
