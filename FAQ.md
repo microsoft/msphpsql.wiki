@@ -1,4 +1,5 @@
 ## Contents
+* [Failing to install due to UnixODBC 2.3.11 missing .h or dependencies](#UnixODBC-2)
 * [Issues with code pages on Linux](#Linux-Code-Pages)
 * [SSL Provider: [error:0A000102:SSL routines::unsupported protocol]](#openssl-unsupported-protocol)
 * <a href="#unable-to-connect-ubuntu20">Unable to connect to SQL Server with Debian 10, Ubuntu 20.04 or above</a>
@@ -16,6 +17,12 @@
 * <a href="#macos-upgrade-php">How do I upgrade PHP on macOS?</a>
 * <a href="#pear-install-macos">How do I install pear on macOS?</a>
 * <a href="#redhat-extension-requires-odbc">Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?</a>
+
+<a name="UnixODBC-2" />
+
+## UnixODBC 2.3.11
+Initial release of UnixODBC 2.3.11 for Ubuntu\Debian had an incorrect dependency. It has since been fixed, but some older machines may still have it. Removing and reinstalling `unixodbc` and `unixodbc-dev` should fix it. For more information see [here](https://github.com/microsoft/msphpsql/issues/1436)
+
 
 ## Linux Code Pages
 Different Linux distributions have different codepages available by default. Use `iconx -l` to see which are available. Alpine Linux in particular has much fewer code pages available, since its standard library, MUSL has a more limited `iconv`. See [here](https://git.musl-libc.org/cgit/musl/tree/src/locale) for more information
