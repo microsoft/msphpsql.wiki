@@ -1,4 +1,5 @@
 ## Contents
+* [Issues with code pages on Linux](#Linux-Code-Pages)
 * [SSL Provider: [error:0A000102:SSL routines::unsupported protocol]](#openssl-unsupported-protocol)
 * <a href="#unable-to-connect-ubuntu20">Unable to connect to SQL Server with Debian 10, Ubuntu 20.04 or above</a>
 * <a href="#recipe-for-target-failed">Why pecl install fails with "Makefile: recipe for target" error?</a>
@@ -15,6 +16,9 @@
 * <a href="#macos-upgrade-php">How do I upgrade PHP on macOS?</a>
 * <a href="#pear-install-macos">How do I install pear on macOS?</a>
 * <a href="#redhat-extension-requires-odbc">Why do I get "This extension requires the Microsoft ODBC Driver for SQL Server"?</a>
+
+## Linux Code Pages
+Different Linux distributions have different codepages available by default. Use `iconx -l` to see which are available. Alpine Linux in particular has much fewer code pages available, since its standard library, MUSL has a more limited `iconv`. See [here](https://git.musl-libc.org/cgit/musl/tree/src/locale) for more information
 
 ## OpenSSL unsupported protocol  
 Error: SQLSTATE[08001]: [Microsoft][ODBC Driver 18 for SQL Server]SSL Provider: [error:0A000102:SSL routines::unsupported protocol]  
